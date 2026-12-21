@@ -1,0 +1,5 @@
+/* Only the canvas paints glyphs. Keep PDF.js's translucent selection background. */
+.react-pdf__Page .textLayer ::selection {
+  color: transparent;
+  text-shadow: none;
+}
