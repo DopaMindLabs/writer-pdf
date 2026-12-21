@@ -15,9 +15,7 @@ const handlePageKey = (
   const target = event.target;
   if (
     target instanceof Element &&
-    target.closest(
-      'input, textarea, [contenteditable="true"], [data-testid="pdf-selection-strip"]',
-    )
+    target.closest('input, textarea, [contenteditable="true"], [data-testid="pdf-selection-strip"]')
   ) {
     return;
   }
@@ -63,27 +61,10 @@ export interface PdfViewerProps {
  * live in the reader chrome now (the standing toolbar is gone); only arrow-key
  * paging stays here.
  */
-export const PdfViewer = ({
-  Status: PdfViewerStatus,
-  pageLabel,
-  motionReduced,
-  singlePage,
-  blob,
-  title,
-  pageOverlay,
-  onPageElement,
-  page,
-  onPageChange,
-  scale,
-  onNumPagesChange,
-}: PdfViewerProps) => {
-  const ctl = usePdfViewerController({
-    blob,
-    page,
-    onPageChange,
-    scale,
-    onNumPagesChange,
-  });
+export const PdfViewer = (props: PdfViewerProps) => {
+  const { Status: PdfViewerStatus, title, pageLabel, pageOverlay, onPageElement } = props;
+  const { singlePage, motionReduced } = props;
+  const ctl = usePdfViewerController(props);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   usePdfScrollSync({

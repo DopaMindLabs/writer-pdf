@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Document, type DocumentProps } from '../pdf/pdfAdapter.js';
+import { Document, type DocumentProps } from '@dopamindlabs/writer-pdf/adapter';
 
 type LoadSuccessArg = Parameters<
   NonNullable<DocumentProps['onLoadSuccess']>
