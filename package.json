@@ -1,0 +1,104 @@
+{
+  "name": "@dopamindlabs/writer-pdf",
+  "version": "0.1.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1421 --strictPort",
+    "typecheck": "npm run build:package && tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "npm run build && playwright test",
+    "desktop:dev": "cd desktop && tauri dev",
+    "desktop:build": "cd desktop && tauri build",
+    "build:package": "tsc -p tsconfig.package.json && node -e \"require('node:fs').copyFileSync('src/pdf/selection.css', 'lib/pdf/selection.css')\"",
+    "prepack": "npm run build:package",
+    "predev": "npm run build:package",
+    "prepare": "husky",
+    "commit": "cz",
+    "commitlint": "commitlint",
+    "check:release": "node scripts/check-release.mjs",
+    "check:package": "node scripts/check-package.mjs"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "pdfjs-dist": "6.5.438",
+    "react-pdf": "11.1.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@playwright/test": "1.66.1",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "commitizen": "6.1.0",
+    "cz-conventional-changelog": "3.3.0",
+    "husky": "9.1.7",
+    "idb-keyval": "6.3.0",
+    "lucide-react": "1.94.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "smol-toml": "1.9.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "files": [
+    "lib"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/viewer/index.d.ts",
+      "default": "./lib/viewer/index.js"
+    },
+    "./annotations": {
+      "types": "./lib/pdf-annotator/index.d.ts",
+      "default": "./lib/pdf-annotator/index.js"
+    },
+    "./viewport": {
+      "types": "./lib/viewer/usePdfViewport.d.ts",
+      "default": "./lib/viewer/usePdfViewport.js"
+    },
+    "./scroll": {
+      "types": "./lib/viewer/usePdfScrollSync.d.ts",
+      "default": "./lib/viewer/usePdfScrollSync.js"
+    },
+    "./document": {
+      "types": "./lib/viewer/usePdfDocument.d.ts",
+      "default": "./lib/viewer/usePdfDocument.js"
+    },
+    "./adapter": {
+      "types": "./lib/pdf/pdfAdapter.d.ts",
+      "default": "./lib/pdf/pdfAdapter.js"
+    },
+    "./bytes": {
+      "types": "./lib/pdf/pdfBytes.d.ts",
+      "default": "./lib/pdf/pdfBytes.js"
+    },
+    "./worker": {
+      "types": "./lib/pdf/pdfWorker.d.ts",
+      "default": "./lib/pdf/pdfWorker.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DopaMindLabs/writer-pdf.git"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}

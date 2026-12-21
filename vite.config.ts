@@ -1,0 +1,13 @@
+import { defineConfig } from 'vite';
+
+// Use PDF.js's compatibility build for system WebViews.
+export default defineConfig({
+  base: './',
+  optimizeDeps: { exclude: ['@dopamindlabs/writer-pdf'] },
+  resolve: {
+    alias: [
+      { find: /^pdfjs-dist$/, replacement: 'pdfjs-dist/legacy/build/pdf.mjs' },
+      { find: 'pdfjs-dist/web', replacement: 'pdfjs-dist/legacy/web' },
+    ],
+  },
+});

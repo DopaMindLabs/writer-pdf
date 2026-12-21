@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+desktop/target/
+desktop/gen/
+lib/
+.husky/_/
+*.tgz
+release-assets/
