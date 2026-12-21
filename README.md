@@ -1,0 +1,138 @@
+# Writer PDF
+
+Standalone local PDF reader built with React, TypeScript, Vite and Tauri 2.
+The browser and desktop builds share the same application. Neither needs a
+Writer checkout, a backend or a Writer account.
+
+## Use as a package
+
+`@dopamindlabs/writer-pdf` is a React 19 ESM package for Vite hosts. The standalone
+app imports the same public entry points as Writer. Run `npm run build:package`
+to generate JavaScript and declarations in `lib/`. Run `npm pack` to build a
+versioned archive containing just the library, manifest, documentation and licence.
+The Tauri shell and IndexedDB library are application code and stay out of the archive.
+
+| Import | Purpose |
+| --- | --- |
+| `@dopamindlabs/writer-pdf` | `PdfViewer`, document and page components |
+| `@dopamindlabs/writer-pdf/annotations` | Selection, geometry, annotation layer, list and editing controls |
+| `@dopamindlabs/writer-pdf/viewport` | Page and zoom state |
+| `@dopamindlabs/writer-pdf/scroll` | Continuous scroll synchronisation |
+| `@dopamindlabs/writer-pdf/document` | Blob loading and reload state |
+| `@dopamindlabs/writer-pdf/bytes` | Signature check, byte cloning and page counting |
+| `@dopamindlabs/writer-pdf/adapter` | React-PDF components, styles and PDF.js |
+| `@dopamindlabs/writer-pdf/worker` | Bundled worker setup and optional host override |
+
+Pass a Blob, title and loading/error Status component to PdfViewer. Use
+`pageLabel` and `motionReduced` for host preferences. Continuous scrolling is
+the default. Set `singlePage` for paged reading. The host owns the library,
+annotation persistence, localisation and surrounding reader controls.
+See `src/Reader.tsx` for a working host.
+
+Vite processes the worker asset via `?url`. Exclude the package from dependency
+pre-bundling in development. For Tailwind, scan the installed package's
+`lib` directory and supply the paper, ink, rule and highlight colour tokens.
+The standalone host provides its own CSS. The worker must be allowed by the
+host's content security policy.
+
+## Run
+
+Use Node.js 24 and npm. Run `npm ci`, then choose a command.
+
+| Command | Result |
+| --- | --- |
+| `npm run dev` | Browser app at http://127.0.0.1:1421 |
+| `npm run build` | Type-checked web bundle in `dist/` |
+| `npm run desktop:dev` | Native window with hot reload |
+| `npm run desktop:build` | Native application and platform bundles in `desktop/target/release/` |
+
+For desktop, install stable Rust and the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/).
+Build on the target OS. Distribution signing and notarization are separate steps.
+The desktop app has its own identifier, `com.dopamindlabs.writerpdf`, and uses
+the WebView file picker and HTML drag and drop. No native filesystem permissions
+are requested.
+
+## Library
+
+Open or drop an unlocked PDF up to 100 MiB. Navigate one page at a time,
+zoom, select text and choose **Highlight selection**. Click a saved quote to
+return to its page. Scans without a text layer cannot be highlighted.
+
+IndexedDB stores copies and highlights in the local app profile. Browser origins,
+the packaged desktop app and Writer have separate libraries. The original PDF is
+unchanged. Removing a book deletes its local copy and marks. Clearing app data
+also deletes them. There is no sync, migration or backup. The desktop bundle
+includes the worker for offline use. The browser needs the site to load initially.
+
+## Verification
+
+Run `npx playwright install chromium` then `npm test`. To use installed Chromium,
+set `CHROMIUM_PATH` to its executable. Tests serve the production bundle under
+the desktop content security policy. They cover file validation, navigation,
+zoom, persistent highlights, offline reopening and removal.
+
+## Contributing
+
+Run `npm ci` with Node.js 24 to install the Husky commit hook. Use
+`npm run commit` for a guided prompt or write a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/).
+CI checks the commit range and the PR title, including title edits. Use the same
+format for the squash commit.
+
+| Example | Release from 0.1.1 |
+| --- | --- |
+| `fix(selection): align the highlight with the text` | 0.1.2 |
+| `feat(reader): add bookmarks` | 0.2.0 |
+| `feat!: change the annotation API` | 1.0.0 |
+| `ci: update the desktop runner` | No release on its own |
+
+A `BREAKING CHANGE:` footer also signals a major change. The highest applicable
+increment wins. The version in the release manifest is the starting point.
+
+## Releasing
+
+The [checks workflow](.github/workflows/check.yml) tests the production reader,
+checks the npm archive and builds a Linux Debian package, an Apple Silicon app
+and a Windows installer. Run `npm run check:release`, `npm test` and
+`npm run check:package` to check a local build. The archive is in `release-assets/`.
+
+On a push to `main`, [Release Please](.github/workflows/release.yml) runs after
+these checks. It opens or updates a release PR with the changelog and versions
+in the npm, Cargo and Release Please files. Tauri reads the version from
+`package.json`. Review the generated PR and merge it to create the Git tag
+and [GitHub release](https://github.com/DopaMindLabs/writer-pdf/releases).
+The release contains the tested npm package, web build, unsigned desktop
+builds and `SHA256SUMS`. To retry delivery, run **Release** from the existing
+version tag. The workflow verifies the tag against the tested commit.
+
+Writer can install the release tarball directly with `npm install ./vendor/dopamindlabs-writer-pdf-<version>.tgz`.
+Keep the archive and npm lockfile together in the consuming repository.
+
+### Repository setup
+
+- Enable GitHub Actions and allow Actions to create pull requests in the
+  repository's workflow permissions. The default token can create release
+  PRs. If branch protection requires automatic PR checks on those PRs,
+  provide `RELEASE_PLEASE_TOKEN` with repository contents and pull request
+  write access so those events can start workflows.
+- To deploy the standalone site, set the Pages source to **GitHub Actions**
+  and the repository variable `DEPLOY_PAGES` to `true`.
+- To publish to the public npm registry, ensure the `@dopamindlabs` scope
+  owns the package. Configure [trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+  for `DopaMindLabs/writer-pdf`, workflow `release.yml`, environment `npm`,
+  then set the repository variable `PUBLISH_NPM` to `true`. Bootstrap the
+  package on npm first if required. The job publishes the tested tarball
+  with provenance and needs no stored npm token.
+
+The GitHub release works independently of the two optional deployment jobs.
+
+## Licence
+
+Writer PDF uses the same [PolyForm Noncommercial License 1.0.0](LICENSE) as
+LIpsum Writer. The repository is public. The licence governs use and distribution.
+
+## Source
+
+The continuous viewer, annotation layer, PDF helpers and test fixtures
+come from DopaMindLabs/writer at 1e2c99626652a9e055fc39659c8158bb25cd216f.
+See LICENSE. Keep pdfjs-dist aligned with react-pdf when upgrading so the
+bundled worker matches the renderer.
