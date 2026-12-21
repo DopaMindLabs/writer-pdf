@@ -5,7 +5,22 @@
     "outDir": "lib",
     "noEmit": false,
     "declaration": true,
-    "noEmitOnError": true
+    "noEmitOnError": true,
+    "paths": {
+      "@dopamindlabs/writer-pdf/adapter": [
+        "./src/pdf/pdfAdapter.ts"
+      ],
+      "@dopamindlabs/writer-pdf/bytes": [
+        "./src/pdf/pdfBytes.ts"
+      ],
+      "@dopamindlabs/writer-pdf/worker": [
+        "./src/pdf/pdfWorker.ts"
+      ]
+    }
   },
-  "include": ["src/pdf", "src/pdf-annotator", "src/viewer"]
+  "include": [
+    "src/pdf",
+    "src/pdf-annotator",
+    "src/viewer"
+  ]
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ensurePdfWorker } from '../pdf/pdfWorker.js';
+import { ensurePdfWorker } from '@dopamindlabs/writer-pdf/worker';
 import { usePdfDocument } from './usePdfDocument.js';
 
 export interface PdfLoad {

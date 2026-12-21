@@ -5,13 +5,13 @@ export const PINNED_PDFJS_VERSION = '6.5.438';
 let workerUrl = bundledWorker;
 
 /** The desktop host can supply an offline worker before opening a document. */
-export function configurePdfWorker(url: string): void {
+export const configurePdfWorker = (url: string): void => {
   workerUrl = url;
   ensurePdfWorker();
-}
+};
 
-export function ensurePdfWorker(): void {
+export const ensurePdfWorker = (): void => {
   if (pdfjs.GlobalWorkerOptions.workerSrc !== workerUrl) {
     pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
   }
-}
+};
