@@ -73,6 +73,12 @@ zoom, persistent highlights, offline reopening and removal.
 
 ## Contributing
 
+Follow [Writer’s coding standards](./CODING_STANDARDS.md), copied from Writer develop at `3552aa5`.
+Run `npm run lint` to check the project. The pre-commit hook checks staged files and CI checks the full project.
+
+To check for upstream changes after fetching Writer, run
+`git -C ../writer show origin/develop:CODING_STANDARDS.md | cmp - CODING_STANDARDS.md`.
+
 Run `npm ci` with Node.js 24 to install the Husky commit hook. Use
 `npm run commit` for a guided prompt or write a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/).
 CI checks the commit range and the PR title, including title edits. Use the same

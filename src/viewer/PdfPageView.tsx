@@ -1,11 +1,5 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
-import { Page } from '../pdf/pdfAdapter.js';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Page } from '@dopamindlabs/writer-pdf/adapter';
 
 interface PdfPageViewProps {
   pageLabel?: (page: number, total: number) => string;
@@ -34,32 +28,14 @@ export const PdfPageView = ({
   pageOverlay,
   onPageElement,
 }: PdfPageViewProps) => {
-  const root = useRef<HTMLDivElement | null>(null);
-  const [near, setNear] = useState(page <= 4);
+  const { root, near } = usePageVisibility(page, numPages);
   const [size, setSize] = useState({ width: 612, height: 792 });
-  useEffect(() => {
-    if (!root.current || numPages <= 4) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setNear(entry.isIntersecting);
-      },
-      {
-        root: root.current.closest('[data-testid="pdf-scroll"]'),
-        rootMargin: '800px 0px',
-      },
-    );
-    observer.observe(root.current);
-    return () => {
-      observer.disconnect();
-    };
-  }, [numPages]);
-
   const setRef = useCallback(
     (el: HTMLDivElement | null) => {
       root.current = el;
       onPageElement?.(page, el);
     },
-    [onPageElement, page],
+    [onPageElement, page, root],
   );
 
   return (
@@ -68,7 +44,9 @@ export const PdfPageView = ({
       data-testid="pdf-page"
       data-page-number={page}
       role="group"
-      aria-label={pageLabel?.(page, numPages) ?? `Page ${page} of ${numPages}`}
+      aria-label={
+        pageLabel?.(page, numPages) ?? `Page ${page.toString()} of ${numPages.toString()}`
+      }
       className="relative mx-auto shrink-0"
       style={{ width: size.width * scale, height: size.height * scale }}
     >
@@ -86,13 +64,33 @@ export const PdfPageView = ({
         />
       ) : null}
       {(near || numPages <= 4) && pageOverlay ? (
-        <div
-          className="pointer-events-none absolute inset-0"
-          data-testid="pdf-page-overlay"
-        >
+        <div className="pointer-events-none absolute inset-0" data-testid="pdf-page-overlay">
           {pageOverlay(page)}
         </div>
       ) : null}
     </div>
   );
+};
+
+const usePageVisibility = (page: number, numPages: number) => {
+  const root = useRef<HTMLDivElement | null>(null);
+  const [near, setNear] = useState(page <= 4);
+  useEffect(() => {
+    if (!root.current || numPages <= 4) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setNear(entry.isIntersecting);
+      },
+      {
+        root: root.current.closest('[data-testid="pdf-scroll"]'),
+        rootMargin: '800px 0px',
+      },
+    );
+    observer.observe(root.current);
+    return () => {
+      observer.disconnect();
+    };
+  }, [numPages]);
+
+  return { root, near };
 };

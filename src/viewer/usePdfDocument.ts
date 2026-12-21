@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { clonePdfBytes } from '../pdf/pdfBytes.js';
+import { clonePdfBytes } from '@dopamindlabs/writer-pdf/bytes';
 
 /**
  * The document handed to the pdf engine: a `data` view over a private copy of
