@@ -1,0 +1,32 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import { SAMPLE_ANNOTATIONS } from '@/stories/samples/sampleAnnotations';
+import { borderRecipe, type SwatchVariants } from '@/pdf-annotator/swatchRecipe';
+import { AnnotationList } from '@/pdf-annotator/AnnotationList';
+
+const meta = {
+  title: 'Shared with Writer/Highlight list',
+  component: AnnotationList,
+  args: {
+    annotations: SAMPLE_ANNOTATIONS,
+    colorBorderClassName: (id) => borderRecipe({ color: id as SwatchVariants['color'] }),
+    formatGroupLabel: (page) => `Page ${page}`,
+    formatTimestamp: () => '22 Dec, 14:05',
+    onActivate: fn(),
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-82">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof AnnotationList>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Filled: Story = {};
+export const Empty: Story = {
+  args: { annotations: [], emptySlot: <p className="text-[13px] text-ink-2">No highlights yet</p> },
+};

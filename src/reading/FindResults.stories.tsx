@@ -1,0 +1,33 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+import { Held } from '@/stories/Held';
+import { SAMPLE_RESULTS } from '@/stories/samples/sampleReading';
+import { SearchField } from '@/ui/SearchField';
+import { SidePanel } from './SidePanel';
+import { FindResults } from './FindResults';
+
+const meta = {
+  title: 'Reading/Find',
+  component: FindResults,
+  args: { query: 'attractor', results: SAMPLE_RESULTS, current: 0, onCurrentChange: fn() },
+  render: (args) => (
+    <div className="h-110">
+      <SidePanel title="Find" side="left" onClose={fn()}>
+        <div className="px-5 pb-2.5">
+          <SearchField label="Find in this PDF" value={args.query} onChange={fn()} />
+        </div>
+        <Held initial={args.current}>
+          {(current, setCurrent) => (
+            <FindResults {...args} current={current} onCurrentChange={setCurrent} />
+          )}
+        </Held>
+      </SidePanel>
+    </div>
+  ),
+} satisfies Meta<typeof FindResults>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Found: Story = {};
+export const NothingFound: Story = { args: { query: 'atractor', results: [] } };
