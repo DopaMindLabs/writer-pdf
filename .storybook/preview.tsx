@@ -27,11 +27,6 @@ const preview: Preview = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
-    options: {
-      storySort: {
-        order: ['Library', 'Reading', 'Settings', 'Parts', 'Shared with Writer'],
-      },
-    },
   },
   initialGlobals: { theme: 'light' },
   globalTypes: {
