@@ -3,12 +3,12 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 export interface SelectionStripNoteEditorProps {
   /** `bg-hl-*` class for the current colour dot shown in the header. */
   colorSwatchClassName: string;
-  /** Preformatted eyebrow, e.g. "P.12 · HIGHLIGHT + NOTE". */
+  /** Preformatted eyebrow, e.g. "P. 12 · Highlight + note". */
   eyebrow: string;
   placeholder: string;
-  /** "ESC CANCELS". */
+  /** "Esc cancels". */
   cancelHint: string;
-  /** "↵ SAVE". */
+  /** "↵ Save". */
   saveHint: string;
   initialValue?: string;
   saving?: boolean;
@@ -59,7 +59,7 @@ export const SelectionStripNoteEditor = ({
           aria-hidden="true"
           className={`h-3.5 w-3.5 rounded-full ${colorSwatchClassName}`}
         />
-        <span className="font-mono text-[10px] uppercase tracking-wider text-ink-2">
+        <span className="font-sans text-[12px] text-ink-3">
           {eyebrow}
         </span>
       </div>
@@ -77,7 +77,7 @@ export const SelectionStripNoteEditor = ({
         data-testid="strip-note-input"
         className="w-[250px] max-w-full min-w-0 resize-none border-0 border-b border-rule bg-transparent px-0 py-1 font-serif text-sm italic text-ink focus-visible:outline-1 focus-visible:outline-ink"
       />
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-2">
+      <div className="flex items-center justify-between font-sans text-[12px] text-ink-3">
         <span>{cancelHint}</span>
         <span>{saveHint}</span>
       </div>

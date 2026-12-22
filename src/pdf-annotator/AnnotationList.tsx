@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { AnnotationListRow } from './AnnotationListRow.js';
 import type { AnnotatorAnnotation } from './core/types.js';
 
-const GROUP_HEADER = 'px-5 pb-1 pt-3.5 font-mono text-[10px] uppercase tracking-wider text-ink-2';
+const GROUP_HEADER = 'px-5 pb-1 pt-3.5 font-sans text-[12px] text-ink-3';
 
 export interface AnnotationListProps {
   annotations: AnnotatorAnnotation[];
