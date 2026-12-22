@@ -67,7 +67,11 @@ yet.
 The group **Screens** shows all 71 designed screens, for desktop, tablet and phone, as plain
 HTML. The files are in `docs/screens` and also open straight in a browser after `npm ci`. They
 are drawings to build from, not app code: links between screens work, other controls do not.
-Where a screen and a part differ, follow the part, because parts pass the accessibility checks.
+For looks, follow the screen. For accessibility, follow the part, because parts are tested.
+
+The group **Guides** holds the [design guide](docs/design-guide.md) and the
+[functional spec](docs/functional-spec.md) for the whole app. The spec opens with the
+decisions still to be made.
 
 Parts live in `src/ui`, `src/shelf`, `src/reading` and `src/settings`, each with its story
 beside it. Colours come from `src/ui/tokens.css`. The group **Shared with Writer** shows the
