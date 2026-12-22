@@ -62,6 +62,28 @@ build and check the route locally. Use `npm run dev` for hot reload.
 The PDF.js worker runs in the browser and the library uses IndexedDB.
 No service bindings are needed. Build the Tauri desktop window separately.
 
+### Preview smoke tests
+
+[E2E smoke (Vercel preview)](.github/workflows/e2e-preview.yml) runs Chromium
+against successful previews. It checks the empty library, opens the local
+two-page test PDF and verifies rendering and navigation. Browser content
+security policy violations fail the run. `npm test` still uses the local build.
+
+Set `VERCEL_AUTOMATION_BYPASS_SECRET` in GitHub Actions using this project's
+Vercel **Protection Bypass for Automation** value. The workflow reports a
+skip if it is missing. Only a validated PDF preview receives the initial
+request header. The temporary cookie file is removed after the run.
+
+GitHub delivers deployment events and manual runs once the workflow is on
+the default branch. While `main` is the default, pushes to `develop` also
+wait for the commit's Vercel status and test its branch URL. After switching
+the GitHub default to `develop`, keep Vercel's production branch set to `main`.
+
+To retest, use **Run workflow** with the full HTTPS preview origin. Locally,
+install Chromium and set the automation secret in your environment for a
+protected preview, then run
+`E2E_BASE_URL=https://writer-pdf-git-develop-shavindra.vercel.app npm run test:preview`.
+
 ## Library
 
 Open or drop an unlocked PDF up to 100 MiB. Navigate one page at a time,
