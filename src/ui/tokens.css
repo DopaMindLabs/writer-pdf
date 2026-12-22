@@ -1,0 +1,125 @@
+/* Values follow Writer's design system. Components use the token classes, never raw colours. */
+:root,
+[data-theme='light'] {
+  --paper: #ffffff;
+  --paper-2: #fafafa;
+  --ink: #111111;
+  --ink-2: #404040;
+  --ink-3: #737373;
+  --rule: #e5e5e5;
+  --rule-s: #f0f0f0;
+  --track: #e5e5e5;
+  --desk: #f4f4f4;
+  --hl-yellow: #fff3a8;
+  --hl-blue: #cfe3fa;
+  --hl-green: #d6ebcf;
+  --hl-pink: #ffd6e0;
+  --hl-ash: #e0cff0;
+  /* Colour choices look the same in every theme. */
+  --swatch-yellow: #fff3a8;
+  --swatch-blue: #cfe3fa;
+  --swatch-green: #d6ebcf;
+  --swatch-pink: #ffd6e0;
+  --swatch-ash: #e0cff0;
+  --edge-yellow: #dcb93a;
+  --edge-blue: #6f9fd8;
+  --edge-green: #7fb573;
+  --edge-pink: #dd7d98;
+  --edge-ash: #a583cc;
+  --page-white: #ffffff;
+  --page-cream: #fbf6ea;
+  --page-grey: #ececec;
+  --page-dark: #1a1a1a;
+  --page-ink: #111111;
+  --page-ink-inverse: #f5f5f5;
+  --cover-line: #cfcfcf;
+  --cover-navy: #27405c;
+  --cover-green: #2f5d50;
+  --shadow-popover: 0 8px 28px rgb(17 17 17 / 0.09), 0 1px 3px rgb(17 17 17 / 0.05);
+}
+
+[data-theme='dark'] {
+  --paper: #111111;
+  --paper-2: #1a1a1a;
+  --ink: #f5f5f5;
+  --ink-2: #c8c8c8;
+  --ink-3: #9a9a9a;
+  --rule: #2c2c2c;
+  --rule-s: #1f1f1f;
+  --track: #2c2c2c;
+  --desk: #0a0a0a;
+  --hl-yellow: #4a4318;
+  --hl-blue: #1d3449;
+  --hl-green: #23381e;
+  --hl-pink: #4d2a34;
+  --hl-ash: #3b2d4b;
+  --shadow-popover: 0 8px 28px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.3);
+}
+
+[data-theme='hc-light'] {
+  --paper: #ffffff;
+  --paper-2: #ffffff;
+  --ink: #000000;
+  --ink-2: #000000;
+  --ink-3: #1a1a1a;
+  --rule: #000000;
+  --rule-s: #1a1a1a;
+  --track: #b3b3b3;
+  --desk: #ffffff;
+}
+
+[data-theme='hc-dark'] {
+  --paper: #000000;
+  --paper-2: #000000;
+  --ink: #ffffff;
+  --ink-2: #ffffff;
+  --ink-3: #e5e5e5;
+  --rule: #ffffff;
+  --rule-s: #e5e5e5;
+  --track: #595959;
+  --desk: #000000;
+  --hl-yellow: #4a4318;
+  --hl-blue: #1d3449;
+  --hl-green: #23381e;
+  --hl-pink: #4d2a34;
+  --hl-ash: #3b2d4b;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-s: var(--rule-s);
+  --color-track: var(--track);
+  --color-desk: var(--desk);
+  --color-hl-yellow: var(--hl-yellow);
+  --color-hl-blue: var(--hl-blue);
+  --color-hl-green: var(--hl-green);
+  --color-hl-pink: var(--hl-pink);
+  --color-hl-ash: var(--hl-ash);
+  --color-swatch-yellow: var(--swatch-yellow);
+  --color-swatch-blue: var(--swatch-blue);
+  --color-swatch-green: var(--swatch-green);
+  --color-swatch-pink: var(--swatch-pink);
+  --color-swatch-ash: var(--swatch-ash);
+  --color-edge-yellow: var(--edge-yellow);
+  --color-edge-blue: var(--edge-blue);
+  --color-edge-green: var(--edge-green);
+  --color-edge-pink: var(--edge-pink);
+  --color-edge-ash: var(--edge-ash);
+  --color-page-white: var(--page-white);
+  --color-page-cream: var(--page-cream);
+  --color-page-grey: var(--page-grey);
+  --color-page-dark: var(--page-dark);
+  --color-page-ink: var(--page-ink);
+  --color-page-ink-inverse: var(--page-ink-inverse);
+  --color-cover-line: var(--cover-line);
+  --color-cover-navy: var(--cover-navy);
+  --color-cover-green: var(--cover-green);
+  --shadow-popover: var(--shadow-popover);
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+}

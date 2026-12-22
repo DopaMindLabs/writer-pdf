@@ -7,7 +7,10 @@
     "strict": true,
     "skipLibCheck": true,
     "types": ["vite/client", "node"],
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src", "tests", "playwright*.ts", "vite.config.ts"]
+  "include": ["src", "tests", "playwright*.ts", "vite.config.ts", ".storybook"]
 }
