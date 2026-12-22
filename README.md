@@ -7,10 +7,11 @@ Writer checkout, a backend or a Writer account.
 ## Use as a package
 
 `@dopamindlabs/writer-pdf` is a React 19 ESM package for Vite hosts. The standalone
-app imports the same public entry points as Writer. Run `npm run build:package`
-to generate JavaScript and declarations in `lib/`. Run `npm pack` to build a
-versioned archive containing just the library, manifest, documentation and licence.
-The Tauri shell and IndexedDB library are application code and stay out of the archive.
+app imports the same public entry points as Writer. To install from Git, use
+`git+https://github.com/DopaMindLabs/writer-pdf.git#<commit>` as the dependency
+and replace `<commit>` with the full commit hash. Run `npm install` and commit
+both npm manifests. npm runs `prepare` to build the library and declarations.
+The standalone Tauri shell and IndexedDB library stay outside the package.
 
 | Import | Purpose |
 | --- | --- |
@@ -73,7 +74,7 @@ zoom, persistent highlights, offline reopening and removal.
 
 ## Contributing
 
-Follow [Writer’s coding standards](./CODING_STANDARDS.md), copied from Writer develop at `3552aa5`.
+Follow [Writer’s coding standards](./CODING_STANDARDS.md), kept in sync with Writer develop.
 Run `npm run lint` to check the project. The pre-commit hook checks staged files and CI checks the full project.
 
 To check for upstream changes after fetching Writer, run
@@ -110,8 +111,8 @@ The release contains the tested npm package, web build, unsigned desktop
 builds and `SHA256SUMS`. To retry delivery, run **Release** from the existing
 version tag. The workflow verifies the tag against the tested commit.
 
-Writer can install the release tarball directly with `npm install ./vendor/dopamindlabs-writer-pdf-<version>.tgz`.
-Keep the archive and npm lockfile together in the consuming repository.
+Run `npm run check:git-install` to verify that a fresh consumer can install
+the current Git commit and resolve the viewer, annotations, worker and styles.
 
 ### Repository setup
 
