@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search every PDF</title>
+    <link rel="stylesheet" href="screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 1440px; height: 880px">
+      <div style="display: flex; height: 100%">
+        <nav
+          aria-label="Search"
+          class="c"
+          style="
+            width: 224px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--rule);
+            background: var(--paper-2);
+            box-sizing: border-box;
+          "
+        >
+          <div class="ttl" style="font-size: 24px; padding: 20px 20px 18px">PDF</div>
+          <div style="padding: 0 20px 8px">
+            <div
+              class="r t"
+              style="
+                height: 32px;
+                box-sizing: border-box;
+                gap: 8px;
+                padding: 0 2px 0 10px;
+                border: 1px solid var(--ink);
+                background: var(--paper);
+              "
+            >
+              <span style="display: flex; color: var(--ink-3)"
+                ><svg width="14" height="14" aria-hidden="true">
+                  <use href="#i-search"></use></svg></span
+              ><input
+                aria-label="Search"
+                value="attractor"
+                style="flex: 1; min-width: 0; width: 40px; color: var(--ink)"
+              /><a class="g" href="library.html" aria-label="Clear search" title="Clear search"
+                ><svg aria-hidden="true"><use href="#i-x"></use></svg
+              ></a>
+            </div>
+          </div>
+          <div style="padding: 0 20px 2px">
+            <a class="pri" href="add-a-pdf.html" style="width: 100%"
+              ><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"></use></svg>Add
+              PDF</a
+            >
+          </div>
+          <div class="cap" style="padding: 18px 20px 8px">Show</div>
+          <button
+            class="r t"
+            aria-current="true"
+            style="
+              width: 100%;
+              gap: 10px;
+              padding: 6px 20px;
+              text-align: left;
+              background: var(--paper);
+              color: var(--ink);
+              font-weight: 500;
+              box-shadow: inset 1px 0 var(--ink);
+            "
+          >
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-search"></use></svg
+            ><span style="flex: 1">Everything</span><span class="cap">21</span></button
+          ><button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-library"></use></svg
+            ><span style="flex: 1">Titles</span><span class="cap">1</span></button
+          ><button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-text-search"></use></svg
+            ><span style="flex: 1">Inside PDFs</span><span class="cap">16</span></button
+          ><button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-highlighter"></use></svg
+            ><span style="flex: 1">Highlights</span><span class="cap">3</span></button
+          ><button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-message-square"></use></svg
+            ><span style="flex: 1">Notes</span><span class="cap">1</span>
+          </button>
+          <div class="cap" style="padding: 18px 20px 8px">Highlight colour</div>
+          <div
+            role="group"
+            aria-label="Highlight colour"
+            class="r"
+            style="gap: 12px; padding: 0 20px"
+          >
+            <button
+              aria-label="Key idea"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #fff3a8;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button
+            ><button
+              aria-label="Method"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #cfe3fa;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button
+            ><button
+              aria-label="Evidence"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #d6ebcf;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button
+            ><button
+              aria-label="Question"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #ffd6e0;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button
+            ><button
+              aria-label="To cite"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #e0cff0;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button>
+          </div>
+          <div class="cap" style="padding: 18px 20px 8px">Where</div>
+          <div style="padding: 0 20px">
+            <div role="group" aria-label="Where" style="display: flex; gap: 6px; flex-wrap: wrap">
+              <button class="chip on" aria-pressed="true">Everywhere</button
+              ><button class="chip" aria-pressed="false">Thesis reading</button
+              ><button class="chip" aria-pressed="false">Lectures</button
+              ><button class="chip" aria-pressed="false">Methods</button>
+            </div>
+          </div>
+          <div class="cap" style="padding: 18px 20px 8px">Status</div>
+          <div style="padding: 0 20px">
+            <div role="group" aria-label="Status" style="display: flex; gap: 6px; flex-wrap: wrap">
+              <button class="chip on" aria-pressed="true">Any</button
+              ><button class="chip" aria-pressed="false">Reading</button
+              ><button class="chip" aria-pressed="false">To read</button
+              ><button class="chip" aria-pressed="false">Finished</button>
+            </div>
+          </div>
+          <span style="flex: 1"></span>
+          <div style="padding: 12px">
+            <a class="g" href="settings-reading.html" aria-label="Settings" title="Settings"
+              ><svg aria-hidden="true"><use href="#i-settings"></use></svg
+            ></a>
+          </div>
+        </nav>
+        <main style="flex: 1; padding: 20px 40px; min-width: 0; overflow: hidden">
+          <div class="r" style="height: 32px; margin-bottom: 20px">
+            <h1 class="ttl" style="font-size: 24px">Results for “attractor”</h1>
+            <span style="flex: 1"></span
+            ><button class="g" aria-label="Save this search" title="Save this search">
+              <svg aria-hidden="true"><use href="#i-bookmark-plus"></use></svg></button
+            ><button class="g" aria-label="Sort" title="Sort">
+              <svg aria-hidden="true"><use href="#i-arrow-up-down"></use></svg>
+            </button>
+          </div>
+          <section style="display: flex; gap: 24px; margin-bottom: 30px">
+            <div style="width: 76px; flex-shrink: 0">
+              <span
+                style="
+                  display: block;
+                  position: relative;
+                  width: 100%;
+                  aspect-ratio: 120/164;
+                  background: #fff;
+                  outline: 1px solid var(--rule);
+                  overflow: hidden;
+                "
+                ><svg
+                  viewBox="0 0 120 164"
+                  aria-hidden="true"
+                  style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"
+                >
+                  <text
+                    x="12"
+                    y="30.0"
+                    font-size="11"
+                    fill="#1c1c1c"
+                    text-anchor="start"
+                    font-weight="500"
+                    font-family="'Source Serif 4',serif"
+                  >
+                    Dynamic
+                  </text>
+                  <text
+                    x="12"
+                    y="42.8"
+                    font-size="11"
+                    fill="#1c1c1c"
+                    text-anchor="start"
+                    font-weight="500"
+                    font-family="'Source Serif 4',serif"
+                  >
+                    systems theory
+                  </text>
+                  <rect x="12" y="60" width="50" height="1.6" fill="#a8a8a8"></rect>
+                  <rect x="12" y="77.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="84.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="91.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="98.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="105.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="112.2" width="46.4" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="119.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="126.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="133.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="140.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="147.2" width="96.0" height="1.6" fill="#cfcfcf"></rect></svg
+              ></span>
+            </div>
+            <div style="flex: 1; min-width: 0; max-width: 760px">
+              <div class="r" style="height: 30px">
+                <h2 class="ttl" style="font-size: 17px; flex: 1">Dynamic systems theory</h2>
+                <span class="cap">3 of 9</span>
+              </div>
+              <a
+                href="find-in-this-pdf.html"
+                class="r"
+                style="
+                  gap: 20px;
+                  padding: 9px 0;
+                  border-top: 1px solid var(--rule-s);
+                  align-items: baseline;
+                "
+                ><span class="cap" style="width: 56px; flex-shrink: 0">Page 12</span
+                ><span
+                  style="
+                    flex: 1;
+                    font-family: &quot;Source Serif 4&quot;, serif;
+                    font-size: 15px;
+                    line-height: 23px;
+                    color: var(--ink-2);
+                  "
+                  >A state that draws in nearby trajectories is called an
+                  <b style="font-weight: 600; color: var(--ink)">attractor</b>.</span
+                ></a
+              ><a
+                href="find-in-this-pdf.html"
+                class="r"
+                style="
+                  gap: 20px;
+                  padding: 9px 0;
+                  border-top: 1px solid var(--rule-s);
+                  align-items: baseline;
+                "
+                ><span class="cap" style="width: 56px; flex-shrink: 0">Page 13</span
+                ><span
+                  style="
+                    flex: 1;
+                    font-family: &quot;Source Serif 4&quot;, serif;
+                    font-size: 15px;
+                    line-height: 23px;
+                    color: var(--ink-2);
+                  "
+                  >…the pair is said to be coupled, and its
+                  <b style="font-weight: 600; color: var(--ink)">attractors</b> need not belong to
+                  either part on its own.</span
+                ></a
+              ><a
+                href="find-in-this-pdf.html"
+                class="r"
+                style="
+                  gap: 20px;
+                  padding: 9px 0;
+                  border-top: 1px solid var(--rule-s);
+                  align-items: baseline;
+                "
+                ><span class="cap" style="width: 56px; flex-shrink: 0">Page 27</span
+                ><span
+                  style="
+                    flex: 1;
+                    font-family: &quot;Source Serif 4&quot;, serif;
+                    font-size: 15px;
+                    line-height: 23px;
+                    color: var(--ink-2);
+                  "
+                  ><span style="background: #fff3a8"
+                    >An <b style="font-weight: 600; color: var(--ink)">attractor</b> can be a single
+                    state, a cycle, or something that never quite repeats.</span
+                  ></span
+                ></a
+              >
+            </div>
+          </section>
+          <section style="display: flex; gap: 24px; margin-bottom: 30px">
+            <div style="width: 76px; flex-shrink: 0">
+              <span
+                style="
+                  display: block;
+                  position: relative;
+                  width: 100%;
+                  aspect-ratio: 120/164;
+                  background: #fff;
+                  outline: 1px solid var(--rule);
+                  overflow: hidden;
+                "
+                ><svg
+                  viewBox="0 0 120 164"
+                  aria-hidden="true"
+                  style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"
+                >
+                  <rect width="120" height="164" fill="#f4f4f4"></rect>
+                  <rect x="8" y="26" width="104" height="58" fill="#161616"></rect>
+                  <text
+                    x="16"
+                    y="50.0"
+                    font-size="10"
+                    fill="#fff"
+                    text-anchor="start"
+                    font-weight="500"
+                    font-family="'Source Serif 4',serif"
+                  >
+                    Attractors
+                  </text>
+                  <rect
+                    x="8.500"
+                    y="92.500"
+                    width="49"
+                    height="28"
+                    fill="#fff"
+                    stroke="#dcdcdc"
+                  ></rect>
+                  <rect
+                    x="62.500"
+                    y="92.500"
+                    width="49"
+                    height="28"
+                    fill="#fff"
+                    stroke="#dcdcdc"
+                  ></rect>
+                  <rect x="13" y="100.2" width="36.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="13" y="106.2" width="36.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="13" y="112.2" width="36.0" height="1.6" fill="#cfcfcf"></rect>
+                  <path
+                    d="M68 114C76 96 84 118 90 106S102 108 106 104"
+                    fill="none"
+                    stroke="#7a7a7a"
+                  ></path></svg
+              ></span>
+            </div>
+            <div style="flex: 1; min-width: 0; max-width: 760px">
+              <div class="r" style="height: 30px">
+                <h2 class="ttl" style="font-size: 17px; flex: 1">
+                  Lecture 4, <b style="font-weight: 600; color: var(--ink)">attractors</b>
+                </h2>
+                <span class="cap">2 of 6</span>
+              </div>
+              <a
+                href="#"
+                class="r"
+                style="
+                  gap: 20px;
+                  padding: 9px 0;
+                  border-top: 1px solid var(--rule-s);
+                  align-items: baseline;
+                "
+                ><span class="cap" style="width: 56px; flex-shrink: 0">Page 3</span
+                ><span
+                  style="
+                    flex: 1;
+                    font-family: &quot;Source Serif 4&quot;, serif;
+                    font-size: 15px;
+                    line-height: 23px;
+                    color: var(--ink-2);
+                  "
+                  >What makes a state an
+                  <b style="font-weight: 600; color: var(--ink)">attractor</b>?</span
+                ></a
+              ><a
+                href="#"
+                class="r"
+                style="
+                  gap: 20px;
+                  padding: 9px 0;
+                  border-top: 1px solid var(--rule-s);
+                  align-items: baseline;
+                "
+                ><span class="cap" style="width: 56px; flex-shrink: 0">Page 18</span
+                ><span
+                  style="
+                    flex: 1;
+                    font-family: &quot;Source Serif 4&quot;, serif;
+                    font-size: 15px;
+                    line-height: 23px;
+                    color: var(--ink-2);
+                  "
+                  ><span style="background: #d6ebcf"
+                    >Exercise: find both
+                    <b style="font-weight: 600; color: var(--ink)">attractors</b>, then say which
+                    push reaches each.</span
+                  ></span
+                ></a
+              >
+            </div>
+          </section>
+          <section style="display: flex; gap: 24px; margin-bottom: 30px">
+            <div style="width: 76px; flex-shrink: 0">
+              <span
+                style="
+                  display: block;
+                  position: relative;
+                  width: 100%;
+                  aspect-ratio: 120/164;
+                  background: #fff;
+                  outline: 1px solid var(--rule);
+                  overflow: hidden;
+                "
+                ><svg
+                  viewBox="0 0 120 164"
+                  aria-hidden="true"
+                  style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"
+                >
+                  <text
+                    x="12"
+                    y="22.0"
+                    font-size="9"
+                    fill="#1c1c1c"
+                    text-anchor="start"
+                    font-weight="500"
+                    font-family="'Source Serif 4',serif"
+                  >
+                    Reaching
+                  </text>
+                  <text
+                    x="12"
+                    y="32.4"
+                    font-size="9"
+                    fill="#1c1c1c"
+                    text-anchor="start"
+                    font-weight="500"
+                    font-family="'Source Serif 4',serif"
+                  >
+                    in the dark
+                  </text>
+                  <rect x="12" y="44" width="44" height="1.6" fill="#a8a8a8"></rect>
+                  <rect x="12" y="63.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="69.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="76.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="82.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="88.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="95.2" width="21.7" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="101.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="108.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="114.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="120.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="127.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="133.6" width="19.6" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="140.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="146.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="63.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="69.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="76.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="82.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="88.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="95.2" width="24.2" height="1.6" fill="#cfcfcf"></rect>
+                  <rect
+                    x="63.5"
+                    y="104.500"
+                    width="44"
+                    height="26"
+                    fill="none"
+                    stroke="#d0d0d0"
+                  ></rect>
+                  <path
+                    d="M67 126L76 112 84 118 92 108 104 122"
+                    fill="none"
+                    stroke="#7a7a7a"
+                  ></path>
+                  <rect x="63" y="139.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="145.6" width="45.0" height="1.6" fill="#cfcfcf"></rect></svg
+              ></span>
+            </div>
+            <div style="flex: 1; min-width: 0; max-width: 760px">
+              <div class="r" style="height: 30px">
+                <h2 class="ttl" style="font-size: 17px; flex: 1">Reaching in the dark</h2>
+                <span class="cap">1 of 6</span>
+              </div>
+              <a
+                href="#"
+                class="r"
+                style="
+                  gap: 20px;
+                  padding: 9px 0;
+                  border-top: 1px solid var(--rule-s);
+                  align-items: baseline;
+                "
+                ><span class="cap" style="width: 56px; flex-shrink: 0">Page 5</span
+                ><span
+                  style="
+                    flex: 1;
+                    font-family: &quot;Source Serif 4&quot;, serif;
+                    font-size: 15px;
+                    line-height: 23px;
+                    color: var(--ink-2);
+                  "
+                  ><span style="background: #cfe3fa"
+                    >The target behaves as an
+                    <b style="font-weight: 600; color: var(--ink)">attractor</b> for the hand, even
+                    when the light goes out.</span
+                  ></span
+                ></a
+              >
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"></path> <path d="M17 20V4"></path> <path d="m3 8 4-4 4 4"></path> <path d="M7 4v16"></path></symbol>
+        <symbol id="i-bookmark-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6"></path> <path d="M15 10H9"></path> <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"></path></symbol>
+        <symbol id="i-highlighter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
+        <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"></path> <path d="M12 6v14"></path> <path d="M8 8v12"></path> <path d="M4 4v16"></path></symbol>
+        <symbol id="i-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path> <path d="M12 5v14"></path></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path> <circle cx="12" cy="12" r="3"></circle></symbol>
+        <symbol id="i-text-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H3"></path> <path d="M10 12H3"></path> <path d="M10 19H3"></path> <circle cx="17" cy="15" r="3"></circle> <path d="m21 19-1.9-1.9"></path></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings, library and backup</title>
+    <link rel="stylesheet" href="screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 1440px; height: 880px">
+      <div style="display: flex; height: 100%">
+        <nav
+          aria-label="Settings"
+          class="c"
+          style="
+            width: 224px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--rule);
+            background: var(--paper-2);
+            box-sizing: border-box;
+          "
+        >
+          <div class="r" style="padding: 18px 20px 16px 12px; gap: 4px">
+            <a class="g" href="library.html" aria-label="Library" title="Library">
+              <svg aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+            </a>
+            <span class="ttl" style="font-size: 24px; line-height: 32px">Settings</span>
+          </div>
+          <div style="padding: 0 20px 16px">
+            <label
+              class="r t"
+              style="
+                height: 32px;
+                box-sizing: border-box;
+                gap: 8px;
+                padding: 0 10px;
+                border: 1px solid var(--rule);
+                background: var(--paper);
+                color: var(--ink-3);
+              "
+            >
+              <svg width="14" height="14" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input
+                aria-label="Search settings"
+                placeholder="Search"
+                style="flex: 1; min-width: 0; width: 40px; color: var(--ink)"
+              />
+            </label>
+          </div>
+          <a href="settings-reading.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-a-large-small"></use></svg>
+            Reading
+          </a>
+          <a href="settings-highlights.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-highlighter"></use></svg>
+            Highlights
+          </a>
+          <a href="settings-focus.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-focus"></use></svg>
+            Focus
+          </a>
+          <a href="settings-citations.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-quote"></use></svg>
+            Citations
+          </a>
+          <div style="height: 16px"></div>
+          <a href="settings-appearance.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-sun-moon"></use></svg>
+            Appearance
+          </a>
+          <a href="settings-pen-and-touch.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-pen-line"></use></svg>
+            Pen and touch
+          </a>
+          <a href="settings-buttons.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-panel-bottom"></use></svg>
+            Buttons
+          </a>
+          <a href="settings-shortcuts.html" class="r t" style="gap: 10px; padding: 7px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+            Shortcuts
+          </a>
+          <div style="height: 16px"></div>
+          <a
+            href="settings-library-and-backup.html"
+            class="r t"
+            aria-current="page"
+            style="
+              gap: 10px;
+              padding: 7px 20px;
+              background: var(--paper);
+              color: var(--ink);
+              font-weight: 500;
+              box-shadow: inset 1px 0 var(--ink);
+            "
+          >
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-library"></use></svg>
+            Library and backup
+          </a>
+          <span style="flex: 1"></span>
+          <a href="#" class="cap" style="padding: 16px 20px">Version 0.1.1</a>
+        </nav>
+        <main style="flex: 1; min-width: 0; padding: 20px 40px; overflow: hidden">
+          <div class="r" style="height: 32px; margin-bottom: 24px">
+            <h1 class="ttl" style="font-size: 24px">Library and backup</h1>
+            <span style="flex: 1"></span>
+          </div>
+          <div style="display: flex; gap: 64px">
+            <div style="width: 600px; flex-shrink: 0">
+              <section style="margin-top: 0px">
+                <h2
+                  class="cap"
+                  style="font-weight: 400; margin: 0; padding-bottom: 6px; color: var(--ink-3)"
+                >
+                  Adding
+                </h2>
+                <div
+                  class="r"
+                  style="
+                    justify-content: space-between;
+                    gap: 24px;
+                    min-height: 48px;
+                    border-bottom: 1px solid var(--rule-s);
+                  "
+                >
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">
+                    Put new PDFs in
+                  </span>
+                  <div
+                    role="group"
+                    aria-label="Put new PDFs in"
+                    style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end"
+                  >
+                    <button class="chip" aria-pressed="false">Reading</button>
+                    <button class="chip on" aria-pressed="true">To read</button>
+                    <button class="chip" aria-pressed="false">Finished</button>
+                  </div>
+                </div>
+                <div class="r" style="justify-content: space-between; gap: 24px; min-height: 48px">
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">Then</span>
+                  <div
+                    role="group"
+                    aria-label="Then"
+                    style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end"
+                  >
+                    <button class="chip on" aria-pressed="true">Stay here</button>
+                    <button class="chip" aria-pressed="false">Open it</button>
+                  </div>
+                </div>
+              </section>
+              <section style="margin-top: 24px">
+                <h2
+                  class="cap"
+                  style="font-weight: 400; margin: 0; padding-bottom: 6px; color: var(--ink-3)"
+                >
+                  Removing
+                </h2>
+                <div class="r" style="justify-content: space-between; gap: 24px; min-height: 48px">
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">
+                    Keep removed PDFs for
+                  </span>
+                  <button
+                    aria-haspopup="listbox"
+                    aria-label="Keep removed PDFs for: 30 days"
+                    class="r"
+                    style="
+                      width: 200px;
+                      height: 28px;
+                      justify-content: space-between;
+                      font-size: 13px;
+                    "
+                  >
+                    30 days
+                    <svg width="14" height="14" aria-hidden="true">
+                      <use href="#i-chevron-down"></use>
+                    </svg>
+                  </button>
+                </div>
+              </section>
+              <section style="margin-top: 24px">
+                <h2
+                  class="cap"
+                  style="font-weight: 400; margin: 0; padding-bottom: 6px; color: var(--ink-3)"
+                >
+                  On this device
+                </h2>
+                <div class="r" style="justify-content: space-between; gap: 24px; min-height: 48px">
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">
+                    12 PDFs and 64 highlights
+                  </span>
+                  <span style="font-size: 14px; color: var(--ink-2)">318 MB</span>
+                </div>
+              </section>
+              <section style="margin-top: 24px">
+                <h2
+                  class="cap"
+                  style="font-weight: 400; margin: 0; padding-bottom: 6px; color: var(--ink-3)"
+                >
+                  Backup
+                </h2>
+                <div
+                  class="r"
+                  style="
+                    justify-content: space-between;
+                    gap: 24px;
+                    min-height: 48px;
+                    border-bottom: 1px solid var(--rule-s);
+                  "
+                >
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">Save to</span>
+                  <span class="r" style="gap: 16px">
+                    <span style="font-size: 14px; color: var(--ink-2)">Documents, PDF backup</span>
+                    <button class="sec">Change</button>
+                  </span>
+                </div>
+                <div
+                  class="r"
+                  style="
+                    justify-content: space-between;
+                    gap: 24px;
+                    min-height: 48px;
+                    border-bottom: 1px solid var(--rule-s);
+                  "
+                >
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">
+                    How often
+                  </span>
+                  <div
+                    role="group"
+                    aria-label="How often"
+                    style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end"
+                  >
+                    <button class="chip" aria-pressed="false">Daily</button>
+                    <button class="chip on" aria-pressed="true">Weekly</button>
+                    <button class="chip" aria-pressed="false">Off</button>
+                  </div>
+                </div>
+                <div
+                  class="r"
+                  style="
+                    justify-content: space-between;
+                    gap: 24px;
+                    min-height: 48px;
+                    border-bottom: 1px solid var(--rule-s);
+                  "
+                >
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">
+                    Last backup
+                  </span>
+                  <span class="r" style="gap: 16px">
+                    <span style="font-size: 14px; color: var(--ink-2)">Sunday, 18:02</span>
+                    <button class="sec">Back up now</button>
+                  </span>
+                </div>
+                <div class="r" style="justify-content: space-between; gap: 24px; min-height: 48px">
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">
+                    Bring back a backup
+                  </span>
+                  <button class="sec">Choose file</button>
+                </div>
+              </section>
+              <section style="margin-top: 24px">
+                <h2
+                  class="cap"
+                  style="font-weight: 400; margin: 0; padding-bottom: 6px; color: var(--ink-3)"
+                >
+                  Start again
+                </h2>
+                <div class="r" style="justify-content: space-between; gap: 24px; min-height: 48px">
+                  <span style="font-size: 14px; line-height: 20px; color: var(--ink)">
+                    Delete every PDF and highlight
+                  </span>
+                  <button class="sec">Delete all</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-a-large-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16"></path> <path d="M15.697 14h5.606"></path> <path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"></path> <path d="M3.304 13h6.392"></path></symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></symbol>
+        <symbol id="i-focus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle> <path d="M3 7V5a2 2 0 0 1 2-2h2"></path> <path d="M17 3h2a2 2 0 0 1 2 2v2"></path> <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path> <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></symbol>
+        <symbol id="i-highlighter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
+        <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path> <path d="M12 12h.01"></path> <path d="M14 8h.01"></path> <path d="M16 12h.01"></path> <path d="M18 8h.01"></path> <path d="M6 8h.01"></path> <path d="M7 16h10"></path> <path d="M8 12h.01"></path> <rect width="20" height="16" x="2" y="4" rx="2"></rect></symbol>
+        <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"></path> <path d="M12 6v14"></path> <path d="M8 8v12"></path> <path d="M4 4v16"></path></symbol>
+        <symbol id="i-panel-bottom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect> <path d="M3 15h18"></path></symbol>
+        <symbol id="i-pen-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21h8"></path> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></symbol>
+        <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle></symbol>
+        <symbol id="i-sun-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"></path> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"></path> <path d="M16 12a4 4 0 0 0-4-4"></path> <path d="m19 5-1.256 1.256"></path> <path d="M20 12h2"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

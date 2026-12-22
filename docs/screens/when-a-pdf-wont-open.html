@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When a PDF won’t open</title>
+    <link rel="stylesheet" href="screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 960px; height: 620px">
+      <div
+        style="
+          background: var(--desk);
+          height: 100%;
+          box-sizing: border-box;
+          padding: 40px;
+          display: grid;
+          grid-template-columns: 400px 400px;
+          gap: 28px;
+          justify-content: center;
+          align-content: center;
+        "
+      >
+        <section
+          role="dialog"
+          aria-label="This PDF needs a password"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">This PDF needs a password</h2>
+          <p class="t" style="margin: 0; line-height: 20px">The password stays on this device.</p>
+          <div>
+            <label for="pw" class="cap">Password</label>
+            <div class="r" style="border-bottom: 1px solid var(--ink); height: 30px">
+              <input id="pw" type="password" value="xxxxxxxx" style="flex: 1; font-size: 14px" />
+              <button class="g" aria-label="Show password" title="Show password">
+                <svg aria-hidden="true"><use href="#i-eye"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <button class="sec">Cancel</button>
+            <button class="pri">Open</button>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="You already have this PDF"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">You already have this PDF</h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            “Reaching in the dark” is in Thesis reading, with 11 highlights.
+          </p>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <button class="sec">Add a second copy</button>
+            <button class="pri">Open mine</button>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="This file is damaged"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">This file is damaged</h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            Part of it is missing, so its pages can’t be shown. Downloading it again usually fixes
+            this.
+          </p>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <button class="sec">Close</button>
+            <button class="pri">Choose another</button>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="This PDF is too big"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">This PDF is too big</h2>
+          <p class="t" style="margin: 0; line-height: 20px">It is 148 MB. The limit is 100 MB.</p>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <button class="sec">Close</button>
+            <button class="pri">Choose another</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path> <circle cx="12" cy="12" r="3"></circle></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

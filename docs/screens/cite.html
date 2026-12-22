@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cite</title>
+    <link rel="stylesheet" href="screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 560px; height: 452px">
+      <div role="dialog" aria-label="Cite" class="c" style="height: 100%">
+        <div style="padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--rule)">
+          <div class="r" style="justify-content: space-between; height: 28px">
+            <h1 class="ttl" style="font-size: 17px">Cite</h1>
+            <span class="r"
+              ><a class="g" href="reading.html" aria-label="Close" title="Close"
+                ><svg aria-hidden="true"><use href="#i-x"></use></svg></a
+            ></span>
+          </div>
+        </div>
+        <div class="c" style="flex: 1; padding: 22px 24px; gap: 20px">
+          <div>
+            <div role="group" aria-label="Style" style="display: flex; gap: 6px; flex-wrap: wrap">
+              <button class="chip on" aria-pressed="true">Harvard</button
+              ><button class="chip" aria-pressed="false">APA</button
+              ><button class="chip" aria-pressed="false">MLA</button
+              ><button class="chip" aria-pressed="false">Vancouver</button
+              ><button class="chip" aria-pressed="false">BibTeX</button>
+            </div>
+          </div>
+          <div>
+            <div class="r" style="justify-content: space-between">
+              <span class="cap">In your text</span
+              ><button class="g" aria-label="Copy in-text citation" title="Copy in-text citation">
+                <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div
+              style="
+                font-family: &quot;Source Serif 4&quot;, serif;
+                font-size: 16px;
+                line-height: 25px;
+              "
+            >
+              (Sample and Example, 2021, p. 12)
+            </div>
+          </div>
+          <div>
+            <div class="r" style="justify-content: space-between">
+              <span class="cap">In your reference list</span
+              ><button class="g" aria-label="Copy reference" title="Copy reference">
+                <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+            <div
+              style="
+                font-family: &quot;Source Serif 4&quot;, serif;
+                font-size: 16px;
+                line-height: 25px;
+              "
+            >
+              Sample, A. and Example, B. (2021) <i>Dynamic systems theory</i>. Sample Press.
+            </div>
+          </div>
+          <div>
+            <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
+              <span class="t">Include the quote</span
+              ><button
+                role="switch"
+                aria-checked="true"
+                aria-label="Include the quote"
+                style="
+                  position: relative;
+                  width: 28px;
+                  height: 16px;
+                  border-radius: 99px;
+                  border: 1px solid var(--ink);
+                  background: var(--ink);
+                  flex-shrink: 0;
+                "
+              >
+                <span
+                  style="
+                    position: absolute;
+                    top: 1px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 99px;
+                    left: 13px;
+                    background: var(--paper);
+                  "
+                ></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="r"
+          style="
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--rule);
+          "
+        >
+          <a class="sec" href="add-a-pdf.html">Edit details</a
+          ><a class="pri" href="reading.html">Copy all</a>
+        </div>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

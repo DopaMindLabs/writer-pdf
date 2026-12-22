@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search finds nothing</title>
+    <link rel="stylesheet" href="screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 1440px; height: 880px">
+      <div style="display: flex; height: 100%">
+        <nav
+          aria-label="Search"
+          class="c"
+          style="
+            width: 224px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--rule);
+            background: var(--paper-2);
+            box-sizing: border-box;
+          "
+        >
+          <div class="ttl" style="font-size: 24px; padding: 20px 20px 18px">PDF</div>
+          <div style="padding: 0 20px 8px">
+            <div
+              class="r t"
+              style="
+                height: 32px;
+                box-sizing: border-box;
+                gap: 8px;
+                padding: 0 2px 0 10px;
+                border: 1px solid var(--ink);
+                background: var(--paper);
+              "
+            >
+              <span style="display: flex; color: var(--ink-3)">
+                <svg width="14" height="14" aria-hidden="true"><use href="#i-search"></use></svg>
+              </span>
+              <input
+                aria-label="Search"
+                value="atractor"
+                style="flex: 1; min-width: 0; width: 40px; color: var(--ink)"
+              />
+              <a class="g" href="library.html" aria-label="Clear search" title="Clear search">
+                <svg aria-hidden="true"><use href="#i-x"></use></svg>
+              </a>
+            </div>
+          </div>
+          <div style="padding: 0 20px 2px">
+            <a class="pri" href="add-a-pdf.html" style="width: 100%">
+              <svg width="14" height="14" aria-hidden="true"><use href="#i-plus"></use></svg>
+              Add PDF
+            </a>
+          </div>
+          <div class="cap" style="padding: 18px 20px 8px">Show</div>
+          <button
+            class="r t"
+            aria-current="true"
+            style="
+              width: 100%;
+              gap: 10px;
+              padding: 6px 20px;
+              text-align: left;
+              background: var(--paper);
+              color: var(--ink);
+              font-weight: 500;
+              box-shadow: inset 1px 0 var(--ink);
+            "
+          >
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-search"></use></svg>
+            <span style="flex: 1">Everything</span>
+            <span class="cap">0</span>
+          </button>
+          <button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-library"></use></svg>
+            <span style="flex: 1">Titles</span>
+            <span class="cap">0</span>
+          </button>
+          <button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-text-search"></use></svg>
+            <span style="flex: 1">Inside PDFs</span>
+            <span class="cap">0</span>
+          </button>
+          <button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-highlighter"></use></svg>
+            <span style="flex: 1">Highlights</span>
+            <span class="cap">0</span>
+          </button>
+          <button class="r t" style="width: 100%; gap: 10px; padding: 6px 20px; text-align: left">
+            <svg width="14" height="14" aria-hidden="true">
+              <use href="#i-message-square"></use>
+            </svg>
+            <span style="flex: 1">Notes</span>
+            <span class="cap">0</span>
+          </button>
+          <div class="cap" style="padding: 18px 20px 8px">Highlight colour</div>
+          <div
+            role="group"
+            aria-label="Highlight colour"
+            class="r"
+            style="gap: 12px; padding: 0 20px"
+          >
+            <button
+              aria-label="Key idea"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #fff3a8;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button>
+            <button
+              aria-label="Method"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #cfe3fa;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button>
+            <button
+              aria-label="Evidence"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #d6ebcf;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button>
+            <button
+              aria-label="Question"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #ffd6e0;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button>
+            <button
+              aria-label="To cite"
+              aria-pressed="false"
+              style="
+                width: 24px;
+                height: 24px;
+                background: #e0cff0;
+                border: 1px solid rgb(0 0 0/0.12);
+                flex-shrink: 0;
+                box-sizing: border-box;
+              "
+            ></button>
+          </div>
+          <div class="cap" style="padding: 18px 20px 8px">Where</div>
+          <div style="padding: 0 20px">
+            <div role="group" aria-label="Where" style="display: flex; gap: 6px; flex-wrap: wrap">
+              <button class="chip on" aria-pressed="true">Everywhere</button>
+              <button class="chip" aria-pressed="false">Thesis reading</button>
+              <button class="chip" aria-pressed="false">Lectures</button>
+              <button class="chip" aria-pressed="false">Methods</button>
+            </div>
+          </div>
+          <div class="cap" style="padding: 18px 20px 8px">Status</div>
+          <div style="padding: 0 20px">
+            <div role="group" aria-label="Status" style="display: flex; gap: 6px; flex-wrap: wrap">
+              <button class="chip on" aria-pressed="true">Any</button>
+              <button class="chip" aria-pressed="false">Reading</button>
+              <button class="chip" aria-pressed="false">To read</button>
+              <button class="chip" aria-pressed="false">Finished</button>
+            </div>
+          </div>
+          <span style="flex: 1"></span>
+          <div style="padding: 12px">
+            <a class="g" href="settings-reading.html" aria-label="Settings" title="Settings">
+              <svg aria-hidden="true"><use href="#i-settings"></use></svg>
+            </a>
+          </div>
+        </nav>
+        <main style="flex: 1; min-width: 0; padding: 40px; display: flex; box-sizing: border-box">
+          <div style="flex: 1; display: flex; align-items: center; justify-content: center">
+            <div style="width: 460px; text-align: center">
+              <h1 class="ttl" style="font-size: 26px; line-height: 34px; margin-top: 28px">
+                Nothing for “atractor”
+              </h1>
+              <div class="r" style="justify-content: center; gap: 10px; margin-top: 22px">
+                <a class="pri" href="search-every-pdf.html" style="">Search “attractor”</a>
+                <a class="sec" href="library.html" style="">Clear search</a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-highlighter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
+        <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"></path> <path d="M12 6v14"></path> <path d="M8 8v12"></path> <path d="M4 4v16"></path></symbol>
+        <symbol id="i-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path> <path d="M12 5v14"></path></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path> <circle cx="12" cy="12" r="3"></circle></symbol>
+        <symbol id="i-text-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H3"></path> <path d="M10 12H3"></path> <path d="M10 19H3"></path> <circle cx="17" cy="15" r="3"></circle> <path d="m21 19-1.9-1.9"></path></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
