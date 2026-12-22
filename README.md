@@ -52,6 +52,16 @@ The desktop app has its own identifier, `com.dopamindlabs.writerpdf`, and uses
 the WebView file picker and HTML drag and drop. No native filesystem permissions
 are requested.
 
+## Vercel
+
+Keep `main` as the production branch. The branch filter in `vercel.json`
+enables preview deployments from `develop`. The public `app` service builds
+the reader in `dist/` and serves it at `/`. Run `vercel dev --local` to
+build and check the route locally. Use `npm run dev` for hot reload.
+
+The PDF.js worker runs in the browser and the library uses IndexedDB.
+No service bindings are needed. Build the Tauri desktop window separately.
+
 ## Library
 
 Open or drop an unlocked PDF up to 100 MiB. Navigate one page at a time,

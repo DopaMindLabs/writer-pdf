@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 
 // Use PDF.js's compatibility build for system WebViews.
 export default defineConfig({
+  // Keep the HTML source out of the project root so vercel dev routes / to Vite.
+  root: 'src',
+  build: { outDir: '../dist', emptyOutDir: true },
   base: './',
   optimizeDeps: { exclude: ['@dopamindlabs/writer-pdf'] },
   resolve: {
