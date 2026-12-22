@@ -12,8 +12,5 @@
   },
   "rewrites": [
     { "source": "/(.*)", "destination": { "service": "app" } }
-  ],
-  "git": {
-    "deploymentEnabled": { "**": false, "develop": true }
-  }
+  ]
 }

@@ -54,8 +54,8 @@ are requested.
 
 ## Vercel
 
-Keep `main` as the production branch. The branch filter in `vercel.json`
-enables preview deployments from `develop`. The public `app` service builds
+Keep `main` as the production branch. Pushes to `main` deploy to production
+and pushes to every other branch create a preview. The public `app` service builds
 the reader in `dist/` and serves it at `/`. Run `vercel dev --local` to
 build and check the route locally. Use `npm run dev` for hot reload.
 
