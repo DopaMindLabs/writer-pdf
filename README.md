@@ -52,6 +52,22 @@ The desktop app has its own identifier, `com.dopamindlabs.writerpdf`, and uses
 the WebView file picker and HTML drag and drop. No native filesystem permissions
 are requested.
 
+## Storybook
+
+Storybook shows the parts of the PDF app design one at a time: library, reading and
+settings, in light, dark and both high-contrast themes. The parts are not used by the app
+yet, and whole pages come later.
+
+| Command | Result |
+| --- | --- |
+| `npm run storybook` | Storybook at http://localhost:6006 |
+| `npm run build-storybook` | Static copy in `storybook-static/` |
+| `npm run test:storybook` | Opens every story in each theme, then checks errors and accessibility |
+
+Parts live in `src/ui`, `src/shelf`, `src/reading` and `src/settings`, each with its story
+beside it. Colours come from `src/ui/tokens.css`. The group **Shared with Writer** shows the
+package components as they look today.
+
 ## Vercel
 
 Keep `main` as the production branch. Pushes to `main` deploy to production

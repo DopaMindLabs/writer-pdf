@@ -10,3 +10,4 @@ lib/
 .husky/_/
 *.tgz
 release-assets/
+storybook-static/
