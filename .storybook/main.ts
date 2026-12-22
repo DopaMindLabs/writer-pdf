@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.@(ts|tsx)'],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   // Served at the paths they have in the repository, so the links inside a screen work here too.
   staticDirs: [
     { from: '../docs/screens', to: '/docs/screens' },
@@ -16,6 +16,8 @@ const config: StorybookConfig = {
   storySorts: [
     {
       order: [
+        'Guides',
+        ['Design guide', 'Functional spec'],
         'Screens',
         [
           'Library and search',

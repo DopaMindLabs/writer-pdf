@@ -1,0 +1,20 @@
+import { ColorItem, ColorPalette, Markdown, Meta, Typeset } from '@storybook/addon-docs/blocks';
+import { guideText } from './guideText';
+import designGuide from '../../../docs/design-guide.md?raw';
+
+<Meta title="Guides/Design guide" />
+
+<Markdown>{guideText(designGuide)}</Markdown>
+
+## 12. Colour and type, shown
+
+<ColorPalette>
+  <ColorItem title="Light" subtitle="Page, side lists, desk, lines, captions, text, main text" colors={['#ffffff', '#fafafa', '#f4f4f4', '#e5e5e5', '#737373', '#404040', '#111111']} />
+  <ColorItem title="Dark" subtitle="The same places in the dark theme" colors={['#111111', '#1a1a1a', '#0a0a0a', '#2c2c2c', '#9a9a9a', '#c8c8c8', '#f5f5f5']} />
+  <ColorItem title="Highlights" subtitle="Key idea, Method, Evidence, Question, To cite" colors={['#fff3a8', '#cfe3fa', '#d6ebcf', '#ffd6e0', '#e0cff0']} />
+  <ColorItem title="Highlights on a dark page" subtitle="The same order" colors={['#4a4318', '#1d3449', '#23381e', '#4d2a34', '#3b2d4b']} />
+  <ColorItem title="Page being read" subtitle="White, Cream, Grey, Dark" colors={['#ffffff', '#fbf6ea', '#ececec', '#1a1a1a']} />
+</ColorPalette>
+
+<Typeset fontFamily="'Source Serif 4', Georgia, serif" fontSizes={[26, 24, 17, 15]} fontWeight={400} sampleText="Dynamic systems theory" />
+<Typeset fontFamily="Geist, system-ui, sans-serif" fontSizes={[14, 13, 12]} fontWeight={400} sampleText="Page 12 of 55" />
