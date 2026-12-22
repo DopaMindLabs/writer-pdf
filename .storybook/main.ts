@@ -5,7 +5,36 @@ import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)'],
-  storySorts: [{ order: ['Library', 'Reading', 'Settings', 'Parts', 'Shared with Writer'] }],
+  // Served at the paths they have in the repository, so the links inside a screen work here too.
+  staticDirs: [
+    { from: '../docs/screens', to: '/docs/screens' },
+    ...['geist', 'source-serif-4', 'caveat'].map((font) => ({
+      from: `../node_modules/@fontsource/${font}/files`,
+      to: `/node_modules/@fontsource/${font}/files`,
+    })),
+  ],
+  storySorts: [
+    {
+      order: [
+        'Screens',
+        [
+          'Library and search',
+          'Adding, removing and empty',
+          'Reading',
+          'Highlights and citing',
+          'Focus',
+          'Settings',
+          'Tablet',
+          'Phone',
+        ],
+        'Library',
+        'Reading',
+        'Settings',
+        'Parts',
+        'Shared with Writer',
+      ],
+    },
+  ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   framework: { name: '@storybook/react-vite', options: {} },
   core: { disableTelemetry: true },

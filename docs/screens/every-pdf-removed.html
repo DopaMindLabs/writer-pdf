@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Every PDF removed</title>
+    <link rel="stylesheet" href="screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 1440px; height: 880px">
+      <div style="display: flex; height: 100%">
+        <nav
+          aria-label="Library"
+          class="c"
+          style="
+            width: 224px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--rule);
+            background: var(--paper-2);
+            box-sizing: border-box;
+          "
+        >
+          <div class="ttl" style="font-size: 24px; padding: 20px 20px 18px">PDF</div>
+          <div style="padding: 0 20px 8px">
+            <a
+              href="search-every-pdf.html"
+              class="r t"
+              style="
+                height: 32px;
+                box-sizing: border-box;
+                gap: 8px;
+                padding: 0 10px;
+                border: 1px solid var(--rule);
+                background: var(--paper);
+                color: var(--ink-3);
+              "
+            >
+              <svg width="14" height="14" aria-hidden="true"><use href="#i-search"></use></svg>
+              <span style="flex: 1">Search</span>
+              <span class="cap">⌘K</span>
+            </a>
+          </div>
+          <div style="padding: 0 20px 20px">
+            <a class="pri" href="add-a-pdf.html" style="width: 100%">
+              <svg width="14" height="14" aria-hidden="true"><use href="#i-plus"></use></svg>
+              Add PDF
+            </a>
+          </div>
+          <a
+            href="library.html"
+            class="r t"
+            aria-current="page"
+            style="
+              gap: 10px;
+              padding: 6px 20px;
+              background: var(--paper);
+              color: var(--ink);
+              font-weight: 500;
+              box-shadow: inset 1px 0 var(--ink);
+            "
+          >
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-library"></use></svg>
+            <span style="flex: 1">All PDFs</span>
+            <span class="cap">0</span>
+          </a>
+          <a href="highlights-from-every-pdf.html" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-highlighter"></use></svg>
+            <span style="flex: 1">Highlights</span>
+            <span class="cap">0</span>
+          </a>
+          <div style="height: 14px"></div>
+          <a href="#" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-book-open"></use></svg>
+            <span style="flex: 1">Reading</span>
+            <span class="cap">0</span>
+          </a>
+          <a href="#" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-book"></use></svg>
+            <span style="flex: 1">To read</span>
+            <span class="cap">0</span>
+          </a>
+          <a href="#" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-book-check"></use></svg>
+            <span style="flex: 1">Finished</span>
+            <span class="cap">0</span>
+          </a>
+          <div class="cap r" style="padding: 18px 12px 6px 20px; justify-content: space-between">
+            Collections
+            <button class="g" aria-label="New collection" title="New collection">
+              <svg aria-hidden="true"><use href="#i-folder-plus"></use></svg>
+            </button>
+          </div>
+          <a href="#" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-folder"></use></svg>
+            <span style="flex: 1">Thesis reading</span>
+            <span class="cap">0</span>
+          </a>
+          <a href="#" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-folder"></use></svg>
+            <span style="flex: 1">Lectures</span>
+            <span class="cap">0</span>
+          </a>
+          <a href="#" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-folder"></use></svg>
+            <span style="flex: 1">Methods</span>
+            <span class="cap">0</span>
+          </a>
+          <div class="cap r" style="padding: 18px 12px 6px 20px; justify-content: space-between">
+            Tags
+            <button class="g" aria-label="New tag" title="New tag">
+              <svg aria-hidden="true"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+          <span style="flex: 1"></span>
+          <a href="recently-removed.html" class="r t" style="gap: 10px; padding: 6px 20px">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-trash-2"></use></svg>
+            <span style="flex: 1">Recently removed</span>
+            <span class="cap">12</span>
+          </a>
+          <div style="padding: 4px 12px 12px">
+            <a class="g" href="settings-reading.html" aria-label="Settings" title="Settings">
+              <svg aria-hidden="true"><use href="#i-settings"></use></svg>
+            </a>
+          </div>
+        </nav>
+        <main style="flex: 1; min-width: 0; padding: 40px; display: flex; box-sizing: border-box">
+          <div
+            style="
+              flex: 1;
+              border: 1px dashed var(--ink-3);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <div style="width: 460px; text-align: center">
+              <div
+                aria-hidden="true"
+                style="position: relative; width: 214px; height: 176px; margin: 0 auto"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    left: 0px;
+                    top: 18px;
+                    width: 112px;
+                    transform: rotate(-7deg);
+                  "
+                >
+                  <span
+                    style="
+                      display: block;
+                      position: relative;
+                      width: 100%;
+                      aspect-ratio: 120/164;
+                      background: #fff;
+                      outline: 1px solid var(--rule);
+                      overflow: hidden;
+                    "
+                  >
+                    <svg
+                      viewBox="0 0 120 164"
+                      aria-hidden="true"
+                      style="
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                      "
+                    >
+                      <text
+                        x="12"
+                        y="22.0"
+                        font-size="9"
+                        fill="#1c1c1c"
+                        text-anchor="start"
+                        font-weight="500"
+                        font-family="'Source Serif 4',serif"
+                      >
+                        Any
+                      </text>
+                      <text
+                        x="12"
+                        y="32.4"
+                        font-size="9"
+                        fill="#1c1c1c"
+                        text-anchor="start"
+                        font-weight="500"
+                        font-family="'Source Serif 4',serif"
+                      >
+                        paper
+                      </text>
+                      <rect x="12" y="44" width="44" height="1.6" fill="#a8a8a8"></rect>
+                      <rect x="12" y="63.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="69.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="76.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="82.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="88.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="95.2" width="21.7" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="101.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="108.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="114.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="120.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="127.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="133.6" width="19.6" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="140.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="146.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="63" y="63.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="63" y="69.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="63" y="76.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="63" y="82.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="63" y="88.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="63" y="95.2" width="24.2" height="1.6" fill="#cfcfcf"></rect>
+                      <rect
+                        x="63.5"
+                        y="104.500"
+                        width="44"
+                        height="26"
+                        fill="none"
+                        stroke="#d0d0d0"
+                      ></rect>
+                      <path
+                        d="M67 126L76 112 84 118 92 108 104 122"
+                        fill="none"
+                        stroke="#7a7a7a"
+                      ></path>
+                      <rect x="63" y="139.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="63" y="145.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                    </svg>
+                  </span>
+                </div>
+                <div
+                  style="
+                    position: absolute;
+                    left: 102px;
+                    top: 18px;
+                    width: 112px;
+                    transform: rotate(6deg);
+                  "
+                >
+                  <span
+                    style="
+                      display: block;
+                      position: relative;
+                      width: 100%;
+                      aspect-ratio: 120/164;
+                      background: #27405c;
+                      outline: 1px solid var(--rule);
+                      overflow: hidden;
+                    "
+                  >
+                    <svg
+                      viewBox="0 0 120 164"
+                      aria-hidden="true"
+                      style="
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                      "
+                    >
+                      <text
+                        x="12"
+                        y="34.0"
+                        font-size="13"
+                        fill="#fff"
+                        text-anchor="start"
+                        font-weight="500"
+                        font-family="'Source Serif 4',serif"
+                      >
+                        Any
+                      </text>
+                      <text
+                        x="12"
+                        y="49.1"
+                        font-size="13"
+                        fill="#fff"
+                        text-anchor="start"
+                        font-weight="500"
+                        font-family="'Source Serif 4',serif"
+                      >
+                        book
+                      </text>
+                      <rect x="12" y="144" width="22" height="1.6" fill="#fff"></rect>
+                    </svg>
+                  </span>
+                </div>
+                <div style="position: absolute; left: 47px; top: 2px; width: 120px">
+                  <span
+                    style="
+                      display: block;
+                      position: relative;
+                      width: 100%;
+                      aspect-ratio: 120/164;
+                      background: #fff;
+                      outline: 1px solid var(--rule);
+                      overflow: hidden;
+                    "
+                  >
+                    <svg
+                      viewBox="0 0 120 164"
+                      aria-hidden="true"
+                      style="
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                      "
+                    >
+                      <text
+                        x="12"
+                        y="30.0"
+                        font-size="11"
+                        fill="#1c1c1c"
+                        text-anchor="start"
+                        font-weight="500"
+                        font-family="'Source Serif 4',serif"
+                      >
+                        Drop a
+                      </text>
+                      <text
+                        x="12"
+                        y="42.8"
+                        font-size="11"
+                        fill="#1c1c1c"
+                        text-anchor="start"
+                        font-weight="500"
+                        font-family="'Source Serif 4',serif"
+                      >
+                        PDF here
+                      </text>
+                      <rect x="12" y="60" width="50" height="1.6" fill="#a8a8a8"></rect>
+                      <rect x="12" y="77.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="84.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="91.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="98.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="105.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="112.2" width="54.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="119.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="126.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="133.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="140.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                      <rect x="12" y="147.2" width="96.0" height="1.6" fill="#cfcfcf"></rect>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <h1 class="ttl" style="font-size: 26px; line-height: 34px; margin-top: 28px">
+                Your library is empty
+              </h1>
+              <div class="r" style="justify-content: center; gap: 10px; margin-top: 22px">
+                <a class="pri" href="add-a-pdf.html" style="">Add PDF</a>
+                <a class="sec" href="recently-removed.html" style="">See recently removed</a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></symbol>
+        <symbol id="i-book-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path> <path d="m9 9.5 2 2 4-4"></path></symbol>
+        <symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"></path> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>
+        <symbol id="i-folder-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10v6"></path> <path d="M9 13h6"></path> <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>
+        <symbol id="i-highlighter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
+        <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"></path> <path d="M12 6v14"></path> <path d="M8 8v12"></path> <path d="M4 4v16"></path></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path> <path d="M12 5v14"></path></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path> <circle cx="12" cy="12" r="3"></circle></symbol>
+        <symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"></path> <path d="M14 11v6"></path> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path> <path d="M3 6h18"></path> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

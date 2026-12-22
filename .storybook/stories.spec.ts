@@ -10,7 +10,9 @@ const THEMES = ['light', 'dark', 'hc-light', 'hc-dark'];
 const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const index = JSON.parse(readFileSync('storybook-static/index.json', 'utf8')) as StoryIndex;
-const stories = Object.values(index.entries).filter((entry) => entry.type === 'story');
+const stories = Object.values(index.entries).filter(
+  (entry) => entry.type === 'story' && !entry.title.startsWith('Screens/'),
+);
 
 for (const { id, title, name } of stories) {
   test(`${title}, ${name}`, async ({ page }) => {

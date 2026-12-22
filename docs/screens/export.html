@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Export</title>
+    <link rel="stylesheet" href="screens.css" />
+  </head>
+  <body>
+    <div class="tk" style="width: 800px; height: 580px">
+      <div role="dialog" aria-label="Export" class="c" style="height: 100%">
+        <div style="padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--rule)">
+          <div class="r" style="justify-content: space-between; height: 28px">
+            <h1 class="ttl" style="font-size: 17px">Export</h1>
+            <span class="r">
+              <a class="g" href="reading.html" aria-label="Close" title="Close">
+                <svg aria-hidden="true"><use href="#i-x"></use></svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div style="display: flex; flex: 1; min-height: 0">
+          <div
+            style="
+              width: 288px;
+              border-right: 1px solid var(--rule);
+              background: var(--paper-2);
+              padding: 10px 0;
+              box-sizing: border-box;
+            "
+          >
+            <button
+              class="r"
+              aria-pressed="false"
+              style="
+                width: 100%;
+                height: 44px;
+                padding: 0 20px;
+                font-size: 13px;
+                text-align: left;
+                gap: 12px;
+              "
+            >
+              <span style="flex: 1">LIpsum Writer</span>
+              <span style="font-size: 12px; opacity: 0.75">A new document</span>
+            </button>
+            <button
+              class="r"
+              aria-pressed="true"
+              style="
+                width: 100%;
+                height: 44px;
+                padding: 0 20px;
+                font-size: 13px;
+                text-align: left;
+                gap: 12px;
+                background: var(--ink);
+                color: var(--paper);
+              "
+            >
+              <span style="flex: 1">Word</span>
+              <span style="font-size: 12px; opacity: 0.75">Highlights as a list</span>
+            </button>
+            <button
+              class="r"
+              aria-pressed="false"
+              style="
+                width: 100%;
+                height: 44px;
+                padding: 0 20px;
+                font-size: 13px;
+                text-align: left;
+                gap: 12px;
+              "
+            >
+              <span style="flex: 1">Markdown</span>
+              <span style="font-size: 12px; opacity: 0.75">For notes apps</span>
+            </button>
+            <button
+              class="r"
+              aria-pressed="false"
+              style="
+                width: 100%;
+                height: 44px;
+                padding: 0 20px;
+                font-size: 13px;
+                text-align: left;
+                gap: 12px;
+              "
+            >
+              <span style="flex: 1">Plain text</span>
+              <span style="font-size: 12px; opacity: 0.75">Words only</span>
+            </button>
+            <button
+              class="r"
+              aria-pressed="false"
+              style="
+                width: 100%;
+                height: 44px;
+                padding: 0 20px;
+                font-size: 13px;
+                text-align: left;
+                gap: 12px;
+              "
+            >
+              <span style="flex: 1">PDF with marks</span>
+              <span style="font-size: 12px; opacity: 0.75">Opens anywhere</span>
+            </button>
+            <button
+              class="r"
+              aria-pressed="false"
+              style="
+                width: 100%;
+                height: 44px;
+                padding: 0 20px;
+                font-size: 13px;
+                text-align: left;
+                gap: 12px;
+              "
+            >
+              <span style="flex: 1">Clean PDF</span>
+              <span style="font-size: 12px; opacity: 0.75">No marks</span>
+            </button>
+          </div>
+          <div class="c" style="flex: 1; padding: 24px 28px; gap: 16px">
+            <div
+              style="
+                height: 226px;
+                border: 1px solid var(--rule);
+                overflow: hidden;
+                padding: 18px 22px;
+                box-sizing: border-box;
+                font-family: &quot;Source Serif 4&quot;, serif;
+              "
+            >
+              <div style="font-size: 16px; margin-bottom: 10px">Dynamic systems theory</div>
+              <div style="font-size: 12.5px; line-height: 18px; margin-bottom: 9px">
+                <span style="font-family: Geist, sans-serif; font-size: 12px; font-weight: 500">
+                  Key idea
+                </span>
+                <br />
+                “A dynamic system is one whose state changes over time according to a fixed rule.”
+                (p. 12)
+              </div>
+              <div style="font-size: 12.5px; line-height: 18px; margin-bottom: 9px">
+                <span style="font-family: Geist, sans-serif; font-size: 12px; font-weight: 500">
+                  Method
+                </span>
+                <br />
+                “A model of this kind has to run for some time before its output can be compared
+                with data” (p. 12)
+                <br />
+                <i>Use this for why my model needs a warm-up window.</i>
+              </div>
+            </div>
+            <div>
+              <div class="cap" style="margin-bottom: 6px">Group by</div>
+              <div
+                role="group"
+                aria-label="Group by"
+                style="display: flex; gap: 6px; flex-wrap: wrap"
+              >
+                <button class="chip on" aria-pressed="true">Colour</button>
+                <button class="chip" aria-pressed="false">Page</button>
+              </div>
+            </div>
+            <div>
+              <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
+                <span class="t">Include my notes</span>
+                <button
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Include my notes"
+                  style="
+                    position: relative;
+                    width: 28px;
+                    height: 16px;
+                    border-radius: 99px;
+                    border: 1px solid var(--ink);
+                    background: var(--ink);
+                    flex-shrink: 0;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      top: 1px;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 99px;
+                      left: 13px;
+                      background: var(--paper);
+                    "
+                  ></span>
+                </button>
+              </div>
+              <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
+                <span class="t">Include boxed figures</span>
+                <button
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Include boxed figures"
+                  style="
+                    position: relative;
+                    width: 28px;
+                    height: 16px;
+                    border-radius: 99px;
+                    border: 1px solid var(--ink);
+                    background: var(--ink);
+                    flex-shrink: 0;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      top: 1px;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 99px;
+                      left: 13px;
+                      background: var(--paper);
+                    "
+                  ></span>
+                </button>
+              </div>
+              <div class="r" style="justify-content: space-between; gap: 12px; min-height: 32px">
+                <span class="t">Add the citation</span>
+                <button
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Add the citation"
+                  style="
+                    position: relative;
+                    width: 28px;
+                    height: 16px;
+                    border-radius: 99px;
+                    border: 1px solid var(--ink);
+                    background: var(--ink);
+                    flex-shrink: 0;
+                  "
+                >
+                  <span
+                    style="
+                      position: absolute;
+                      top: 1px;
+                      width: 12px;
+                      height: 12px;
+                      border-radius: 99px;
+                      left: 13px;
+                      background: var(--paper);
+                    "
+                  ></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="r"
+          style="
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--rule);
+          "
+        >
+          <button class="sec">Copy</button>
+          <button class="pri">Save</button>
+        </div>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
