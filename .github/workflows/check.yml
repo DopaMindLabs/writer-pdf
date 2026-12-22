@@ -27,6 +27,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node --test scripts/preview-origin.test.mjs
       - name: Validate Conventional Commits and the pull request title
         if: github.event_name != 'workflow_dispatch'
         env:

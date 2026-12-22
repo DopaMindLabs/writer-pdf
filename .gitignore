@@ -3,6 +3,7 @@ dist/
 .vercel/
 test-results/
 playwright-report/
+.preview-auth/
 desktop/target/
 desktop/gen/
 lib/
