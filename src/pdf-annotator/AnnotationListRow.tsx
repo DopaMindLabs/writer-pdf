@@ -3,7 +3,7 @@ import type { AnnotatorAnnotation } from './core/types.js';
 const ROW = 'block w-full border-l-[3px] pl-[17px] pr-5 py-3 text-left';
 const QUOTE = 'block font-serif text-sm text-ink line-clamp-2';
 const NOTE = 'mt-1 block font-serif text-sm italic text-ink-2';
-const META = 'mt-1 block font-mono text-[10px] uppercase tracking-wider text-ink-2';
+const META = 'mt-1 block font-sans text-[12px] text-ink-3';
 
 export interface AnnotationListRowProps {
   annotation: AnnotatorAnnotation;
@@ -15,7 +15,7 @@ export interface AnnotationListRowProps {
 /**
  * One annotation entry: a hairline row with a 3px colour left-border, the quote
  * clamped to two lines, an optional `↳ note` line (which also tints the row with
- * the off ground), and a mono micro-caps timestamp. The whole row is a button.
+ * the off ground), and a caption timestamp. The whole row is a button.
  */
 export const AnnotationListRow = ({
   annotation,

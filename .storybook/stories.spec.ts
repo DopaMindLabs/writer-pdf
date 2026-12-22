@@ -25,6 +25,13 @@ for (const { id, title, name } of stories) {
     const story = page.locator('#storybook-root > [data-theme]');
     await expect(story).toBeVisible();
 
+    const capitals = await story.evaluate((element) =>
+      [...element.querySelectorAll('*')]
+        .filter((part) => getComputedStyle(part).textTransform === 'uppercase')
+        .map((part) => part.textContent),
+    );
+    expect(capitals, 'text is in sentence case').toEqual([]);
+
     for (const theme of THEMES) {
       await story.evaluate((element, value) => {
         element.setAttribute('data-theme', value);
