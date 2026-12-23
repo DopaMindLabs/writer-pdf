@@ -1,5 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
+const swatches = {
+  yellow: 'bg-hl-yellow',
+  pink: 'bg-hl-pink',
+  blue: 'bg-hl-blue',
+  green: 'bg-hl-green',
+  ash: 'bg-hl-ash',
+};
+export const isSwatch = (value: string): value is keyof typeof swatches => Object.hasOwn(swatches, value);
+
 /**
  * Maps a highlight colour to its `bg-hl-*` token class. Enumerated (never
  * string-interpolated) so Tailwind can see every class at build time. Shared by
@@ -7,13 +16,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  */
 export const swatchRecipe = cva('', {
   variants: {
-    color: {
-      yellow: 'bg-hl-yellow',
-      pink: 'bg-hl-pink',
-      blue: 'bg-hl-blue',
-      green: 'bg-hl-green',
-      ash: 'bg-hl-ash',
-    },
+    color: swatches,
   },
   defaultVariants: { color: 'yellow' },
 });

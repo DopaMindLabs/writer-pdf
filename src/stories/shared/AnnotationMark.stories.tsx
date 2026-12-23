@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SAMPLE_ANNOTATIONS } from '@/stories/samples/sampleAnnotations';
-import { AnnotationMark } from '@/pdf-annotator/AnnotationMark';
+import { AnnotationMark } from '@dopamindlabs/writer-pdf/annotations';
 
 const meta = {
   title: 'Shared with Writer/Mark on the page',

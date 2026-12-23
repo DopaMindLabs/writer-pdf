@@ -1,4 +1,4 @@
-import type { AnnotatorAnnotation } from '@/pdf-annotator/core/types';
+import type { AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 
 export const SAMPLE_ANNOTATIONS: AnnotatorAnnotation[] = [
   {

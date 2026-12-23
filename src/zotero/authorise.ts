@@ -1,5 +1,10 @@
 import { z } from 'zod';
-const post = async (endpoint: string, body: object): Promise<unknown> => {
+
+type SignInRequest =
+  | { readonly action: 'start' }
+  | { readonly action: 'finish'; readonly ticket: string; readonly verifier: string };
+
+const post = async (endpoint: string, body: SignInRequest): Promise<unknown> => {
   const url = new URL(endpoint);
   if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/api/zotero')
     throw new Error('Web sign-in needs a configured HTTPS authorisation service.');

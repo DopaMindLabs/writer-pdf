@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { SAMPLE_ANNOTATIONS } from '@/stories/samples/sampleAnnotations';
-import { borderRecipe, type SwatchVariants } from '@/pdf-annotator/swatchRecipe';
-import { AnnotationList } from '@/pdf-annotator/AnnotationList';
+import { AnnotationList, borderRecipe } from '@dopamindlabs/writer-pdf/annotations';
+import { HIGHLIGHT_COLOURS } from '@/ui/highlightColour';
 
 const meta = {
   title: 'Shared with Writer/Highlight list',
   component: AnnotationList,
   args: {
     annotations: SAMPLE_ANNOTATIONS,
-    colorBorderClassName: (id) => borderRecipe({ color: id as SwatchVariants['color'] }),
+    colorBorderClassName: (id) => borderRecipe({ color: HIGHLIGHT_COLOURS.find((c) => c === id) }),
     formatGroupLabel: (page) => `Page ${page}`,
     formatTimestamp: () => '22 Dec, 14:05',
     onActivate: fn(),

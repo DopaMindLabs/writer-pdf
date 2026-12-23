@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { pdfjs } from '@dopamindlabs/writer-pdf/adapter';
 import { ensurePdfWorker } from '@dopamindlabs/writer-pdf/worker';
 import { sniffPdfMagic } from '@dopamindlabs/writer-pdf/bytes';
@@ -29,13 +30,16 @@ const pageOf = async (doc: Doc, dest: unknown) => {
     return 1 + (await doc.getPageIndex({ num: ref.num, gen: ref.gen }));
   return 1;
 };
+const outlineEntry = z.object({ title: z.string(), dest: z.unknown() });
 const contents = async (doc: Doc) => {
   const outline = await doc.getOutline();
   const items = [];
   for (const entry of outline.slice(0, 1000)) {
     items.push({ title: entry.title, page: await pageOf(doc, entry.dest), level: 0 as const });
-    for (const nested of entry.items.slice(0, 50) as { title: string; dest: unknown }[])
+    for (const child of entry.items.slice(0, 50)) {
+      const nested = outlineEntry.parse(child);
       items.push({ title: nested.title, page: await pageOf(doc, nested.dest), level: 1 as const });
+    }
   }
   return items;
 };
@@ -48,11 +52,13 @@ const inspect = async (doc: Doc) => {
   for (let n = 1; n <= doc.numPages; n++) {
     const page = await doc.getPage(n);
     frames.push({ view: page.view, rotation: page.rotate, label: labels?.[n - 1] });
+    // Damaged thumbnails or text layers must not prevent reading the remaining pages.
     if (n === 1) cover = await picture(page).catch(() => '');
     const text = await page.getTextContent().catch(() => ({ items: [] }));
     pages.push(text.items.map((item) => ('str' in item ? item.str : '')).join(' '));
     page.cleanup();
   }
+  // The outline is optional and its destinations can refer to pages absent from the file.
   return { frames, cover, index: indexPages(pages), outline: await contents(doc).catch(() => []) };
 };
 export const inspectPdf = async (blob: Blob, password?: string) => {

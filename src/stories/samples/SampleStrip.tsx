@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SelectionStrip, type SelectionStripProps } from '@/pdf-annotator/SelectionStrip';
+import { SelectionStrip, type SelectionStripProps } from '@dopamindlabs/writer-pdf/annotations';
 
 /** The strip measures the page it sits on, so it needs one around it. */
 export const SampleStrip = (props: Omit<SelectionStripProps, 'pageEl'>) => {

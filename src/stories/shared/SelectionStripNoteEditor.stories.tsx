@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { SelectionStripNoteEditor } from '@/pdf-annotator/SelectionStripNoteEditor';
+import { SelectionStripNoteEditor } from '@dopamindlabs/writer-pdf/annotations';
 import { HIGHLIGHT_FILL } from '@/ui/highlightColour';
 
 const meta = {

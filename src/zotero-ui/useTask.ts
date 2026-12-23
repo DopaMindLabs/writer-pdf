@@ -4,7 +4,7 @@ import { describeError } from '@dopamindlabs/writer-pdf/zotero';
 export const useTask = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const run = (task: () => Promise<unknown>) => {
+  const run = <Result>(task: () => Promise<Result>) => {
     setBusy(true);
     setError('');
     Promise.resolve()

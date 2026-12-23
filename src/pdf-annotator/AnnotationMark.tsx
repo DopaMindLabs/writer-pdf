@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { swatchRecipe, type SwatchVariants } from './swatchRecipe.js';
+import { isSwatch, swatchRecipe } from './swatchRecipe.js';
 import type { AnnotationKind, AnnotatorAnnotation, PdfRect } from './core/types.js';
 import type { CSSProperties } from 'react';
 
@@ -52,7 +52,7 @@ interface AnnotationMarkProps {
  */
 export const AnnotationMark = ({ annotation, getMarkLabel }: AnnotationMarkProps) => {
   const box = unionBox(annotation.rects);
-  const swatch = swatchRecipe({ color: annotation.color as SwatchVariants['color'] });
+  const swatch = isSwatch(annotation.color) ? swatchRecipe({ color: annotation.color }) : '';
 
   return (
     <>

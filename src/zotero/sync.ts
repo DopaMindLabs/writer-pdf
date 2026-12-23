@@ -167,14 +167,17 @@ const snapshot = async (client: Client, paper: Paper, source: ZoteroSource) => {
     .map((i) => i.key);
   return reconcile(paper, { items, deleted });
 };
-const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const equal = (a: Item[keyof Item], b: Item[keyof Item]) => JSON.stringify(a) === JSON.stringify(b);
+const itemFields = recordSchema.keyof().options;
+const editFields = editSchema.keyof().options;
+const matchesFields = (fields: Partial<Item>, item: Item) =>
+  itemFields.every((key) => !Object.hasOwn(fields, key) || equal(fields[key], item[key]));
 const overlap = (op: Operation, remote: Item) => {
   if (remote.version === op.base.version) return false;
   if (op.action === 'delete') return true;
-  return Object.keys(op.patch).some((field) => {
-    const f = field as keyof Fields;
-    return !equal(op.base[f], remote[f]) && !equal(op.patch[f], remote[f]);
-  });
+  return editFields.some((key) =>
+    Object.hasOwn(op.patch, key) && !equal(op.base[key], remote[key]) && !equal(op.patch[key], remote[key]),
+  );
 };
 const assertAction = (op: Operation) => {
   if (op.action === 'delete' && (!op.confirmed || !child(op.base))) throw new Error('Unsafe deletion');
@@ -201,7 +204,7 @@ export const createRemote = async (client: Client, item: Item) => {
 };
 const matchesCreate = (op: Operation, item: Item) => {
   const { key, version, ...fields } = { ...op.base, ...op.patch };
-  return key === item.key && version === 0 && Object.entries(fields).every(([k, v]) => equal(v, item[k as keyof Item]));
+  return key === item.key && version === 0 && matchesFields(fields, item);
 };
 const send = async (client: Client, op: Operation, remote: Item | undefined) => {
   if (op.action === 'create') {
@@ -215,7 +218,7 @@ const send = async (client: Client, op: Operation, remote: Item | undefined) => 
     await client.request(path, { method: 'DELETE', headers: { 'If-Unmodified-Since-Version': String(remote.version) } });
     return { deleted: true };
   }
-  if (!Object.entries(op.patch).every(([k, v]) => equal(v, remote[k as keyof Fields]))) {
+  if (!matchesFields(op.patch, remote)) {
     await writeJson(client, path, { data: op.patch, version: remote.version });
   }
   return { item: await readItem(client, op.key) };
