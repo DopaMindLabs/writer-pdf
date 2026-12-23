@@ -179,6 +179,10 @@ export default tseslint.config(
         {
           patterns: [
             {
+              regex: '^@/(pdf|pdf-annotator|viewer|zotero|zotero-ui|search|library|citations)/',
+              message: 'Import shared PDF modules from their public @dopamindlabs/writer-pdf subpaths.',
+            },
+            {
               regex: '^\\.\\./',
               message:
                 'Use the "@/" path alias instead of a relative parent import (e.g. "@/test/test-utils").',
