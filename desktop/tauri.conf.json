@@ -10,24 +10,68 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [{
-      "title": "Writer PDF",
-      "width": 1180,
-      "height": 800,
-      "minWidth": 640,
-      "minHeight": 480,
-      "dragDropEnabled": false
-    }],
+    "windows": [
+      {
+        "title": "Writer PDF",
+        "width": 1180,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 480,
+        "dragDropEnabled": false
+      }
+    ],
     "security": {
-      "capabilities": [],
-      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+      "capabilities": [
+        {
+          "identifier": "zotero-open",
+          "windows": [
+            "main"
+          ],
+          "permissions": [
+            {
+              "identifier": "opener:allow-open-url",
+              "allow": [
+                {
+                  "url": "https://www.zotero.org/oauth/authorize*"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "identifier": "zotero-desktop",
+          "windows": [
+            "main"
+          ],
+          "platforms": [
+            "linux",
+            "macOS",
+            "windows"
+          ],
+          "permissions": [
+            "allow-zotero-request",
+            "allow-zotero-pdf"
+          ]
+        }
+      ],
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://api.zotero.org https://zoterofilestorage.s3.amazonaws.com https://files.zotero.net https://files.zotero.org; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
     }
   },
   "bundle": {
     "active": true,
     "licenseFile": "../LICENSE",
-    "resources": { "../LICENSE": "LICENSE" },
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
-    "macOS": {"minimumSystemVersion":"14.0"}
+    "resources": {
+      "../LICENSE": "LICENSE"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "14.0"
+    }
   }
 }

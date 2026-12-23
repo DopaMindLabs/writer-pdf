@@ -15,12 +15,29 @@
       ],
       "@dopamindlabs/writer-pdf/worker": [
         "./src/pdf/pdfWorker.ts"
+      ],
+      "@dopamindlabs/writer-pdf/library": [
+        "./src/library/index.ts"
+      ],
+      "@dopamindlabs/writer-pdf/citations": [
+        "./src/citations/index.ts"
+      ],
+      "@dopamindlabs/writer-pdf/search": [
+        "./src/search/index.ts"
+      ],
+      "@dopamindlabs/writer-pdf/zotero": [
+        "./src/zotero/index.ts"
       ]
     }
   },
   "include": [
     "src/pdf",
     "src/pdf-annotator",
-    "src/viewer"
+    "src/viewer",
+    "src/library",
+    "src/citations",
+    "src/search",
+    "src/zotero",
+    "src/zotero-ui"
   ]
 }

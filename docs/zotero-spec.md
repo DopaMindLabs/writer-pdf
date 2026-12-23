@@ -4,7 +4,7 @@ How the standalone PDF app works with [Zotero](https://www.zotero.org), flow by 
 
 - **Covers:** the PDF app on its own, on computers, tablets and phones.
 - **Leaves out:** Zotero inside Writer. Writer has spaces, this app has one library, so words such as "Removed from this space" become "Removed from this library".
-- **State:** first design, 23 December 2026. Not reviewed yet, and nothing here is built.
+- **Design reference** from 23 December 2026. These screens provide visual guidance. The shared implementation and sign-in requirements are described in `docs/zotero-setup.md`.
 - **Screen names** are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks anything the screens don't settle.
 

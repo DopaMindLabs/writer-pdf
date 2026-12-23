@@ -1,5 +1,6 @@
 import {
   ALargeSmall,
+  Link2,
   Focus,
   Highlighter,
   Keyboard,
@@ -20,6 +21,7 @@ export type SettingsSection =
   | 'pen'
   | 'buttons'
   | 'shortcuts'
+  | 'zotero'
   | 'library';
 
 export interface SettingsEntry {
@@ -42,5 +44,8 @@ export const SETTINGS_SECTIONS: readonly (readonly SettingsEntry[])[] = [
     { id: 'buttons', name: 'Buttons', icon: PanelBottom },
     { id: 'shortcuts', name: 'Shortcuts', icon: Keyboard },
   ],
-  [{ id: 'library', name: 'Library and backup', icon: Library }],
+  [
+    { id: 'zotero', name: 'Zotero', icon: Link2 },
+    { id: 'library', name: 'Library and backup', icon: Library },
+  ],
 ];

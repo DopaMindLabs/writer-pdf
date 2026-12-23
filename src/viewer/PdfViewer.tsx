@@ -33,6 +33,8 @@ export interface PdfViewerProps {
   pageLabel?: (page: number, total: number) => string;
   motionReduced?: () => boolean;
   singlePage?: boolean;
+  password?:string;
+  spread?:boolean;
   blob: Blob;
   /** Accessible name for the viewer region. */
   title: string;
@@ -103,11 +105,13 @@ export const PdfViewer = (props: PdfViewerProps) => {
         {ctl.isReady && ctl.load.file ? (
           <PdfDocumentView
             file={ctl.load.file}
+            password={props.password}
             onLoadSuccess={ctl.load.onLoadSuccess}
             onLoadError={ctl.load.onLoadError}
           >
             <PdfPageColumn
               numPages={ctl.numPages}
+              spread={props.spread}
               pageLabel={pageLabel}
               onlyPage={singlePage ? ctl.pageNumber : undefined}
               scale={ctl.scale}

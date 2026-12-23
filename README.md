@@ -1,8 +1,9 @@
 # Writer PDF
 
-Standalone local PDF reader built with React, TypeScript, Vite and Tauri 2.
-The browser and desktop builds share the same application. Neither needs a
-Writer checkout, a backend or a Writer account.
+Standalone PDF library and reader built with React, TypeScript, Vite and Tauri 2.
+Local reading works independently of Writer. Connect an optional personal library
+under **Settings → Zotero**. See [Zotero setup](docs/zotero-setup.md) and the
+[design brief](docs/zotero-functional-spec.md).
 
 ## Use as a package
 
@@ -10,7 +11,7 @@ Writer checkout, a backend or a Writer account.
 app imports the same public entry points as Writer. Run `npm run build:package`
 to generate JavaScript and declarations in `lib/`. Run `npm pack` to build a
 versioned archive containing just the library, manifest, documentation and licence.
-The Tauri shell and IndexedDB library are application code and stay out of the archive.
+The archive includes the restricted Zotero desktop bridge and the web sign-in handler. Each app owns its library and host controls.
 
 | Import | Purpose |
 | --- | --- |
@@ -21,6 +22,12 @@ The Tauri shell and IndexedDB library are application code and stay out of the a
 | `@dopamindlabs/writer-pdf/document` | Blob loading and reload state |
 | `@dopamindlabs/writer-pdf/bytes` | Signature check, byte cloning and page counting |
 | `@dopamindlabs/writer-pdf/adapter` | React-PDF components, styles and PDF.js |
+| `@dopamindlabs/writer-pdf/library` | Local and linked paper types, recovery and reconciliation |
+| `@dopamindlabs/writer-pdf/zotero` | Account, API, transfer and two-way sync logic |
+| `@dopamindlabs/writer-pdf/zotero-ui` | Connect, browse, link, review and resolve changes |
+| `@dopamindlabs/writer-pdf/broker` | Server-only OAuth function |
+| `@dopamindlabs/writer-pdf/inspection`, `/search` | Pages, outline, thumbnail and text search |
+| `@dopamindlabs/writer-pdf/citations` | Reference formatting, exports and Writer hand-off |
 | `@dopamindlabs/writer-pdf/worker` | Bundled worker setup and optional host override |
 
 Pass a Blob, title and loading/error Status component to PdfViewer. Use
@@ -54,9 +61,9 @@ are requested.
 
 ## Storybook
 
-Storybook shows the parts of the PDF app design one at a time: library, reading and
-settings, in light, dark and both high-contrast themes. The parts are not used by the app
-yet.
+Storybook shows reusable library, reading and settings components in light, dark
+and both high-contrast themes. The app supplies their data and behaviour.
+The screen mockups provide visual guidance.
 
 | Command | Result |
 | --- | --- |
@@ -111,15 +118,14 @@ protected preview, then run
 
 ## Library
 
-Open or drop an unlocked PDF up to 100 MiB. Navigate one page at a time,
-zoom, select text and choose **Highlight selection**. Click a saved quote to
-return to its page. Scans without a text layer cannot be highlighted.
+Open or drop PDFs up to 100 MiB. Review files individually or in a batch.
+Search, read, compare two papers and save marks. Text selection requires a text layer.
+The original file stays unchanged. Local PDFs live in the app profile. A linked PDF
+loads on demand. Saved quotations and notes remain available when its source goes away.
 
-IndexedDB stores copies and highlights in the local app profile. Browser origins,
-the packaged desktop app and Writer have separate libraries. The original PDF is
-unchanged. Removing a book deletes its local copy and marks. Clearing app data
-also deletes them. There is no sync, migration or backup. The desktop bundle
-includes the worker for offline use. The browser needs the site to load initially.
+Use Recently removed to recover papers within 7, 30 or 90 days. After that, local
+copies and marks expire and linked research stays archived. Export a backup from
+Settings before clearing site data. Restore it into an empty library.
 
 ## Verification
 

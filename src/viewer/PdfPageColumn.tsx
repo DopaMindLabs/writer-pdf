@@ -4,6 +4,7 @@ import { PdfPageView } from './PdfPageView.js';
 interface PdfPageColumnProps {
   pageLabel?: (page: number, total: number) => string;
   onlyPage?: number;
+  spread?:boolean;
   numPages: number;
   scale: number;
   pageOverlay?: (page: number) => ReactNode;
@@ -16,7 +17,7 @@ interface PdfPageColumnProps {
  */
 export const PdfPageColumn = ({
   pageLabel,
-  onlyPage,
+  onlyPage, spread,
   numPages,
   scale,
   pageOverlay,
@@ -24,7 +25,7 @@ export const PdfPageColumn = ({
 }: PdfPageColumnProps) => (
   <div
     data-testid="pdf-page-column"
-    className="flex flex-col items-center gap-4"
+    className={spread?"grid grid-cols-2 items-start gap-4 w-max":"flex flex-col items-center gap-4"}
   >
     {(onlyPage
       ? [onlyPage]

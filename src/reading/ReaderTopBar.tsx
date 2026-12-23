@@ -6,6 +6,7 @@ import { READER_ACTIONS, type ReaderAction } from './readerPanels';
 
 export interface ReaderTopBarProps {
   title: string;
+  actions?: string[];
   /** Only one panel is open at a time. */
   open?: ReaderAction;
   bookmarked?: boolean;
@@ -15,7 +16,7 @@ export interface ReaderTopBarProps {
 
 const PANELS: readonly ReaderAction[] = ['contents', 'find', 'highlights', 'look', 'more'];
 
-export const ReaderTopBar = ({ title, open, bookmarked, onBack, onAction }: ReaderTopBarProps) => {
+export const ReaderTopBar = ({ title, open, bookmarked, onBack, onAction, actions }: ReaderTopBarProps) => {
   const pressed = (id: ReaderAction) => {
     if (id === 'bookmark') return Boolean(bookmarked);
     return PANELS.includes(id) ? id === open : undefined;
@@ -35,17 +36,19 @@ export const ReaderTopBar = ({ title, open, bookmarked, onBack, onAction }: Read
       {READER_ACTIONS.map((group, index) => (
         <Fragment key={group.map((action) => action.id).join()}>
           {index ? <ToolbarDivider /> : null}
-          {group.map(({ id, name, icon }) => (
-            <IconButton
-              key={id}
-              label={name}
-              icon={icon}
-              pressed={pressed(id)}
-              onClick={() => {
-                onAction(id);
-              }}
-            />
-          ))}
+          {group
+            .filter((a) => !actions || actions.includes(a.id) || a.id === 'more')
+            .map(({ id, name, icon }) => (
+              <IconButton
+                key={id}
+                label={name}
+                icon={icon}
+                pressed={pressed(id)}
+                onClick={() => {
+                  onAction(id);
+                }}
+              />
+            ))}
         </Fragment>
       ))}
     </header>
