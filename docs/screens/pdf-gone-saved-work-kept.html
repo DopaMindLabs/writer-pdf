@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF gone, saved work kept</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 1440px; height: 880px">
+      <header
+        class="r"
+        style="
+          height: 44px;
+          border-bottom: 1px solid var(--rule);
+          padding: 0 12px;
+          gap: 2px;
+          background: var(--paper);
+          box-sizing: border-box;
+        "
+      >
+        <a class="g" href="library.html" aria-label="Library" title="Library"
+          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg
+        ></a>
+        <h1 class="ttl" style="font-size: 15px; margin-left: 6px">Reaching in the dark</h1>
+        <a
+          href="what-the-zotero-status-says.html"
+          class="st warn"
+          style="height: 28px; padding: 0 8px; margin-left: 8px"
+          ><svg aria-hidden="true"><use href="#i-triangle-alert"></use></svg>PDF unavailable</a
+        ><span style="flex: 1"></span
+        ><a class="g" href="export.html" aria-label="Export highlights" title="Export highlights"
+          ><svg aria-hidden="true"><use href="#i-share"></use></svg></a
+        ><a class="g" href="edit-reference.html" aria-label="Edit reference" title="Edit reference"
+          ><svg aria-hidden="true"><use href="#i-pencil"></use></svg></a
+        ><button class="g" aria-label="More" title="More">
+          <svg aria-hidden="true"><use href="#i-ellipsis"></use></svg>
+        </button>
+      </header>
+      <main style="height: 836px; overflow: hidden">
+        <div style="width: 720px; margin: 0 auto; padding-top: 44px">
+          <div style="display: flex; gap: 28px; align-items: center; margin-bottom: 28px">
+            <div style="width: 84px; flex-shrink: 0; opacity: 0.55">
+              <span
+                style="
+                  display: block;
+                  position: relative;
+                  width: 100%;
+                  aspect-ratio: 120/164;
+                  background: #fff;
+                  outline: 1px solid var(--rule);
+                  overflow: hidden;
+                "
+                ><svg
+                  viewBox="0 0 120 164"
+                  aria-hidden="true"
+                  style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"
+                >
+                  <text
+                    x="12"
+                    y="22.0"
+                    font-size="9"
+                    fill="#1c1c1c"
+                    text-anchor="start"
+                    font-weight="500"
+                    font-family="'Source Serif 4',serif"
+                  >
+                    Reaching
+                  </text>
+                  <text
+                    x="12"
+                    y="32.4"
+                    font-size="9"
+                    fill="#1c1c1c"
+                    text-anchor="start"
+                    font-weight="500"
+                    font-family="'Source Serif 4',serif"
+                  >
+                    in the dark
+                  </text>
+                  <rect x="12" y="44" width="44" height="1.6" fill="#a8a8a8"></rect>
+                  <rect x="12" y="63.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="69.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="76.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="82.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="88.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="95.2" width="21.7" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="101.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="108.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="114.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="120.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="127.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="133.6" width="19.6" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="140.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="12" y="146.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="63.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="69.6" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="76.0" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="82.4" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="88.8" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="95.2" width="24.2" height="1.6" fill="#cfcfcf"></rect>
+                  <rect
+                    x="63.5"
+                    y="104.500"
+                    width="44"
+                    height="26"
+                    fill="none"
+                    stroke="#d0d0d0"
+                  ></rect>
+                  <path
+                    d="M67 126L76 112 84 118 92 108 104 122"
+                    fill="none"
+                    stroke="#7a7a7a"
+                  ></path>
+                  <rect x="63" y="139.2" width="45.0" height="1.6" fill="#cfcfcf"></rect>
+                  <rect x="63" y="145.6" width="45.0" height="1.6" fill="#cfcfcf"></rect></svg
+              ></span>
+            </div>
+            <div>
+              <h2 class="ttl" style="font-size: 24px; line-height: 32px">PDF unavailable</h2>
+              <p
+                style="margin: 4px 0 14px; font-size: 14px; line-height: 22px; color: var(--ink-2)"
+              >
+                Your saved highlights and notes are here. The PDF was removed from Zotero.
+              </p>
+              <div class="r" style="gap: 10px">
+                <a class="pri" href="find-the-pdf-again.html">Find the PDF again</a
+                ><button class="sec">Keep highlights only</button>
+              </div>
+            </div>
+          </div>
+          <div class="r" style="justify-content: space-between; min-height: 28px; margin-top: 18px">
+            <h3 class="cap" style="font-weight: 400; margin: 0; color: var(--ink-3)">Highlights</h3>
+            <a class="t lk1" href="highlights-of-a-paper-you-removed.html">Show all 11</a>
+          </div>
+          <a
+            href="reading.html"
+            class="r"
+            style="
+              align-items: flex-start;
+              gap: 20px;
+              padding: 14px 0;
+              border-top: 1px solid var(--rule-s);
+            "
+            ><span class="cap" style="width: 52px; flex-shrink: 0; line-height: 24px">Page 5</span
+            ><span style="flex: 1; border-left: 3px solid #6f9fd8; padding-left: 16px"
+              ><span
+                style="
+                  display: block;
+                  font-family: &quot;Source Serif 4&quot;, serif;
+                  font-size: 16px;
+                  line-height: 24px;
+                "
+                >The target behaves as an attractor for the hand, even when the light goes
+                out.</span
+              ><span class="t" style="display: block; line-height: 20px; margin-top: 6px"
+                >Same idea as page 12 of Dynamic systems theory.</span
+              ></span
+            ></a
+          ><a
+            href="reading.html"
+            class="r"
+            style="
+              align-items: flex-start;
+              gap: 20px;
+              padding: 14px 0;
+              border-top: 1px solid var(--rule-s);
+            "
+            ><span class="cap" style="width: 52px; flex-shrink: 0; line-height: 24px">Page 7</span
+            ><span style="flex: 1; border-left: 3px solid #d9849b; padding-left: 16px"
+              ><span
+                style="
+                  display: block;
+                  font-family: &quot;Source Serif 4&quot;, serif;
+                  font-size: 16px;
+                  line-height: 24px;
+                "
+                >Vision helps most in the middle of the movement.</span
+              ><span class="t" style="display: block; line-height: 20px; margin-top: 6px"
+                >Would this hold for slower reaches?</span
+              ></span
+            ></a
+          >
+          <div class="r" style="justify-content: space-between; min-height: 28px; margin-top: 18px">
+            <h3 class="cap" style="font-weight: 400; margin: 0; color: var(--ink-3)">Notes</h3>
+          </div>
+          <div style="border-top: 1px solid var(--rule-s); padding: 14px 0">
+            <span style="display: block; font-size: 14px; line-height: 20px; font-weight: 500"
+              >For chapter 2</span
+            ><span class="t" style="display: block; margin: 2px 0 6px"
+              >Compare the reaching times with my own pilot.</span
+            ><span class="st link"
+              ><svg aria-hidden="true"><use href="#i-square-library"></use></svg>Zotero note</span
+            >
+          </div>
+          <div class="r" style="justify-content: space-between; min-height: 28px; margin-top: 18px">
+            <h3 class="cap" style="font-weight: 400; margin: 0; color: var(--ink-3)">Reference</h3>
+            <button class="g" aria-label="Copy reference" title="Copy reference">
+              <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+            </button>
+          </div>
+          <p
+            style="
+              margin: 0;
+              border-top: 1px solid var(--rule-s);
+              padding: 12px 0;
+              font-family: &quot;Source Serif 4&quot;, serif;
+              font-size: 15px;
+              line-height: 24px;
+            "
+          >
+            Okoro, N. and Varga, L. (2019) ‘Reaching in the dark’,
+            <i>Invented Journal of Movement</i>, 41 (2), pp. 118–135.
+          </p>
+        </div>
+      </main>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol>
+        <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle> <circle cx="19" cy="12" r="1"></circle> <circle cx="5" cy="12" r="1"></circle></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path> <path d="m15 5 4 4"></path></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"></path> <path d="m16 6-4-4-4 4"></path> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></symbol>
+        <symbol id="i-square-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect> <path d="M7 7v10"></path> <path d="M11 7v10"></path> <path d="m15 7 2 10"></path></symbol>
+        <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path> <path d="M12 9v4"></path> <path d="M12 17h.01"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

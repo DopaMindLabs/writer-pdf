@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phone, two versions, choose one</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 390px; height: 844px">
+      <header
+        class="r lg"
+        style="
+          height: 60px;
+          padding: 0 2px;
+          box-sizing: border-box;
+          border-bottom: 1px solid var(--rule);
+          background: var(--paper);
+          position: relative;
+          z-index: 1;
+        "
+      >
+        <a class="g" href="phone-library.html" aria-label="Library" title="Library"
+          ><svg aria-hidden="true"><use href="#i-chevron-left"></use></svg></a
+        ><a
+          href="phone-waiting-for-zotero.html"
+          class="c"
+          style="
+            flex: 1;
+            min-width: 0;
+            height: 48px;
+            margin-left: 2px;
+            justify-content: center;
+            align-items: flex-start;
+          "
+          ><h1
+            class="ttl"
+            style="
+              max-width: 100%;
+              padding: 0;
+              font-size: 17px;
+              line-height: 22px;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            "
+          >
+            Reaching in the dark
+          </h1>
+          <span class="st warn"
+            ><svg aria-hidden="true"><use href="#i-triangle-alert"></use></svg>Needs a choice</span
+          ></a
+        ><a class="g" href="phone-find.html" aria-label="Find in this PDF" title="Find in this PDF"
+          ><svg aria-hidden="true"><use href="#i-search"></use></svg></a
+        ><a class="g" href="phone-edit-reference.html" aria-label="More" title="More"
+          ><svg aria-hidden="true"><use href="#i-ellipsis"></use></svg
+        ></a>
+      </header>
+      <main style="position: relative; height: 792px; background: var(--desk); overflow: hidden">
+        <article
+          aria-label="Page 12"
+          class="pg"
+          style="
+            width: 390px;
+            height: 1000px;
+            font-size: 16px;
+            padding: 22px 20px 0;
+            margin-top: 0px;
+          "
+        >
+          <h2>3 The target as an attractor</h2>
+          <p>
+            When the light went out part way through a reach, most hands still landed close to where
+            the target had been.
+            <mark class="b"
+              >The target behaves as an attractor for the hand, even when the light goes out.</mark
+            >
+          </p>
+          <p>
+            The paths differed more at the start than at the end. Reaches begun from the left bowed
+            outwards, reaches from the right ran nearly straight, and both had closed to within a
+            finger’s width by the last tenth of the movement.
+          </p>
+          <div style="margin: 1em 0 1.4em">
+            <svg
+              viewBox="0 0 600 220"
+              role="img"
+              aria-label="Hand paths from several starts closing on one target"
+              style="display: block; width: 100%"
+            >
+              <path
+                d="M40 30C180 10 360 150 540 108"
+                fill="none"
+                stroke="var(--pi)"
+                stroke-opacity="0.35"
+                stroke-width="1.5"
+              ></path>
+              <path
+                d="M48 62C200 54 360 136 540 108"
+                fill="none"
+                stroke="var(--pi)"
+                stroke-opacity="0.45"
+                stroke-width="1.5"
+              ></path>
+              <path
+                d="M56 94C220 98 360 122 540 108"
+                fill="none"
+                stroke="var(--pi)"
+                stroke-opacity="0.55"
+                stroke-width="1.5"
+              ></path>
+              <path
+                d="M64 126C240 142 360 108 540 108"
+                fill="none"
+                stroke="var(--pi)"
+                stroke-opacity="0.65"
+                stroke-width="1.5"
+              ></path>
+              <path
+                d="M72 158C260 186 360 94 540 108"
+                fill="none"
+                stroke="var(--pi)"
+                stroke-opacity="0.75"
+                stroke-width="1.5"
+              ></path>
+              <path
+                d="M80 190C280 230 360 80 540 108"
+                fill="none"
+                stroke="var(--pi)"
+                stroke-opacity="0.85"
+                stroke-width="1.5"
+              ></path>
+              <circle
+                cx="540"
+                cy="108"
+                r="9"
+                fill="none"
+                stroke="#5b87bd"
+                stroke-width="2"
+              ></circle>
+            </svg>
+            <div style="font-size: 0.82em; color: var(--ps); margin-top: 0.5em">
+              Figure 2. Drawing of six reaches from different starts to one target.
+            </div>
+          </div>
+          <p>
+            This is what a trajectory account predicts, and it does not need a stored plan of the
+            whole path. It needs only a rule that pulls the hand in, applied again at every moment.
+          </p>
+          <p>
+            Vision helps most in the middle of the movement. Early on there is little to correct,
+            and near the end there is too little time.
+          </p>
+        </article>
+      </main>
+      <div style="position: absolute; inset: 0; background: rgb(17 17 17/0.28)"></div>
+      <section
+        role="dialog"
+        aria-label="Which title is right?"
+        class="c"
+        style="
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 560px;
+          background: var(--paper);
+          border-radius: 16px 16px 0 0;
+          overflow: hidden;
+        "
+      >
+        <div class="r lg" style="padding: 8px 6px 4px 16px; flex-shrink: 0">
+          <h2 class="ttl" style="font-size: 18px">Which title is right?</h2>
+          <span style="flex: 1"></span
+          ><a class="g" href="phone-waiting-for-zotero.html" aria-label="Close" title="Close"
+            ><svg aria-hidden="true"><use href="#i-x"></use></svg
+          ></a>
+        </div>
+        <div class="c" style="flex: 1; padding: 4px 16px 0; gap: 14px">
+          <div class="c" style="border: 1px solid var(--rule); padding: 14px 16px; gap: 8px">
+            <div class="r" style="justify-content: space-between">
+              <span style="font-size: 15px; line-height: 22px; font-weight: 500">Yours</span
+              ><span class="cap">This phone, today, 14:10</span>
+            </div>
+            <div class="ttl" style="font-size: 19px; line-height: 27px">
+              Reaching in the dark<span
+                style="
+                  text-decoration: underline;
+                  text-decoration-thickness: 2px;
+                  text-underline-offset: 5px;
+                "
+                >: a replication</span
+              >
+            </div>
+            <a class="pri" href="phone-waiting-for-zotero.html" style="width: 100%; height: 44px"
+              >Keep mine</a
+            >
+          </div>
+          <div class="c" style="border: 1px solid var(--rule); padding: 14px 16px; gap: 8px">
+            <div class="r" style="justify-content: space-between">
+              <span style="font-size: 15px; line-height: 22px; font-weight: 500">In Zotero</span
+              ><span class="cap">Changed today, 15:32</span>
+            </div>
+            <div class="ttl" style="font-size: 19px; line-height: 27px">
+              Reaching in the
+              <span
+                style="
+                  text-decoration: underline;
+                  text-decoration-thickness: 2px;
+                  text-underline-offset: 5px;
+                "
+                >Dark</span
+              >
+            </div>
+            <a class="pri" href="phone-waiting-for-zotero.html" style="width: 100%; height: 44px"
+              >Use Zotero</a
+            >
+          </div>
+          <span
+            ><span class="st ok"
+              ><svg aria-hidden="true"><use href="#i-check"></use></svg>The year and tags are joined
+              already</span
+            ></span
+          >
+        </div>
+        <div class="r" style="padding: 12px 16px 20px; border-top: 1px solid var(--rule)">
+          <span class="t" style="flex: 1">1 of 2</span
+          ><a class="sec" href="phone-waiting-for-zotero.html" style="height: 44px">Decide later</a>
+        </div>
+      </section>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></symbol>
+        <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle> <circle cx="19" cy="12" r="1"></circle> <circle cx="5" cy="12" r="1"></circle></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle></symbol>
+        <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path> <path d="M12 9v4"></path> <path d="M12 17h.01"></path></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
