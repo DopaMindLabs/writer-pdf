@@ -5,7 +5,7 @@ interface StoryIndex {
   entries: Record<string, unknown>;
 }
 
-const GUIDES = ['design-guide', 'functional-spec'];
+const GUIDES = ['design-guide', 'functional-spec', 'zotero-spec'];
 const { entries } = JSON.parse(readFileSync('storybook-static/index.json', 'utf8')) as StoryIndex;
 
 for (const guide of GUIDES) {
@@ -31,8 +31,10 @@ for (const guide of GUIDES) {
   });
 }
 
-test('the functional spec names every screen', () => {
-  const spec = readFileSync('docs/functional-spec.md', 'utf8');
+test('the two specs name every screen', () => {
+  const spec = ['functional-spec', 'zotero-spec']
+    .map((name) => readFileSync(`docs/${name}.md`, 'utf8'))
+    .join('\n');
   const screens = readdirSync('docs/screens').filter((file) => file.endsWith('.html'));
   expect(screens.filter((file) => !spec.includes(`./screens/${file})`))).toEqual([]);
 });

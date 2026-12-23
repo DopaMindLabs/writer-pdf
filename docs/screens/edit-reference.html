@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit reference</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 880px; height: 700px">
+      <div role="dialog" aria-label="Edit reference" class="c" style="height: 100%">
+        <div style="padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--rule)">
+          <div class="r" style="justify-content: space-between; height: 28px">
+            <h1 class="ttl" style="font-size: 17px">Edit reference</h1>
+            <span class="r">
+              <a
+                class="g"
+                href="highlights-and-notes-with-zotero.html"
+                aria-label="Close"
+                title="Close"
+              >
+                <svg aria-hidden="true"><use href="#i-x"></use></svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div style="flex: 1; display: flex; min-height: 0">
+          <div
+            class="c"
+            style="flex: 1; padding: 22px 28px; gap: 20px; border-right: 1px solid var(--rule)"
+          >
+            <div style="width: 100%">
+              <label for="zr1" class="cap" style="display: block; margin-bottom: 2px">Title</label>
+              <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                <input
+                  id="zr1"
+                  value="Reaching in the dark"
+                  style="width: 100%; font-size: 14px; min-width: 0"
+                />
+              </div>
+            </div>
+            <div class="r" style="gap: 20px">
+              <div style="width: 180px">
+                <div class="cap" style="margin-bottom: 2px">Kind</div>
+                <button
+                  aria-haspopup="listbox"
+                  aria-label="Kind: Journal article"
+                  class="r"
+                  style="
+                    width: 100%;
+                    height: 28px;
+                    border-bottom: 1px solid var(--rule);
+                    justify-content: space-between;
+                    font-size: 13px;
+                  "
+                >
+                  Journal article
+                  <svg width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down"></use>
+                  </svg>
+                </button>
+              </div>
+              <div style="width: 140px">
+                <label for="zr2" class="cap" style="display: block; margin-bottom: 2px">Date</label>
+                <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                  <input
+                    id="zr2"
+                    value="14 March 2019"
+                    style="width: 100%; font-size: 14px; min-width: 0"
+                  />
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="cap" style="margin-bottom: 4px">People</div>
+              <div class="r" style="gap: 12px; height: 40px">
+                <button
+                  aria-label="Move Ngozi Okoro"
+                  title="Drag to move"
+                  style="display: flex; color: var(--ink-3)"
+                >
+                  <svg width="14" height="14" aria-hidden="true">
+                    <use href="#i-grip-vertical"></use>
+                  </svg>
+                </button>
+                <span style="width: 92px">
+                  <button
+                    aria-haspopup="listbox"
+                    aria-label="Role of Ngozi Okoro: Author"
+                    class="r"
+                    style="
+                      width: 100%;
+                      height: 28px;
+                      border-bottom: 1px solid var(--rule);
+                      justify-content: space-between;
+                      font-size: 13px;
+                    "
+                  >
+                    Author
+                    <svg width="14" height="14" aria-hidden="true">
+                      <use href="#i-chevron-down"></use>
+                    </svg>
+                  </button>
+                </span>
+                <span
+                  style="flex: 1; border-bottom: 1px solid var(--rule); height: 28px; display: flex"
+                >
+                  <input
+                    aria-label="First name, person 1"
+                    value="Ngozi"
+                    style="width: 100%; min-width: 0; font-size: 14px"
+                  />
+                </span>
+                <span
+                  style="flex: 1; border-bottom: 1px solid var(--rule); height: 28px; display: flex"
+                >
+                  <input
+                    aria-label="Last name, person 1"
+                    value="Okoro"
+                    style="width: 100%; min-width: 0; font-size: 14px"
+                  />
+                </span>
+                <button class="g" aria-label="Take Ngozi Okoro off" title="Take Ngozi Okoro off">
+                  <svg aria-hidden="true"><use href="#i-minus"></use></svg>
+                </button>
+              </div>
+              <div class="r" style="gap: 12px; height: 40px">
+                <button
+                  aria-label="Move Lena Varga"
+                  title="Drag to move"
+                  style="display: flex; color: var(--ink-3)"
+                >
+                  <svg width="14" height="14" aria-hidden="true">
+                    <use href="#i-grip-vertical"></use>
+                  </svg>
+                </button>
+                <span style="width: 92px">
+                  <button
+                    aria-haspopup="listbox"
+                    aria-label="Role of Lena Varga: Author"
+                    class="r"
+                    style="
+                      width: 100%;
+                      height: 28px;
+                      border-bottom: 1px solid var(--rule);
+                      justify-content: space-between;
+                      font-size: 13px;
+                    "
+                  >
+                    Author
+                    <svg width="14" height="14" aria-hidden="true">
+                      <use href="#i-chevron-down"></use>
+                    </svg>
+                  </button>
+                </span>
+                <span
+                  style="flex: 1; border-bottom: 1px solid var(--rule); height: 28px; display: flex"
+                >
+                  <input
+                    aria-label="First name, person 2"
+                    value="Lena"
+                    style="width: 100%; min-width: 0; font-size: 14px"
+                  />
+                </span>
+                <span
+                  style="flex: 1; border-bottom: 1px solid var(--rule); height: 28px; display: flex"
+                >
+                  <input
+                    aria-label="Last name, person 2"
+                    value="Varga"
+                    style="width: 100%; min-width: 0; font-size: 14px"
+                  />
+                </span>
+                <button class="g" aria-label="Take Lena Varga off" title="Take Lena Varga off">
+                  <svg aria-hidden="true"><use href="#i-minus"></use></svg>
+                </button>
+              </div>
+              <div class="r" style="gap: 12px; height: 40px">
+                <button
+                  aria-label="Move Paul Tamm"
+                  title="Drag to move"
+                  style="display: flex; color: var(--ink-3)"
+                >
+                  <svg width="14" height="14" aria-hidden="true">
+                    <use href="#i-grip-vertical"></use>
+                  </svg>
+                </button>
+                <span style="width: 92px">
+                  <button
+                    aria-haspopup="listbox"
+                    aria-label="Role of Paul Tamm: Editor"
+                    class="r"
+                    style="
+                      width: 100%;
+                      height: 28px;
+                      border-bottom: 1px solid var(--rule);
+                      justify-content: space-between;
+                      font-size: 13px;
+                    "
+                  >
+                    Editor
+                    <svg width="14" height="14" aria-hidden="true">
+                      <use href="#i-chevron-down"></use>
+                    </svg>
+                  </button>
+                </span>
+                <span
+                  style="flex: 1; border-bottom: 1px solid var(--rule); height: 28px; display: flex"
+                >
+                  <input
+                    aria-label="First name, person 3"
+                    value="Paul"
+                    style="width: 100%; min-width: 0; font-size: 14px"
+                  />
+                </span>
+                <span
+                  style="flex: 1; border-bottom: 1px solid var(--rule); height: 28px; display: flex"
+                >
+                  <input
+                    aria-label="Last name, person 3"
+                    value="Tamm"
+                    style="width: 100%; min-width: 0; font-size: 14px"
+                  />
+                </span>
+                <button class="g" aria-label="Take Paul Tamm off" title="Take Paul Tamm off">
+                  <svg aria-hidden="true"><use href="#i-minus"></use></svg>
+                </button>
+              </div>
+              <button class="r t" style="gap: 10px; height: 36px; color: var(--ink)">
+                <svg width="14" height="14" aria-hidden="true"><use href="#i-plus"></use></svg>
+                Add a person
+              </button>
+            </div>
+            <div>
+              <div class="cap" style="margin-bottom: 8px">Tags</div>
+              <div class="r" style="gap: 6px; flex-wrap: wrap">
+                <span class="chip r" style="gap: 6px; padding: 5px 6px 5px 12px">
+                  reaching
+                  <button aria-label="Take off tag reaching" style="display: flex">
+                    <svg width="12" height="12" aria-hidden="true"><use href="#i-x"></use></svg>
+                  </button>
+                </span>
+                <span class="chip r" style="gap: 6px; padding: 5px 6px 5px 12px">
+                  vision
+                  <button aria-label="Take off tag vision" style="display: flex">
+                    <svg width="12" height="12" aria-hidden="true"><use href="#i-x"></use></svg>
+                  </button>
+                </span>
+                <button class="g" aria-label="Add a tag" title="Add a tag">
+                  <svg aria-hidden="true"><use href="#i-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="cap" style="margin-bottom: 8px">Zotero collections</div>
+              <div class="r" style="gap: 6px; flex-wrap: wrap">
+                <span class="chip r" style="gap: 6px; padding: 5px 6px 5px 12px">
+                  Thesis
+                  <button aria-label="Take off collection Thesis" style="display: flex">
+                    <svg width="12" height="12" aria-hidden="true"><use href="#i-x"></use></svg>
+                  </button>
+                </span>
+                <span class="chip r" style="gap: 6px; padding: 5px 6px 5px 12px">
+                  Reaching
+                  <button aria-label="Take off collection Reaching" style="display: flex">
+                    <svg width="12" height="12" aria-hidden="true"><use href="#i-x"></use></svg>
+                  </button>
+                </span>
+                <button class="g" aria-label="Add a collection" title="Add a collection">
+                  <svg aria-hidden="true"><use href="#i-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="cap" style="margin-bottom: 2px">Collection in this app</div>
+              <div style="width: 220px">
+                <button
+                  aria-haspopup="listbox"
+                  aria-label="Collection in this app: Thesis reading"
+                  class="r"
+                  style="
+                    width: 100%;
+                    height: 28px;
+                    border-bottom: 1px solid var(--rule);
+                    justify-content: space-between;
+                    font-size: 13px;
+                  "
+                >
+                  Thesis reading
+                  <svg width="14" height="14" aria-hidden="true">
+                    <use href="#i-chevron-down"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="c"
+            style="width: 350px; box-sizing: border-box; padding: 22px 28px; gap: 20px"
+          >
+            <div style="width: 100%">
+              <label for="zr3" class="cap" style="display: block; margin-bottom: 2px">
+                Journal
+              </label>
+              <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                <input
+                  id="zr3"
+                  value="Invented Journal of Movement"
+                  style="width: 100%; font-size: 14px; min-width: 0"
+                />
+              </div>
+            </div>
+            <div class="r" style="gap: 16px">
+              <div style="width: 100%">
+                <label for="zr4" class="cap" style="display: block; margin-bottom: 2px">
+                  Volume
+                </label>
+                <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                  <input id="zr4" value="41" style="width: 100%; font-size: 14px; min-width: 0" />
+                </div>
+              </div>
+              <div style="width: 100%">
+                <label for="zr5" class="cap" style="display: block; margin-bottom: 2px">
+                  Issue
+                </label>
+                <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                  <input id="zr5" value="2" style="width: 100%; font-size: 14px; min-width: 0" />
+                </div>
+              </div>
+              <div style="width: 100%">
+                <label for="zr6" class="cap" style="display: block; margin-bottom: 2px">
+                  Pages
+                </label>
+                <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                  <input
+                    id="zr6"
+                    value="118 to 135"
+                    style="width: 100%; font-size: 14px; min-width: 0"
+                  />
+                </div>
+              </div>
+            </div>
+            <div style="width: 100%">
+              <label for="zr7" class="cap" style="display: block; margin-bottom: 2px">
+                Publisher
+              </label>
+              <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                <input
+                  id="zr7"
+                  value="Sample Press"
+                  style="width: 100%; font-size: 14px; min-width: 0"
+                />
+              </div>
+            </div>
+            <div style="width: 100%">
+              <label for="zr8" class="cap" style="display: block; margin-bottom: 2px">DOI</label>
+              <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                <input
+                  id="zr8"
+                  value="10.0000/example.2019.118"
+                  style="width: 100%; font-size: 14px; min-width: 0"
+                />
+              </div>
+            </div>
+            <div style="width: 100%">
+              <label for="zr9" class="cap" style="display: block; margin-bottom: 2px">ISSN</label>
+              <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                <input
+                  id="zr9"
+                  value="0000-0000"
+                  style="width: 100%; font-size: 14px; min-width: 0"
+                />
+              </div>
+            </div>
+            <div style="width: 100%">
+              <label for="zr10" class="cap" style="display: block; margin-bottom: 2px">
+                Web address
+              </label>
+              <div class="r" style="border-bottom: 1px solid var(--rule); height: 28px">
+                <input
+                  id="zr10"
+                  value="https://example.org/reaching"
+                  style="width: 100%; font-size: 14px; min-width: 0"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="r"
+          style="
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--rule);
+          "
+        >
+          <span class="t" style="flex: 1">
+            Changes show everywhere this paper is used in Zotero.
+          </span>
+          <a class="sec" href="highlights-and-notes-with-zotero.html">Cancel</a>
+          <a class="pri" href="highlights-and-notes-with-zotero.html">Save</a>
+        </div>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></symbol>
+        <symbol id="i-grip-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"></circle> <circle cx="9" cy="5" r="1"></circle> <circle cx="9" cy="19" r="1"></circle> <circle cx="15" cy="12" r="1"></circle> <circle cx="15" cy="5" r="1"></circle> <circle cx="15" cy="19" r="1"></circle></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path> <path d="M12 5v14"></path></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

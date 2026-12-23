@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phone, bring back the code</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 390px; height: 844px">
+      <div aria-hidden="true">
+        <header
+          class="r lg"
+          style="
+            height: 52px;
+            padding: 0 6px;
+            box-sizing: border-box;
+            border-bottom: 1px solid var(--rule);
+          "
+        >
+          <a class="g" href="phone-settings.html" aria-label="Back" title="Back">
+            <svg aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+          </a>
+          <h1 class="ttl" style="font-size: 18px; margin-left: 2px">Zotero</h1>
+          <span style="flex: 1"></span>
+        </header>
+        <main style="height: 792px; box-sizing: border-box; overflow: hidden; padding: 16px">
+          <p style="margin: 0 0 4px; font-size: 15px; line-height: 23px; color: var(--ink-2)">
+            Read and mark the papers you keep in Zotero. Without it, everything here works as
+            before, offline too.
+          </p>
+          <div style="padding: 16px 0">
+            <div style="font-size: 15px; line-height: 22px; font-weight: 500">Zotero account</div>
+            <p class="t" style="margin: 2px 0 14px; font-size: 14px; line-height: 20px">
+              You sign in on zotero.org, in your browser.
+            </p>
+            <a class="pri" href="phone-bring-back-the-code.html" style="width: 100%; height: 44px">
+              Connect with Zotero
+            </a>
+          </div>
+        </main>
+      </div>
+      <div style="position: absolute; inset: 0; background: rgb(17 17 17/0.28)"></div>
+      <section
+        role="dialog"
+        aria-label="Finish in your browser"
+        class="c"
+        style="
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 360px;
+          background: var(--paper);
+          border-radius: 16px 16px 0 0;
+          overflow: hidden;
+        "
+      >
+        <div class="r lg" style="padding: 8px 6px 4px 16px; flex-shrink: 0">
+          <h2 class="ttl" style="font-size: 18px">Finish in your browser</h2>
+          <span style="flex: 1"></span>
+          <a class="g" href="phone-zotero-not-connected.html" aria-label="Close" title="Close">
+            <svg aria-hidden="true"><use href="#i-x"></use></svg>
+          </a>
+        </div>
+        <div class="c" style="gap: 18px; padding: 4px 16px 20px">
+          <p style="margin: 0; font-size: 15px; line-height: 23px; color: var(--ink-2)">
+            Zotero has opened a page there. Allow access, then bring back the code it shows.
+          </p>
+          <div>
+            <label for="pzc" class="cap">Code from Zotero</label>
+            <div class="r lg" style="border-bottom: 1px solid var(--ink); height: 44px">
+              <input
+                id="pzc"
+                value="7K4M 92QD"
+                style="flex: 1; min-width: 0; height: 44px; font-size: 17px"
+              />
+              <button class="g" aria-label="Paste" title="Paste">
+                <svg aria-hidden="true"><use href="#i-clipboard-paste"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="c" style="gap: 10px">
+            <a class="pri" href="phone-zotero-connected.html" style="width: 100%; height: 44px">
+              Finish
+            </a>
+            <button class="sec" style="width: 100%; height: 44px">Open the page again</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></symbol>
+        <symbol id="i-clipboard-paste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14h8"></path> <path d="M16 4h2a2 2 0 0 1 2 2v2.37"></path> <path d="m17 17 3-3-3-3"></path> <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"></path> <rect x="8" y="2" width="8" height="4" rx="1"></rect></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

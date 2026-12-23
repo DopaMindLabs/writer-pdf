@@ -1,9 +1,9 @@
 # Design guide
 
-How the standalone PDF app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md).
+How the standalone PDF app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md) and the [Zotero spec](./zotero-spec.md).
 
-- **Source:** the 71 screens in `docs/screens`. For looks, the screen wins over this guide. For accessibility, the React part wins over the screen, because parts are tested and screens are drawings.
-- **State:** first design, 22 December 2026. Not reviewed yet.
+- **Source:** the 146 screens in `docs/screens`. For looks, the screen wins over this guide. For accessibility, the React part wins over the screen, because parts are tested and screens are drawings.
+- **State:** first design, 22 December 2026. Zotero added on 23 December. Not reviewed yet.
 - **Base:** [Writer's design system](https://github.com/DopaMindLabs/writer/blob/develop/docs/design-system.md). This guide covers what the PDF app adds or narrows down.
 - The app people can open today keeps its older look until the new screens replace it.
 
@@ -51,6 +51,22 @@ The page being read is the main thing on screen. The app around it is black, whi
 - The edge line marks a row in a list of highlights, and the small marks at the window's edge.
 - Text on a highlight keeps the page's own ink.
 - Colour squares (`--swatch-*`) look the same in every theme, so a colour is always recognisable.
+- Highlights that came from Zotero in red, orange or grey keep that colour, in a pale shade. The [Zotero spec](./zotero-spec.md) has the full list.
+
+### Status
+
+Only the Zotero screens need these so far. The values are Writer's, and have no token in `src/ui/tokens.css` yet.
+
+| Use | Light | Dark | High contrast |
+| --- | --- | --- | --- |
+| Done, icon | `#1b9a52` | `#4cc27f` | Same as `--ink` |
+| Done, words | `#17695a` | `#7fd6a6` | Same as `--ink` |
+| Needs attention, icon | `#e65c00` | `#f4b41a` | Same as `--ink` |
+| Failed, icon and words | `#a11808` | `#ff9c8c` | Same as `--ink` |
+
+- Status colours sit on the small icon and its words, never on a bar, a box or a page.
+- Words beside an orange icon stay in `--ink`, because orange is too light for small text.
+- Waiting, offline and read only are grey. They aren't faults.
 
 ### The page being read
 
@@ -125,6 +141,8 @@ The page colour and the app's theme are two separate choices. A dark app can hol
 | Search | Everything `search`, Titles `library`, Inside PDFs `text-search`, Highlights `highlighter`, Notes `message-square`, Save this search `bookmark-plus` |
 | More menu | Edit details `pencil`, Cite `quote`, Print `printer`, Turn page `rotate-cw`, Focus `focus`, Open beside another PDF `columns-2`, Settings `settings`, Remove `trash-2` |
 | Settings | Appearance `sun-moon`, Pen and touch `pen-line`, Buttons `panel-bottom`, Shortcuts `keyboard`, Move `grip-vertical`, Take off `minus` |
+| Zotero | Zotero `square-library`, Keep local and Zotero Desktop `monitor`, Get the latest `refresh-cw`, Paste the code `clipboard-paste`, Show in Zotero `external-link`, PDF file `file-text` |
+| Status | Done `check`, Waiting `clock`, Sending `cloud-upload`, Offline `cloud-off`, Read only `lock`, Needs attention `triangle-alert`, Failed `circle-alert`, Still to do `circle` |
 | Elsewhere | Continue reading `arrow-right`, Chosen `check`, Show password `eye`, Save picture `download`, Swap sides `arrow-left-right`, Take a break `coffee`, Next page of settings on a phone `chevron-right` |
 
 - `highlighter` is the tool and the pile of highlights in the library. `panel-right` opens the list beside a PDF.
@@ -152,6 +170,9 @@ The page colour and the app's theme are two separate choices. A dark app can hol
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Adding… |
 | Failed | A short message beside the thing that failed, with a way on |
+| Where a change goes | One line under the title: a 14 px icon and 12 px words, weight 500. See [Reading a Zotero paper](./screens/reading-a-zotero-paper.html) |
+| Sending or getting | A 3 px line in `--ink` on `--rule`, with the amount in words |
+| Different words in two versions | A 1 px line under them. See [Two versions](./screens/two-versions-choose-one.html) |
 
 An empty screen has a drawing of loose covers, one short line and at most two buttons. The filled button is the most likely next step. See [First open](./screens/first-open.html) and [Empty collection](./screens/empty-collection.html).
 
@@ -169,7 +190,7 @@ An empty screen has a drawing of loose covers, one short line and at most two bu
 - On tablets, the most used controls sit under one hand and never move from screen to screen.
 - A left-handed choice puts the tools and the panels on the other side. The top bar stays. **Proposed**, as no screen shows it.
 - Keep phone controls clear of the notch and the home bar.
-- Dark has the same layout. See [Full screen, dark](./screens/full-screen-dark.html).
+- Dark has the same layout. See [Full screen, dark](./screens/full-screen-dark.html). So have the high-contrast themes. See [Highlights and notes](./screens/highlights-and-notes-high-contrast-light.html) and [Choose from Zotero](./screens/choose-from-zotero-high-contrast-dark.html).
 
 ## 8. Movement
 
@@ -196,6 +217,12 @@ An empty screen has a drawing of loose covers, one short line and at most two bu
 | Delete for good | Permanently delete, purge |
 | Text only | Reflow, reader mode |
 | Settings | Preferences, options |
+| Paper, for something in Zotero | Item, entry, record |
+| Edit reference, for a Zotero paper | Edit metadata, edit item |
+| Comment in Zotero, Zotero note, Private note | Note, for all three |
+| Waiting for Zotero | Queue, pending, out of sync |
+| Needs a choice | Conflict, merge |
+| Remove from this library, then Link again | Unlink, detach |
 
 - "Remove" can always be undone. "Delete" can't. Never swap them.
 - Errors say what happened and what to do: "This file is damaged. Downloading it again usually fixes this."

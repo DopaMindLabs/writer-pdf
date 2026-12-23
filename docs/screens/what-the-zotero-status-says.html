@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What the Zotero status says</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 1160px; height: 560px">
+      <div
+        style="
+          background: var(--desk);
+          height: 100%;
+          box-sizing: border-box;
+          padding: 40px;
+          display: grid;
+          grid-template-columns: repeat(3, 340px);
+          gap: 36px 28px;
+          justify-content: center;
+          align-content: center;
+          align-items: start;
+        "
+      >
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span role="status" class="st link">
+            <svg aria-hidden="true"><use href="#i-square-library"></use></svg>
+            Saves to Zotero
+          </span>
+          <section
+            role="dialog"
+            aria-label="Everything is saved in Zotero"
+            class="pop"
+            style="width: 340px; padding: 16px 18px"
+          >
+            <h2 style="font-size: 14px; line-height: 20px; font-weight: 500; margin: 0">
+              Everything is saved in Zotero
+            </h2>
+            <p class="t" style="margin: 4px 0 0; line-height: 20px">
+              Highlights, comments and Zotero notes go to kit-reader. Private notes stay here.
+            </p>
+            <div class="r" style="gap: 10px; margin-top: 14px">
+              <button class="sec">Open in Zotero</button>
+            </div>
+          </section>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span role="status" class="st busy">
+            <svg aria-hidden="true"><use href="#i-cloud-upload"></use></svg>
+            Sending to Zotero
+          </span>
+          <section
+            role="dialog"
+            aria-label="Sending 2 of 3"
+            class="pop"
+            style="width: 340px; padding: 16px 18px"
+          >
+            <h2 style="font-size: 14px; line-height: 20px; font-weight: 500; margin: 0">
+              Sending 2 of 3
+            </h2>
+            <p class="t" style="margin: 4px 0 0; line-height: 20px">You can keep reading.</p>
+            <div style="margin-top: 8px">
+              <div
+                role="progressbar"
+                aria-label="Sending to Zotero"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="66"
+                style="width: 100%; height: 3px; background: var(--rule)"
+              >
+                <div style="width: 66%; height: 3px; background: var(--ink)"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span role="status" class="st off">
+            <svg aria-hidden="true"><use href="#i-cloud-off"></use></svg>
+            3 waiting for Zotero
+          </span>
+          <section
+            role="dialog"
+            aria-label="Saved here, waiting for Zotero"
+            class="pop"
+            style="width: 340px; padding: 16px 18px"
+          >
+            <h2 style="font-size: 14px; line-height: 20px; font-weight: 500; margin: 0">
+              Saved here, waiting for Zotero
+            </h2>
+            <p class="t" style="margin: 4px 0 0; line-height: 20px">
+              You’re offline. These send by themselves when you’re back.
+            </p>
+            <div class="r" style="gap: 10px; margin-top: 14px">
+              <button class="sec">Try now</button>
+            </div>
+          </section>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span role="status" class="st warn">
+            <svg aria-hidden="true"><use href="#i-triangle-alert"></use></svg>
+            Needs a choice
+          </span>
+          <section
+            role="dialog"
+            aria-label="The title was changed twice"
+            class="pop"
+            style="width: 340px; padding: 16px 18px"
+          >
+            <h2 style="font-size: 14px; line-height: 20px; font-weight: 500; margin: 0">
+              The title was changed twice
+            </h2>
+            <p class="t" style="margin: 4px 0 0; line-height: 20px">
+              Here and in Zotero. Reading and marking carry on as normal.
+            </p>
+            <div class="r" style="gap: 10px; margin-top: 14px">
+              <a class="pri" href="two-versions-choose-one.html">Choose</a>
+              <button class="sec">Later</button>
+            </div>
+          </section>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span role="status" class="st warn">
+            <svg aria-hidden="true"><use href="#i-triangle-alert"></use></svg>
+            Zotero is closed
+          </span>
+          <section
+            role="dialog"
+            aria-label="Zotero Desktop is closed"
+            class="pop"
+            style="width: 340px; padding: 16px 18px"
+          >
+            <h2 style="font-size: 14px; line-height: 20px; font-weight: 500; margin: 0">
+              Zotero Desktop is closed
+            </h2>
+            <p class="t" style="margin: 4px 0 0; line-height: 20px">
+              2 changes are saved here. They send when it is open again.
+            </p>
+            <div class="r" style="gap: 10px; margin-top: 14px">
+              <button class="sec">Open Zotero</button>
+            </div>
+          </section>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span role="status" class="st lock">
+            <svg aria-hidden="true"><use href="#i-lock"></use></svg>
+            Read only in Zotero
+          </span>
+          <section
+            role="dialog"
+            aria-label="This app may only read"
+            class="pop"
+            style="width: 340px; padding: 16px 18px"
+          >
+            <h2 style="font-size: 14px; line-height: 20px; font-weight: 500; margin: 0">
+              This app may only read
+            </h2>
+            <p class="t" style="margin: 4px 0 0; line-height: 20px">New marks stay in this app.</p>
+            <div class="r" style="gap: 10px; margin-top: 14px">
+              <button class="sec">Ask to edit</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-cloud-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057"></path> <path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78"></path> <path d="m2 2 20 20"></path></symbol>
+        <symbol id="i-cloud-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"></path> <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path> <path d="m9 16 3-3 3 3"></path></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect> <path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol>
+        <symbol id="i-square-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect> <path d="M7 7v10"></path> <path d="M11 7v10"></path> <path d="m15 7 2 10"></path></symbol>
+        <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path> <path d="M12 9v4"></path> <path d="M12 17h.01"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

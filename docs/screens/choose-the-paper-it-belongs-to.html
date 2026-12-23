@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choose the paper it belongs to</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 560px; height: 430px">
+      <div role="dialog" aria-label="Which paper is this?" class="c" style="height: 100%">
+        <div style="padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--rule)">
+          <div class="r" style="justify-content: space-between; height: 28px">
+            <h1 class="ttl" style="font-size: 17px">Which paper is this?</h1>
+            <span class="r">
+              <a class="g" href="add-a-pdf-choose-where.html" aria-label="Close" title="Close">
+                <svg aria-hidden="true"><use href="#i-x"></use></svg>
+              </a>
+            </span>
+          </div>
+        </div>
+        <div style="flex: 1; padding: 18px 24px">
+          <div
+            class="r"
+            style="
+              height: 32px;
+              box-sizing: border-box;
+              gap: 8px;
+              padding: 0 2px 0 10px;
+              border: 1px solid var(--ink);
+              margin-bottom: 10px;
+            "
+          >
+            <span style="display: flex; color: var(--ink-3)">
+              <svg width="14" height="14" aria-hidden="true"><use href="#i-search"></use></svg>
+            </span>
+            <input
+              aria-label="Search Zotero"
+              value="sample"
+              style="flex: 1; min-width: 0; font-size: 13px"
+            />
+            <button class="g" aria-label="Clear search" title="Clear search">
+              <svg aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+          <div role="radiogroup" aria-label="Papers in Zotero">
+            <button
+              role="radio"
+              aria-checked="true"
+              class="r"
+              style="width: 100%; gap: 14px; padding: 12px 0; text-align: left"
+            >
+              <span
+                aria-hidden="true"
+                style="
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 99px;
+                  box-sizing: border-box;
+                  border: 5px solid var(--ink);
+                  flex-shrink: 0;
+                "
+              ></span>
+              <span style="flex: 1; min-width: 0">
+                <span
+                  style="
+                    display: block;
+                    font-size: 14px;
+                    line-height: 20px;
+                    overflow-wrap: anywhere;
+                  "
+                >
+                  Small samples, large claims
+                </span>
+                <span class="cap" style="display: block">Sample and Example, 2024. No PDF yet</span>
+              </span>
+            </button>
+            <button
+              role="radio"
+              aria-checked="false"
+              class="r"
+              style="
+                width: 100%;
+                gap: 14px;
+                padding: 12px 0;
+                text-align: left;
+                border-top: 1px solid var(--rule-s);
+              "
+            >
+              <span
+                aria-hidden="true"
+                style="
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 99px;
+                  box-sizing: border-box;
+                  border: 1px solid var(--ink-3);
+                  flex-shrink: 0;
+                "
+              ></span>
+              <span style="flex: 1; min-width: 0">
+                <span
+                  style="
+                    display: block;
+                    font-size: 14px;
+                    line-height: 20px;
+                    overflow-wrap: anywhere;
+                  "
+                >
+                  Samples and sensors
+                </span>
+                <span class="cap" style="display: block">Quill, 2020. 1 PDF</span>
+              </span>
+            </button>
+            <button
+              role="radio"
+              aria-checked="false"
+              class="r"
+              style="
+                width: 100%;
+                gap: 14px;
+                padding: 12px 0;
+                text-align: left;
+                border-top: 1px solid var(--rule-s);
+              "
+            >
+              <span
+                aria-hidden="true"
+                style="
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 99px;
+                  box-sizing: border-box;
+                  border: 1px solid var(--ink-3);
+                  flex-shrink: 0;
+                "
+              ></span>
+              <span style="flex: 1; min-width: 0">
+                <span
+                  style="
+                    display: block;
+                    font-size: 14px;
+                    line-height: 20px;
+                    overflow-wrap: anywhere;
+                  "
+                >
+                  A sample of one
+                </span>
+                <span class="cap" style="display: block">Marsh, 2014. 1 PDF</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div
+          class="r"
+          style="
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 1px solid var(--rule);
+          "
+        >
+          <a class="sec" href="add-a-pdf-choose-where.html">Back</a>
+          <a class="pri" href="add-a-pdf-choose-where.html">Choose</a>
+        </div>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

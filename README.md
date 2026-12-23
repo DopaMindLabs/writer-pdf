@@ -64,14 +64,14 @@ yet.
 | `npm run build-storybook` | Static copy in `storybook-static/` |
 | `npm run test:storybook` | Opens every screen and part, then checks errors, links and accessibility |
 
-The group **Screens** shows all 71 designed screens, for desktop, tablet and phone, as plain
+The group **Screens** shows all 146 designed screens, for desktop, tablet and phone, as plain
 HTML. The files are in `docs/screens` and also open straight in a browser after `npm ci`. They
 are drawings to build from, not app code: links between screens work, other controls do not.
 For looks, follow the screen. For accessibility, follow the part, because parts are tested.
 
-The group **Guides** holds the [design guide](docs/design-guide.md) and the
-[functional spec](docs/functional-spec.md) for the whole app. The spec opens with the
-decisions still to be made.
+The group **Guides** holds the [design guide](docs/design-guide.md), the
+[functional spec](docs/functional-spec.md) for the whole app and the
+[Zotero spec](docs/zotero-spec.md). Both specs open with the decisions still to be made.
 
 Parts live in `src/ui`, `src/shelf`, `src/reading` and `src/settings`, each with its story
 beside it. Colours come from `src/ui/tokens.css`. The group **Shared with Writer** shows the
