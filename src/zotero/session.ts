@@ -1,15 +1,11 @@
 import { z } from 'zod';
-import { accountSchema, type Paper } from '@dopamindlabs/writer-pdf/library';
+import { accountSchema } from '@dopamindlabs/writer-pdf/library';
 import { connectCloud, type Client } from './api.js';
 import { nativeClient } from './native.js';
 import { deviceVault } from './vault.js';
-import { syncPaper, type Research } from './sync.js';
+import { exclusive } from './exclusive.js';
 
 const saved = z.object({ account: accountSchema, server: z.string(), apiKey: z.string().optional() });
-export interface PaperStore {
-  read: (id: string) => Promise<Paper | undefined>;
-  write: (paper: Paper, expected: Paper) => Promise<void>;
-}
 export const createSession = () => {
   const vault = deviceVault();
   let controller = new AbortController();
@@ -58,29 +54,3 @@ export const createSession = () => {
   return { enable, resume, disable, vault, current: () => client, stop: reset };
 };
 export type Session = ReturnType<typeof createSession>;
-
-const exclusive = async <T>(id: string, action: () => Promise<T>) =>
-  typeof navigator !== 'undefined' && 'locks' in navigator ? navigator.locks.request('research:' + id, action) : action();
-
-export const researchStore = (session: Session, store: PaperStore) => {
-  const change = (id: string, edit: (state: Research) => Research | Promise<Research>) =>
-    exclusive(id, async () => {
-      const paper = await store.read(id);
-      if (!paper) throw new Error('Paper unavailable');
-      const queue = paper.source.kind === 'local' ? [] : await session.vault.readQueue(id);
-      const next = await edit({ paper, queue });
-      const differs = JSON.stringify(next.paper) !== JSON.stringify(paper);
-      if (differs) await store.write(next.paper, paper);
-      if (paper.source.kind === 'zotero') await session.vault.saveQueue(id, next.queue);
-      return next;
-    });
-  const sync = (id: string) =>
-    change(id, async (state) => {
-      const active = session.current();
-      if (!active) return state;
-      const result = await syncPaper(active, state);
-      if (session.current() !== active) throw new Error('Connection closed');
-      return result;
-    });
-  return { change, sync };
-};

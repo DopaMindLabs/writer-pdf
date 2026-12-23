@@ -1,6 +1,8 @@
 import type { Paper } from '@dopamindlabs/writer-pdf/library';
 import { changesSince, type Client } from './api.js';
-import { createSession, researchStore, type PaperStore, type Session } from './session.js';
+import { createSession, type Session } from './session.js';
+import { researchStore } from './researchStore.js';
+import type { PaperStore } from './researchStore.types.js';
 import { relinkResearch, type Research } from './sync.js';
 
 export interface ProfileStore extends PaperStore {

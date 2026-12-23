@@ -26,8 +26,9 @@ export { openReference, openAttachment, fetchPdf, uploadPlan, uploadPdf, createR
 export type { UploadPlan } from './transfer.js';
 export type { Research, Operation } from './sync.js';
 export { startSignIn, finishSignIn } from './authorise.js';
-export { createSession, researchStore } from './session.js';
-export type { Session, PaperStore } from './session.js';
+export { createSession, type Session } from './session.js';
+export { researchStore } from './researchStore.js';
+export type { PaperStore } from './researchStore.types.js';
 export { projectMarks, saveMark, deleteMark, restoreChild } from './marks.js';
 export { canUseDesktop, launchSignIn } from './native.js';
 export { ResearchController, describeError } from './controller.js';

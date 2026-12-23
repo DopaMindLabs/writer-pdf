@@ -5,7 +5,7 @@ export const DesktopOptions = ({
   controller,
   run,
 }: {
-  readonly controller: ResearchController;
+  readonly controller: Pick<ResearchController, 'connect'>;
   readonly run: ReturnType<typeof useTask>['run'];
 }) => (
   <>

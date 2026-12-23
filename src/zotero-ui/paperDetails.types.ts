@@ -4,7 +4,7 @@ import type { Paper } from '@dopamindlabs/writer-pdf/library';
 export type Change = (update: (state: Research) => Research) => void;
 
 export interface Props {
-  readonly controller: ResearchController;
+  readonly controller: Pick<ResearchController, 'status' | 'subscribe' | 'session' | 'change'>;
   readonly paper: Paper;
   readonly download?: () => Promise<void>;
 }

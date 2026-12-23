@@ -1,63 +1,15 @@
-import { createStore, get, setMany, delMany, keys, getMany, update } from 'idb-keyval';
+import { get, setMany, delMany } from 'idb-keyval';
 import { createPaper, expireRemoval, paperSchema, restorePaper, type Paper } from '@dopamindlabs/writer-pdf/library';
 import { ResearchController, fetchPdf, projectMarks, relinkResearch } from '@dopamindlabs/writer-pdf/zotero';
-import { inspectPdf, type Inspection } from '@dopamindlabs/writer-pdf/inspection';
+import { inspectPdf } from '@dopamindlabs/writer-pdf/inspection';
 import { requestPassword } from './password';
 import type { Shelf } from '@/shelf/shelves';
 
-export interface Book {
-  paper: Paper;
-  page: number;
-  last: number;
-  shelf: Shelf;
-  tags: string[];
-  collection: string;
-  bookmarks: number[];
-  hash?: string;
-  scan?: Inspection;
-  privateNote: string;
-}
-export interface OpenBook {
-  id: string;
-  file: Blob;
-  password?: string;
-  scan: Inspection;
-}
-export const library = createStore('writer-pdf-library', 'books');
-export const fileKey = (id: string) => 'file/' + id;
-export const readBook = (id: string) => get<Book>(id, library);
-export const listBooks = async () => {
-  const ids = (await keys<string>(library)).filter((k) => !k.startsWith('file/'));
-  const all = await getMany<Book>(ids, library);
-  return all.filter((b): b is Book => !!b).sort((a, b) => b.last - a.last);
-};
-const listeners = new EventTarget();
-const channel = typeof BroadcastChannel === 'undefined' ? undefined : new BroadcastChannel('writer-pdf-library');
-const notify = () => {
-  listeners.dispatchEvent(new Event('change'));
-};
-channel?.addEventListener('message', notify);
-export const reload = () => {
-  notify();
-  channel?.postMessage('change');
-};
-export const subscribe = (listener: () => void) => {
-  listeners.addEventListener('change', listener);
-  return () => {
-    listeners.removeEventListener('change', listener);
-  };
-};
-export const editBook = async (id: string, change: (book: Book) => Book) => {
-  await update<Book>(
-    id,
-    (previous) => {
-      if (!previous) throw new Error('Paper unavailable');
-      return change(previous);
-    },
-    library,
-  );
-  reload();
-};
+import type { Book, OpenBook } from './book.types';
+export type { Book, OpenBook } from './book.types';
+import { editBook, fileKey, library, listBooks, readBook, reload } from './bookStore';
+export { editBook, fileKey, library, listBooks, readBook, reload, subscribe } from './bookStore';
+
 export const controller = new ResearchController({
   read: async (id) => (await readBook(id))?.paper,
   list: async () => (await listBooks()).map((b) => b.paper),
