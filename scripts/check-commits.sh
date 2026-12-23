@@ -8,8 +8,13 @@ if [[ -n "${PR_TITLE:-}" ]]; then
 fi
 
 if [[ -n "${BASE_SHA:-}" ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
-  npm run --silent commitlint -- --from "$BASE_SHA" --to "$HEAD_SHA"
-else
-  # The first push has no parent. Include the root commit in this case.
-  npm run --silent commitlint -- --to "$HEAD_SHA"
+  # Let commitlint report incomplete history in a shallow checkout.
+  if git merge-base "$BASE_SHA" "$HEAD_SHA" >/dev/null ||
+    [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+    exec npm run --silent commitlint -- --from "$BASE_SHA" --to "$HEAD_SHA"
+  fi
 fi
+
+# First pushes and rewrites from the root have no common ancestor.
+# Check every incoming commit, including the root.
+npm run --silent commitlint -- --to "$HEAD_SHA"
