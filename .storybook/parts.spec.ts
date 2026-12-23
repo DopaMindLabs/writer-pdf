@@ -150,14 +150,14 @@ test('Zotero disconnect prevents reconnect until finished', async ({ page }) => 
 test('read-only Zotero references cannot be changed', async ({ page }) => {
   await open(page, 'shared-with-writer-zotero-paper--read-only');
   await page.getByText('Edit reference').click();
-  await expect(page.getByLabel('Title', { exact: true })).toBeDisabled();
+  await expect(page.getByRole('textbox', { name: 'Title', exact: true })).toBeDisabled();
 });
 
 test('the reader surfaces a queue error and blocks edits', async ({ page }) => {
   await open(page, 'shared-with-writer-zotero-paper--queue-unavailable');
   await expect(page.getByRole('alert')).toContainText('Could not read pending edits');
   await page.getByText('Edit reference').click();
-  await expect(page.getByLabel('Title', { exact: true })).toBeDisabled();
+  await expect(page.getByRole('textbox', { name: 'Title', exact: true })).toBeDisabled();
 });
 
 test('resolving a conflict with the remote title updates the paper', async ({ page }) => {
