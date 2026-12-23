@@ -142,7 +142,7 @@ Target `develop` for feature and fix PRs. Keep `main` for production and release
 PRs. After a release or a direct fix on `main`, merge `main` back into `develop`
 with a merge commit to preserve the published revisions.
 
-Follow [Writer’s coding standards](./CODING_STANDARDS.md), copied from Writer develop at `3552aa5`.
+Follow [Writer’s coding standards](./CODING_STANDARDS.md), kept in sync with Writer develop.
 Run `npm run lint` to check the project. The pre-commit hook checks staged files and CI checks the full project.
 
 To check for upstream changes after fetching Writer, run
