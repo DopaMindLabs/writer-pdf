@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { accountSchema } from '@dopamindlabs/writer-pdf/library';
-import { connectCloud, type Client } from './api.js';
+import { connectCloud } from './connection.js';
+import type { Client } from './api.types.js';
 import { nativeClient } from './native.js';
 import { deviceVault } from './vault.js';
 import { exclusive } from './exclusive.js';

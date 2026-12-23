@@ -1,22 +1,12 @@
 import type { Paper } from '@dopamindlabs/writer-pdf/library';
-import { changesSince, type Client } from './api.js';
+import { changesSince } from './api.js';
+import type { Client } from './api.types.js';
 import { createSession, type Session } from './session.js';
 import { researchStore } from './researchStore.js';
-import type { PaperStore } from './researchStore.types.js';
-import { relinkResearch, type Research } from './sync.js';
+import type { ProfileStore, ConnectionState } from './controller.types.js';
+import { relinkResearch } from './drafts.js';
+import type { Research } from './sync.types.js';
 
-export interface ProfileStore extends PaperStore {
-  list: () => Promise<Paper[]>;
-}
-export interface ConnectionState {
-  client?: Client;
-  busy: boolean;
-  disconnecting?: boolean;
-  error?: string;
-  last?: number;
-  pending: number;
-  revision: number;
-}
 export const describeError = (e: unknown) =>
   e instanceof Error && !(e instanceof TypeError)
     ? e.message
@@ -27,7 +17,7 @@ export class ResearchController {
   private readonly repo: ReturnType<typeof researchStore>;
   private readonly store: ProfileStore;
   private cursor = 0;
-  private listeners = new Set<() => void>();
+  private readonly listeners = new Set<() => void>();
   private state: ConnectionState = { busy: false, pending: 0, revision: 0 };
   private generation = 0;
   private channel?: BroadcastChannel;
@@ -74,7 +64,14 @@ export class ResearchController {
     if (notify) this.channel?.postMessage('stop');
     this.generation++;
     this.retry = false;
-    this.update({ client: undefined, error: undefined, busy: notify, disconnecting: notify, last: undefined, pending: 0 });
+    this.update({
+      client: undefined,
+      error: undefined,
+      busy: notify,
+      disconnecting: notify,
+      last: undefined,
+      pending: 0,
+    });
     if (!notify) {
       this.session.stop();
       return;

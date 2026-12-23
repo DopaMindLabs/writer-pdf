@@ -2,8 +2,11 @@ import { z } from 'zod';
 import { md5 } from '@noble/hashes/legacy.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
 import { createPaper, keySchema, type Item, type ZoteroSource, type Fields } from '@dopamindlabs/writer-pdf/library';
-import { newItemKey, readItem, ZoteroError, type Client, type Transport } from './api.js';
-import { createRemote, syncPaper } from './sync.js';
+import { newItemKey, readItem } from './api.js';
+import { ZoteroError } from './connection.js';
+import type { Client, Transport } from './api.types.js';
+import { createRemote } from './remoteWrite.js';
+import { syncPaper } from './sync.js';
 
 const MAX_BYTES = 100 * 1024 * 1024;
 const storageUrl = (value: string) => {

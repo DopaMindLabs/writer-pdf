@@ -1,6 +1,6 @@
 import { createStore, get, set, update, del } from 'idb-keyval';
 import { z } from 'zod';
-import { operationSchema, type Operation } from './sync.js';
+import { operationSchema, type Operation } from './sync.types.js';
 
 const envelope = z.object({ iv: z.instanceof(Uint8Array), bytes: z.instanceof(ArrayBuffer) });
 const encoder = new TextEncoder();
