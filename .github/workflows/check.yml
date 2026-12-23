@@ -44,6 +44,7 @@ jobs:
       - run: npm run lint
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm run check:git-install
       - run: npm run check:package
       - name: Archive the tested web build
         run: |
