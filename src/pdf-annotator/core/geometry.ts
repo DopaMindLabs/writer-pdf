@@ -57,8 +57,7 @@ export const clientRectsToNormalized = (
 export const buildSelectionCapture = (
   rects: DOMRectList | DOMRect[],
   pageBox: DOMRect,
-  quote: string,
-  page: number,
+  { quote, page }: Pick<SelectionCapture, 'quote' | 'page'>,
 ): SelectionCapture | null => {
   if (!quote.trim()) return null;
   const normalized = clientRectsToNormalized(rects, pageBox);

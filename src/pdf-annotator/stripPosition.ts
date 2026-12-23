@@ -17,8 +17,7 @@ export interface StripPosition {
 export const computeStripPosition = (
   capture: SelectionCapture,
   pageBox: { width: number; height: number },
-  stripWidth: number,
-  stripHeight: number,
+  { width: stripWidth, height: stripHeight }: Pick<DOMRectReadOnly, 'width' | 'height'>,
 ): StripPosition => {
   const topRect = capture.rects.reduce((a, b) => (b.y < a.y ? b : a));
   const bottomPx = Math.max(...capture.rects.map((r) => (r.y + r.h) * pageBox.height));

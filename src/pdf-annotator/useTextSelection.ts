@@ -32,8 +32,7 @@ export const useTextSelection = ({
       const capture = captureFromRects(
         range.getClientRects(),
         resolved.pageEl.getBoundingClientRect(),
-        selection.toString(),
-        resolved.page,
+        { quote: selection.toString(), page: resolved.page },
       );
       if (capture) onCapture(capture);
     };

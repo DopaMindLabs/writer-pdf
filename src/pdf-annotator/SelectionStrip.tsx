@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { SelectionStripNoteEditor } from './SelectionStripNoteEditor.js';
 import { SelectionStripRoster } from './SelectionStripRoster.js';
-import { useStripPosition, useStripDismissal } from './useStripChrome.js';
+import { useStripPosition } from './useStripPosition.js';
+import { useStripDismissal } from './useStripDismissal.js';
 import type { StripColor, SelectionStripLabels } from './stripLabels.js';
 import type { SelectionCapture } from './core/types.js';
 
@@ -49,7 +50,7 @@ export const SelectionStrip = ({
 }: SelectionStripProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [noteOpen, setNoteOpen] = useState(false);
-  const pos = useStripPosition(ref, pageEl, capture, noteOpen);
+  const pos = useStripPosition(ref, { pageEl, capture }, noteOpen);
   useStripDismissal(ref, onDismiss, noteOpen);
 
   const current = colors.find((color) => color.id === currentColorId);
