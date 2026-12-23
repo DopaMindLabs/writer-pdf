@@ -15,7 +15,7 @@ const canDownload = (active: boolean, only?: boolean) => active && !only;
 
 const accessFor = (client: Client | undefined, paper: Paper, waiting: boolean) => {
   const disabled = waiting || !client?.permissions.write || paper.state !== 'active';
-  return { disabled, notes: !disabled && Boolean(client?.permissions.notes) };
+  return { disabled, notes: !disabled && client.permissions.notes };
 };
 
 export const PaperDetails = ({ paper, controller, download }: Props) => {
