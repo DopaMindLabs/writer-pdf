@@ -1,45 +1,34 @@
-import { useState, type PointerEvent } from 'react';
-import { AnnotationLayer, type AnnotatorAnnotation } from '@dopamindlabs/writer-pdf/annotations';
 import type { Mark } from '@dopamindlabs/writer-pdf/library';
-import { tone } from './colours';
 import type { MarkingTool } from './reading.types';
+import { type PointerEvent, useState } from 'react';
+import { type AnnotatorAnnotation, AnnotationLayer } from '@dopamindlabs/writer-pdf/annotations';
+import { tone } from './colours';
+import { ImageMarks } from './ImageMarks';
+import { InkLines } from './InkLines';
+import { points } from './inkPoints';
 
 interface Props {
-  page: number;
-  marks: Mark[];
-  tool: MarkingTool;
-  color: string;
-  save: (m: Mark) => void;
-  remove: (m: Mark) => void;
-  penOnly: boolean;
+  readonly page: number;
+  readonly marks: Mark[];
+  readonly tool: MarkingTool;
+  readonly color: string;
+  readonly save: (m: Mark) => void;
+  readonly remove: (m: Mark) => void;
+  readonly penOnly: boolean;
 }
+
 const point = (e: PointerEvent) => {
   const box = e.currentTarget.getBoundingClientRect();
   const clamp = (n: number) => Math.max(0, Math.min(1, n));
   return [clamp((e.clientX - box.left) / box.width), clamp((e.clientY - box.top) / box.height)];
 };
-const points = (path: number[]) => path.map((v) => String(v * 1000)).join(' ');
+
 const annotation = (m: Mark): AnnotatorAnnotation[] => {
   if (!m.rects.length || m.kind === 'ink' || m.kind === 'image') return [];
   const kind = m.kind === 'underline' || m.kind === 'strikethrough' ? m.kind : 'highlight';
   return [{ ...m, kind, color: tone(m.color) }];
 };
-const InkLines = ({ marks, remove, enabled }: { marks: Mark[]; remove: (m: Mark) => void; enabled: boolean }) =>
-  marks.map((m) =>
-    m.paths?.map((path, i) => (
-      <polyline
-        key={m.id + String(i)}
-        points={points(path)}
-        fill="none"
-        stroke={m.color}
-        strokeWidth={m.width ?? 2}
-        pointerEvents={enabled ? 'stroke' : 'none'}
-        onClick={() => {
-          remove(m);
-        }}
-      />
-    )),
-  );
+
 const finish = (props: Props, path: number[]) => {
   const [x, y] = path;
   const w = Math.abs(x - path[path.length - 2]),
@@ -60,28 +49,9 @@ const finish = (props: Props, path: number[]) => {
       ],
     });
 };
+
 const drawing = (tool: MarkingTool) => tool === 'pen' || tool === 'box' || tool === 'eraser';
-const ImageMarks = ({ marks }: { marks: Mark[] }) => (
-  <>
-    {' '}
-    {marks
-      .filter((m) => m.kind === 'image')
-      .flatMap((m) =>
-        m.rects.map((r, i) => (
-          <rect
-            key={m.id + String(i)}
-            x={1000 * r.x}
-            y={1000 * r.y}
-            width={1000 * r.w}
-            height={1000 * r.h}
-            stroke={m.color}
-            strokeWidth="2"
-            fill="none"
-          />
-        )),
-      )}
-  </>
-);
+
 export const Ink = (props: Props) => {
   const [path, set] = useState<number[]>([]);
   const marks = props.marks.filter((m) => m.page === props.page);

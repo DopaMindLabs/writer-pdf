@@ -1,81 +1,11 @@
+import { type Book, controller, marksFor } from './library';
+import { useConnection } from '@dopamindlabs/writer-pdf/zotero-ui';
 import { useState } from 'react';
-import { deleteMark, saveMark } from '@dopamindlabs/writer-pdf/zotero';
-import type { Mark } from '@dopamindlabs/writer-pdf/library';
-import { useConnection, useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
-import { HighlightList } from '@/reading/HighlightList';
 import { tone } from '@/reading/colours';
-import { controller, marksFor, type Book } from './library';
+import { HighlightList } from '@/reading/HighlightList';
+import { MarkEditor } from './reading/MarkEditor';
 
-const useEditor = (mark: Mark, book: Book) => {
-  const [note, set] = useState(mark.note ?? '');
-  const [tags, tag] = useState(mark.tags?.join(', ') ?? '');
-  const [color, tint] = useState(mark.color);
-  const { error, run } = useTask();
-  const save = () =>
-    controller.change(book.paper.id, (s) =>
-      saveMark(s, {
-        ...mark,
-        note,
-        color,
-        tags: tags
-          .split(',')
-          .map((t) => t.trim())
-          .filter(Boolean),
-      }),
-    );
-  const remove = () => {
-    if (mark.remoteKey && !window.confirm('Delete this annotation from Zotero? You can recover it for 30 days.')) return;
-    run(() => controller.change(book.paper.id, (s) => deleteMark(s, mark, true)));
-  };
-  return { note, set, tags, tag, color, tint, save, remove, error, run };
-};
-export const MarkEditor = ({ mark, book }: { mark: Mark; book: Book }) => {
-  const { note, set, tags, tag, color, tint, save, remove, error, run } = useEditor(mark, book);
-  return (
-    <section className="controls">
-      <label>
-        Comment
-        <textarea
-          value={note}
-          onChange={(e) => {
-            set(e.target.value);
-          }}
-        />
-      </label>
-      <label>
-        Tags
-        <input
-          value={tags}
-          onChange={(e) => {
-            tag(e.target.value);
-          }}
-        />
-      </label>
-      <label>
-        Colour
-        <input
-          type="color"
-          value={color}
-          onChange={(e) => {
-            tint(e.target.value);
-          }}
-        />
-      </label>
-      <button
-        onClick={() => {
-          run(save);
-        }}
-      >
-        Save comment
-      </button>
-      <button onClick={remove} aria-label="Remove highlight">
-        Remove highlight
-      </button>
-      {error && <p role="alert">{error}</p>}
-    </section>
-  );
-};
-export const Highlights = ({ book, go }: { book: Book; go?: (n: number) => void }) => {
+export const Highlights = ({ book, go }: { readonly book: Book; readonly go?: (n: number) => void }) => {
   const { client } = useConnection(controller);
   const marks = marksFor(book);
   const [id, select] = useState('');
@@ -105,7 +35,9 @@ export const Highlights = ({ book, go }: { book: Book; go?: (n: number) => void 
           if (mark) go?.(mark.page);
         }}
       />
-      {current && editable && book.paper.state === 'active' && <MarkEditor key={current.id} book={book} mark={current} />}
+      {current && editable && book.paper.state === 'active' && (
+        <MarkEditor key={current.id} book={book} mark={current} />
+      )}
     </div>
   );
 };

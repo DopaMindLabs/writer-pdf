@@ -1,4 +1,5 @@
-export { useConnection, useTask } from './hooks.js';
+export { useConnection } from './useConnection.js';
+export { useTask } from './useTask.js';
 export { ZoteroSettings } from './ZoteroSettings.js';
 export { ZoteroBrowser } from './ZoteroBrowser.js';
 export { PaperDetails } from './PaperDetails.js';

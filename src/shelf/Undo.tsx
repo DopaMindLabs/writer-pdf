@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { restorePaper } from '@dopamindlabs/writer-pdf/library';
-import { changePaper, type Book } from './library';
+import { changePaper, type Book } from '@/library';
 import { UndoNotice } from '@/ui/UndoNotice';
 export const Undo = ({ books, dismiss }: { books: Book[]; dismiss: () => void }) => {
   const [hover, pause] = useState(false);

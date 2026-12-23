@@ -1,0 +1,40 @@
+import type { Reading } from './reader.types';
+import { ContentsPanel } from './ContentsPanel';
+import { FindPanel } from './FindPanel';
+import { Highlights } from '@/Highlights';
+import { Export } from '@/Export';
+import { ReadingLook } from '@/reading/ReadingLook';
+import { MorePanel } from './MorePanel';
+
+export const ReaderPanel = (props: Reading) => {
+  const { book, prefs, setPrefs, opened, view: v } = props;
+  const hide = () => {
+    v.show(undefined);
+  };
+  const panels = {
+    contents: <ContentsPanel {...props} />,
+    find: <FindPanel {...props} />,
+    highlights: <Highlights book={book} go={v.go} />,
+    export: <Export book={book} style={prefs.citations.style} file={opened.file} />,
+    look: (
+      <ReadingLook
+        value={prefs.reading}
+        onChange={(reading) => {
+          setPrefs({ ...prefs, reading });
+        }}
+        fade={v.fade}
+        onFadeChange={v.setFade}
+        onClose={hide}
+      />
+    ),
+    more: <MorePanel {...props} />,
+    bookmark: null,
+    fullScreen: null,
+  };
+  return (
+    <aside className="details controls">
+      <button onClick={hide}>Close panel</button>
+      {v.panel && panels[v.panel]}
+    </aside>
+  );
+};

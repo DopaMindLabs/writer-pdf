@@ -1,26 +1,16 @@
-import { useState } from 'react';
-import { type ResearchController } from '@dopamindlabs/writer-pdf/zotero';
+import type { ResearchController } from '@dopamindlabs/writer-pdf/zotero';
 import type { Paper } from '@dopamindlabs/writer-pdf/library';
-import { AddPdf } from './AddPdf.js';
+import { useConnection } from './useConnection.js';
+import { useState } from 'react';
 import { ZoteroBrowser } from './ZoteroBrowser.js';
-import { useConnection } from './hooks.js';
+import { AddPdf } from './AddPdf.js';
+import { Attach } from './Attach.js';
 
 interface Props {
-  controller: ResearchController;
-  paper: Paper;
+  readonly controller: ResearchController;
+  readonly paper: Paper;
 }
-const Attach = ({ set }: { set: (file?: File) => void }) => (
-  <label>
-    Attach PDF
-    <input
-      type="file"
-      accept=".pdf"
-      onChange={(e) => {
-        set(e.target.files?.[0]);
-      }}
-    />
-  </label>
-);
+
 export const AttachmentActions = ({ controller, paper }: Props) => {
   const { client } = useConnection(controller);
   const [file, set] = useState<File>();
