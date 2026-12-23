@@ -10,7 +10,27 @@ import {
   markToItem,
   itemToMark,
   resolveConflict,
+  ResearchController,
 } from '@dopamindlabs/writer-pdf/zotero';
+
+test('disconnect waits for device storage and blocks automatic reconnection until it is clear', async () => {
+  const clearing = Promise.withResolvers();
+  let resumes = 0;
+  const controller = new ResearchController({ list: async () => [] }, {
+    disable: () => clearing.promise,
+    resume: async () => { resumes++; },
+  });
+  const done = controller.disconnect();
+  assert.equal(controller.status().busy, true);
+  assert.equal(controller.status().client, undefined);
+  await controller.connect();
+  assert.equal(resumes, 0);
+  clearing.resolve();
+  await done;
+  assert.equal(controller.status().busy, false);
+  await controller.connect();
+  assert.equal(resumes, 1);
+});
 
 const source = { kind: 'zotero', account: '42', itemKey: 'ABCDEFGH', attachmentKey: 'BCDEFGHJ' };
 const ref = { key: source.itemKey, itemType: 'book', version: 2, title: 'First', tags: [] };
