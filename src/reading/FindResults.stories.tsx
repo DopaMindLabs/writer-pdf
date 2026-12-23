@@ -31,3 +31,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Found: Story = {};
 export const NothingFound: Story = { args: { query: 'atractor', results: [] } };
+
+export const LiteralMatch: Story = {
+  args: {
+    query: 'PDF.',
+    results: [{ id: '1', page: 1, text: 'İstanbul PDF. Another pdf. PDFx' }],
+  },
+};

@@ -5,21 +5,21 @@ export interface MatchedTextProps {
 
 /** Text with every match in bold. */
 export const MatchedText = ({ text, query }: MatchedTextProps) => {
-  const wanted = query.trim().toLowerCase();
+  const wanted = query.trim();
   if (!wanted) return text;
-  const pieces = text.toLowerCase().split(wanted);
-  return pieces.map((piece, index) => {
-    const start = pieces
-      .slice(0, index)
-      .reduce((length, before) => length + before.length + wanted.length, 0);
-    const end = start + piece.length;
-    return (
-      <span key={start}>
-        {text.slice(start, end)}
-        {index < pieces.length - 1 ? (
-          <b className="font-semibold text-ink">{text.slice(end, end + wanted.length)}</b>
-        ) : null}
-      </span>
+  // Match the original string so case conversion cannot shift the offsets.
+  const literal = wanted.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const matches = text.matchAll(new RegExp(literal, 'giu'));
+  const parts = [];
+  let start = 0;
+  for (const match of matches) {
+    parts.push(text.slice(start, match.index));
+    parts.push(
+      <b key={match.index} className="font-semibold text-ink">
+        {match[0]}
+      </b>,
     );
-  });
+    start = match.index + match[0].length;
+  }
+  return [...parts, text.slice(start)];
 };

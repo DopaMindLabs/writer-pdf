@@ -9,8 +9,11 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-export type ReaderAction =
-  'contents' | 'find' | 'bookmark' | 'highlights' | 'look' | 'fullScreen' | 'export' | 'more';
+export type ReaderPanel = 'contents' | 'find' | 'highlights' | 'look' | 'export' | 'more';
+export type ReaderAction = ReaderPanel | 'bookmark' | 'fullScreen';
+
+export const isReaderPanel = (action: ReaderAction): action is ReaderPanel =>
+  action !== 'bookmark' && action !== 'fullScreen';
 
 export interface ReaderActionEntry {
   id: ReaderAction;

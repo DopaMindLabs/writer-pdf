@@ -1,3 +1,4 @@
+import type { ReaderPanel as PanelName } from './readerPanels';
 import type { Reading } from './reader.types';
 import { ContentsPanel } from './ContentsPanel';
 import { FindPanel } from './FindPanel';
@@ -28,9 +29,7 @@ export const ReaderPanel = (props: Reading) => {
       />
     ),
     more: <MorePanel {...props} />,
-    bookmark: null,
-    fullScreen: null,
-  };
+  } satisfies Record<PanelName, React.ReactNode>;
   return (
     <aside className="details controls">
       <button onClick={hide}>Close panel</button>

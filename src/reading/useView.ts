@@ -1,14 +1,14 @@
 import type { Props } from './reader.types';
 import { useState } from 'react';
 import { useLayout } from '@/reading/useLayout';
-import type { ReaderAction } from '@/reading/readerPanels';
+import type { ReaderAction, ReaderPanel } from '@/reading/readerPanels';
 import { editBook } from '@/library';
 
 export const useView = ({ book, prefs, opened }: Props) => {
   const [page, set] = useState(prefs.reading.startAt === 'first' ? 1 : book.page || 1);
   const layout = useLayout(opened.scan.frames[page - 1] ?? opened.scan.frames[0], prefs.reading);
   const [fade, setFade] = useState(false);
-  const [panel, show] = useState<ReaderAction | undefined>(
+  const [panel, show] = useState<ReaderPanel | undefined>(
     prefs.reading.showContents ? 'contents' : window.innerWidth < 740 ? undefined : 'highlights',
   );
   const [text, toggle] = useState(false);
