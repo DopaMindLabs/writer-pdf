@@ -130,3 +130,64 @@ test('the last highlight colour remains available for marking', async ({ page })
   }
   await expect(page.getByRole('button', { name: 'Take Key idea off' })).toBeDisabled();
 });
+
+test('Zotero settings sync outstanding changes and disconnect', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-settings--pending');
+  await expect(page.getByText('2 pending')).toBeVisible();
+  await page.getByRole('button', { name: 'Sync now' }).click();
+  await expect(page.getByText('0 pending')).toBeVisible();
+  await page.getByRole('button', { name: 'Disconnect' }).click();
+  await expect(page.getByRole('button', { name: 'Connect with Zotero' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sync now' })).toHaveCount(0);
+});
+
+test('Zotero disconnect prevents reconnect until finished', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-settings--disconnecting');
+  await expect(page.getByRole('status')).toContainText('Disconnecting');
+  await expect(page.getByRole('button')).toHaveCount(0);
+});
+
+test('read-only Zotero references cannot be changed', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-paper--read-only');
+  await page.getByText('Edit reference').click();
+  await expect(page.getByLabel('Title', { exact: true })).toBeDisabled();
+});
+
+test('the reader surfaces a queue error and blocks edits', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-paper--queue-unavailable');
+  await expect(page.getByRole('alert')).toContainText('Could not read pending edits');
+  await page.getByText('Edit reference').click();
+  await expect(page.getByLabel('Title', { exact: true })).toBeDisabled();
+});
+
+test('resolving a conflict with the remote title updates the paper', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-paper--conflict');
+  await page.getByRole('button', { name: 'Use Zotero' }).click();
+  await expect(page.getByRole('heading', { name: 'Patterns of motion in air' })).toBeVisible();
+  await expect(page.getByText('Conflicting book')).toHaveCount(0);
+});
+
+test('keeping a local title returns the conflict to the queue', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-paper--conflict');
+  await page.getByRole('button', { name: 'Keep mine' }).click();
+  await expect(page.getByText('Pending edit')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Patterns of motion in water' })).toBeVisible();
+});
+
+test('the viewer opens a new file after a parse error and bounds keyboard requests', async ({ page }) => {
+  await open(page, 'shared-with-writer-pdf-viewer--choose-file');
+  const input = page.getByLabel('Choose a PDF');
+  await input.setInputFiles('tests/fixtures/corrupt.pdf');
+  await expect(page.getByRole('alert')).toContainText('Unable to read PDF');
+  await input.setInputFiles('tests/fixtures/two-page.pdf');
+  await expect(page.getByText('Page one of the fixture.').first()).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  const viewer = page.getByTestId('pdf-scroll');
+  const requested = page.locator('output');
+  await viewer.press('ArrowLeft');
+  await expect(requested).toHaveText('Page 1');
+  await viewer.press('ArrowRight');
+  await expect(requested).toHaveText('Page 2');
+  await viewer.press('ArrowRight');
+  await expect(requested).toHaveText('Page 2');
+});

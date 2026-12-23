@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Held } from '@/stories/Held';
+import { useArgs } from 'storybook/preview-api';
 import { SAMPLE_RESULTS } from '@/stories/samples/sampleReading';
 import { SearchField } from '@/ui/SearchField';
 import { SidePanel } from './SidePanel';
@@ -10,20 +10,31 @@ const meta = {
   title: 'Reading/Find',
   component: FindResults,
   args: { query: 'attractor', results: SAMPLE_RESULTS, current: 0, onCurrentChange: fn() },
-  render: (args) => (
-    <div className="h-110">
-      <SidePanel title="Find" side="left" onClose={fn()}>
-        <div className="px-5 pb-2.5">
-          <SearchField label="Find in this PDF" value={args.query} onChange={fn()} />
-        </div>
-        <Held initial={args.current}>
-          {(current, setCurrent) => (
-            <FindResults {...args} current={current} onCurrentChange={setCurrent} />
-          )}
-        </Held>
-      </SidePanel>
-    </div>
-  ),
+  render: function Render(args) {
+    const [, update] = useArgs();
+    return (
+      <div className="h-110">
+        <SidePanel title="Find" side="left" onClose={fn()}>
+          <div className="px-5 pb-2.5">
+            <SearchField
+              label="Find in this PDF"
+              value={args.query}
+              onChange={(query) => {
+                update({ query, current: 0 });
+              }}
+            />
+          </div>
+          <FindResults
+            {...args}
+            onCurrentChange={(current) => {
+              args.onCurrentChange(current);
+              update({ current });
+            }}
+          />
+        </SidePanel>
+      </div>
+    );
+  },
 } satisfies Meta<typeof FindResults>;
 
 export default meta;

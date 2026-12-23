@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Held } from '@/stories/Held';
+import { useArgs } from 'storybook/preview-api';
 import { MarkingTools } from './MarkingTools';
 
 const meta = {
@@ -14,11 +14,18 @@ const meta = {
     onUndo: fn(),
     onRedo: fn(),
   },
-  render: (args) => (
-    <Held initial={args.tool}>
-      {(tool, onChange) => <MarkingTools {...args} tool={tool} onToolChange={onChange} />}
-    </Held>
-  ),
+  render: function Render(args) {
+    const [, update] = useArgs();
+    return (
+      <MarkingTools
+        {...args}
+        onToolChange={(tool) => {
+          args.onToolChange(tool);
+          update({ tool });
+        }}
+      />
+    );
+  },
 } satisfies Meta<typeof MarkingTools>;
 
 export default meta;

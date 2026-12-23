@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Held } from '@/stories/Held';
+import { useArgs } from 'storybook/preview-api';
 import { PageControls } from './PageControls';
 
 const meta = {
@@ -15,22 +15,22 @@ const meta = {
     onZoomChange: fn(),
     onFitWidth: fn(),
   },
-  render: (args) => (
-    <Held initial={{ page: args.page, zoom: args.zoom }}>
-      {(place, setPlace) => (
-        <PageControls
-          {...args}
-          {...place}
-          onPageChange={(page) => {
-            setPlace({ ...place, page });
-          }}
-          onZoomChange={(zoom) => {
-            setPlace({ ...place, zoom });
-          }}
-        />
-      )}
-    </Held>
-  ),
+  render: function Render(args) {
+    const [, update] = useArgs();
+    return (
+      <PageControls
+        {...args}
+        onPageChange={(page) => {
+          args.onPageChange(page);
+          update({ page });
+        }}
+        onZoomChange={(zoom) => {
+          args.onZoomChange(zoom);
+          update({ zoom });
+        }}
+      />
+    );
+  },
 } satisfies Meta<typeof PageControls>;
 
 export default meta;
