@@ -1,0 +1,7 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import { guideText } from './guideText';
+import startHere from '../../../docs/README.md?raw';
+
+<Meta title="Guides/Start here" />
+
+<Markdown>{guideText(startHere)}</Markdown>

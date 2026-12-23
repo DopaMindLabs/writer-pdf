@@ -52,6 +52,20 @@ The desktop app has its own identifier, `com.dopamindlabs.writerpdf`, and uses
 the WebView file picker and HTML drag and drop. No native filesystem permissions
 are requested.
 
+## Design
+
+The design guide, the specs and all 146 screens are in [`docs`](docs/README.md). Start there
+before building anything a person sees.
+
+| Command | Result |
+| --- | --- |
+| `npm run storybook` | Guides and screens at http://localhost:6006 |
+| `npm run build-storybook` | Static copy in `storybook-static/` |
+| `npm run test:storybook` | Opens every guide and screen, then checks errors and links |
+
+The screens are plain HTML in `docs/screens` and also open straight in a browser after `npm ci`.
+They are drawings to build from, not app code: links between screens work, other controls do not.
+
 ## Vercel
 
 Keep `main` as the production branch. Pushes to `main` deploy to production
