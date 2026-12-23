@@ -94,3 +94,20 @@ test('the slider and switches work from the keyboard', async ({ page }) => {
   await page.keyboard.press('Space');
   await expect(trim).toBeChecked();
 });
+
+test('bookmarking keeps the active reader panel open', async ({ page }) => {
+  await open(page, 'reading-top-bar--highlights-open');
+  const bookmark = page.getByRole('button', { name: 'Bookmark this page' });
+  await bookmark.click();
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Highlights and notes' })).toHaveAttribute(
+    'aria-pressed', 'true',
+  );
+  await bookmark.click();
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('find highlights literal matches at the original text offsets', async ({ page }) => {
+  await open(page, 'reading-find--literal-match');
+  await expect(page.locator('#storybook-root li b')).toHaveText(['PDF.', 'pdf.']);
+});

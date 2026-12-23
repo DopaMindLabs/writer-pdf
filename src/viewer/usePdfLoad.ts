@@ -23,7 +23,8 @@ export const usePdfLoad = (
   onLoaded: (pages: number) => void,
 ): PdfLoad => {
   const { state, reload } = usePdfDocument(blob);
-  const [loadError, setLoadError] = useState(false);
+  const file = state.status === 'ready' ? state.file : null;
+  const [failedFile, setFailedFile] = useState<PdfLoad['file']>(null);
 
   useEffect(() => {
     ensurePdfWorker();
@@ -32,22 +33,22 @@ export const usePdfLoad = (
   const onLoadSuccess = useCallback(
     (pages: number) => {
       onLoaded(pages);
-      setLoadError(false);
+      setFailedFile(null);
     },
     [onLoaded],
   );
 
   const onLoadError = useCallback(() => {
-    setLoadError(true);
-  }, []);
+    setFailedFile(file);
+  }, [file]);
 
   const retry = useCallback(() => {
-    setLoadError(false);
+    setFailedFile(null);
     reload();
   }, [reload]);
 
   const status: PdfLoad['status'] =
-    loadError || state.status === 'error'
+    state.status === 'error' || (file !== null && file === failedFile)
       ? 'error'
       : state.status === 'ready'
         ? 'ready'
@@ -55,7 +56,7 @@ export const usePdfLoad = (
 
   return {
     status,
-    file: state.status === 'ready' ? state.file : null,
+    file,
     onLoadSuccess,
     onLoadError,
     retry,

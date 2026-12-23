@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import type { ReaderAction } from './readerPanels';
-import { Held } from '@/stories/Held';
+import { useArgs } from 'storybook/preview-api';
+import { isReaderPanel } from './readerPanels';
 import { ReaderTopBar } from './ReaderTopBar';
 
 const meta = {
@@ -9,20 +9,19 @@ const meta = {
   component: ReaderTopBar,
   args: { title: 'Dynamic systems theory', onBack: fn(), onAction: fn() },
   parameters: { layout: 'padded' },
-  render: (args) => (
-    <Held<ReaderAction | undefined> initial={args.open}>
-      {(open, setOpen) => (
-        <ReaderTopBar
-          {...args}
-          open={open}
-          onAction={(action) => {
-            args.onAction(action);
-            setOpen(action === open ? undefined : action);
-          }}
-        />
-      )}
-    </Held>
-  ),
+  render: function Render(args) {
+    const [, updateArgs] = useArgs();
+    return (
+      <ReaderTopBar
+        {...args}
+        onAction={(action) => {
+          args.onAction(action);
+          if (action === 'bookmark') updateArgs({ bookmarked: !args.bookmarked });
+          if (isReaderPanel(action)) updateArgs({ open: args.open === action ? undefined : action });
+        }}
+      />
+    );
+  },
 } satisfies Meta<typeof ReaderTopBar>;
 
 export default meta;

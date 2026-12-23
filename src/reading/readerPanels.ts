@@ -12,6 +12,12 @@ import {
 export type ReaderAction =
   'contents' | 'find' | 'bookmark' | 'highlights' | 'look' | 'fullScreen' | 'export' | 'more';
 
+const PANELS = ['contents', 'find', 'highlights', 'look', 'more'] as const;
+export type ReaderPanel = (typeof PANELS)[number];
+
+export const isReaderPanel = (action: ReaderAction): action is ReaderPanel =>
+  PANELS.some((panel) => panel === action);
+
 export interface ReaderActionEntry {
   id: ReaderAction;
   name: string;

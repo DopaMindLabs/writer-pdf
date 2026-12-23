@@ -2,23 +2,21 @@ import { Fragment } from 'react';
 import { ChevronLeft, PanelLeft } from 'lucide-react';
 import { IconButton } from '@/ui/IconButton';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
-import { READER_ACTIONS, type ReaderAction } from './readerPanels';
+import { isReaderPanel, READER_ACTIONS, type ReaderAction, type ReaderPanel } from './readerPanels';
 
 export interface ReaderTopBarProps {
   title: string;
   /** Only one panel is open at a time. */
-  open?: ReaderAction;
+  open?: ReaderPanel;
   bookmarked?: boolean;
   onBack: () => void;
   onAction: (action: ReaderAction) => void;
 }
 
-const PANELS: readonly ReaderAction[] = ['contents', 'find', 'highlights', 'look', 'more'];
-
 export const ReaderTopBar = ({ title, open, bookmarked, onBack, onAction }: ReaderTopBarProps) => {
   const pressed = (id: ReaderAction) => {
     if (id === 'bookmark') return Boolean(bookmarked);
-    return PANELS.includes(id) ? id === open : undefined;
+    return isReaderPanel(id) ? id === open : undefined;
   };
   return (
     <header className="flex h-11 items-center gap-0.5 border-b border-rule bg-paper px-3">

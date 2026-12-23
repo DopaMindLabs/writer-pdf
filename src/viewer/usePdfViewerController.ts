@@ -68,10 +68,10 @@ export const usePdfViewerController = ({
     numPages: view.numPages,
     setActivePage,
     prev: () => {
-      setActivePage(pageNumber - 1);
+      if (pageNumber > 1) setActivePage(pageNumber - 1);
     },
     next: () => {
-      setActivePage(pageNumber + 1);
+      if (pageNumber < view.numPages) setActivePage(pageNumber + 1);
     },
     isReady,
     showSkeleton: load.status === 'loading' || (isReady && view.numPages === 0),
