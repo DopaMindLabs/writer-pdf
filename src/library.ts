@@ -1,4 +1,4 @@
-import { get, setMany, delMany } from 'idb-keyval';
+import { setMany, delMany } from 'idb-keyval';
 import { createPaper, expireRemoval, paperSchema, restorePaper, type Paper } from '@dopamindlabs/writer-pdf/library';
 import { ResearchController, fetchPdf, projectMarks, relinkResearch } from '@dopamindlabs/writer-pdf/zotero';
 import { inspectPdf } from '@dopamindlabs/writer-pdf/inspection';
@@ -7,7 +7,7 @@ import type { Shelf } from '@/shelf/shelves';
 
 import type { Book, OpenBook } from './book.types';
 export type { Book, OpenBook } from './book.types';
-import { editBook, fileKey, library, listBooks, readBook, reload } from './bookStore';
+import { editBook, fileKey, library, listBooks, readBook, readPdf, reload } from './bookStore';
 export { editBook, fileKey, library, listBooks, readBook, reload, subscribe } from './bookStore';
 
 export const controller = new ResearchController({
@@ -83,11 +83,7 @@ export const addRemote = async (paper: Paper) => {
   reload();
 };
 export const blobFor = async ({ source }: Paper) => {
-  if (source.kind === 'local') {
-    const file = await get<Blob>(fileKey(source.fileId), library);
-    if (!file) throw new Error('Missing local file');
-    return file;
-  }
+  if (source.kind === 'local') return readPdf(source.fileId);
   const client = controller.session.current();
   if (!client) throw new Error('Connect Zotero to open this PDF.');
   return fetchPdf(client, source);
@@ -100,7 +96,7 @@ export const openBook = async (b: Book): Promise<OpenBook> => {
     ...book,
     scan: password ? undefined : scan,
     last: Date.now(),
-    page: book.page || 1,
+    page: Math.min(book.page || 1, scan.frames.length),
     shelf: book.shelf === 'toRead' ? 'reading' : book.shelf,
   }));
   return { id, file, scan, password };

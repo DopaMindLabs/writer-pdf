@@ -37,6 +37,7 @@ export const ColourList = ({ colours, onChange }: ColourListProps) => {
             key={item.id}
             item={item}
             shortcut={index + 1}
+            last={colours.length === 1}
             onRename={(name) => {
               onChange(colours.map((other) => (other.id === item.id ? { ...other, name } : other)));
             }}

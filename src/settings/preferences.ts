@@ -1,46 +1,46 @@
 import { useEffect, useState } from 'react';
 import { APPEARANCE, BUTTONS, CITATIONS, FOCUS, HIGHLIGHTS, LIBRARY, PEN, READING, SHORTCUTS } from './defaults';
 
+import { preferenceSchema } from './preferenceSchema';
+
+const library: typeof LIBRARY = { ...LIBRARY, then: 'open', backup: 'off' };
+const reading: typeof READING = { ...READING, zoom: window.innerWidth < 740 ? 'width' : 'actual' };
 const defaults = {
   appearance: APPEARANCE,
   buttons: BUTTONS,
   citations: CITATIONS,
   focus: FOCUS,
   highlights: HIGHLIGHTS,
-  library: { ...LIBRARY, then: 'open' as typeof LIBRARY.then, backup: 'off' as typeof LIBRARY.backup },
+  library,
   pen: PEN,
-  reading: { ...READING, zoom: (window.innerWidth < 740 ? 'width' : 'actual') as typeof READING.zoom },
+  reading,
   shortcuts: SHORTCUTS,
 };
 export type Preferences = typeof defaults;
 const key = 'writer-pdf-preferences';
-const withIcons = (buttons: Preferences['buttons']['tools'], original: Preferences['buttons']['tools']) =>
-  buttons.flatMap((entry) => {
-    const button = original.find((b) => b.id === entry.id);
-    return button ? [{ ...button, shown: entry.shown }] : [];
-  });
-const load = () => {
+const load = (): Preferences => {
   try {
-    const prefs = { ...defaults, ...(JSON.parse(localStorage.getItem(key) ?? '{}') as Partial<Preferences>) };
-    return {
-      ...prefs,
-      buttons: {
-        ...prefs.buttons,
-        tools: withIcons(prefs.buttons.tools, BUTTONS.tools),
-        topRight: withIcons(prefs.buttons.topRight, BUTTONS.topRight),
-      },
-    };
+    const saved = localStorage.getItem(key);
+    return saved === null ? defaults : preferenceSchema.parse(JSON.parse(saved));
   } catch {
+    // Invalid settings must not prevent access to the library.
     return defaults;
+  }
+};
+const save = (prefs: Preferences) => {
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify(prefs, (k, v: unknown) => (k === 'icon' ? undefined : v)),
+    );
+  } catch {
+    window.alert('Could not save your settings on this device.');
   }
 };
 export const usePreferences = () => {
   const [prefs, setPrefs] = useState(load);
   useEffect(() => {
-    localStorage.setItem(
-      key,
-      JSON.stringify(prefs, (k, v: unknown) => (k === 'icon' ? undefined : v)),
-    );
+    save(prefs);
     const appearance = prefs.appearance;
     const root = document.documentElement;
     const device = matchMedia('(prefers-color-scheme: dark)');

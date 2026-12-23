@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { cite } from '@dopamindlabs/writer-pdf/citations';
 import { useTextSelection, type SelectionCapture } from '@dopamindlabs/writer-pdf/annotations';
 import type { Mark } from '@dopamindlabs/writer-pdf/library';
+import { useCapture } from './useCapture';
 import { useActions } from './useActions';
 import type { MarkingTool } from './reading.types';
 import type { SelectionAction } from './SelectionTools';
@@ -18,43 +19,46 @@ const quotation = (selection: SelectionCapture, b: Book, prefs: Preferences) => 
 };
 export const useMarking = (book: Book, prefs: Preferences) => {
   const containerRef = useRef<HTMLElement>(null);
-  const [selection, select] = useState<SelectionCapture>();
+  const { selection, select, clear, complete } = useCapture();
   const [tool, choose] = useState<MarkingTool>(prefs.highlights.highlightAtOnce ? 'highlight' : 'select');
   const [index, next] = useState(0);
   const actions = useActions(book);
   const colour = prefs.highlights.colours[index];
   const color = hex[colour.colour];
-  const clear = () => {
-    select(undefined);
-    window.getSelection()?.removeAllRanges();
-  };
   const mark = (kind: Mark['kind'], chosen = color, capture = selection) => {
     if (!capture) return;
     const note = kind === 'note' ? window.prompt('Comment on the highlighted text') : '';
     if (note === null) return;
-    actions.save({
-      ...capture,
-      kind: kind === 'note' ? 'highlight' : kind,
-      id: crypto.randomUUID(),
-      color: chosen,
-      note,
-      createdAt: Date.now(),
-    });
-    clear();
+    actions.save(
+      {
+        ...capture,
+        kind: kind === 'note' ? 'highlight' : kind,
+        id: crypto.randomUUID(),
+        color: chosen,
+        note,
+        createdAt: Date.now(),
+      },
+      false,
+      () => {
+        complete(capture);
+      },
+    );
   };
   const perform = (action: SelectionAction) => {
     if (!selection) return;
     if (action === 'cite' || action === 'copy') {
       const value = action === 'cite' ? quotation(selection, book, prefs) : selection.quote;
-      actions.run(() => navigator.clipboard.writeText(value));
-      clear();
+      actions.run(async () => {
+        await navigator.clipboard.writeText(value);
+        complete(selection);
+      });
     } else mark(action === 'strike' ? 'strikethrough' : action);
   };
   useTextSelection({
     containerRef,
     onCapture: (capture) => {
+      select(capture);
       if (tool === 'highlight' || tool === 'underline' || tool === 'note') mark(tool, color, capture);
-      else select(capture);
     },
   });
   const cycle = () => {

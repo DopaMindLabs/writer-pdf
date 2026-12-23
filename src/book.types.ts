@@ -3,20 +3,20 @@ import type { Inspection } from '@dopamindlabs/writer-pdf/inspection';
 import type { Shelf } from '@/shelf/shelves';
 
 export interface Book {
-  paper: Paper;
-  page: number;
-  last: number;
-  shelf: Shelf;
-  tags: string[];
-  collection: string;
-  bookmarks: number[];
-  hash?: string;
-  scan?: Inspection;
-  privateNote: string;
+  readonly paper: Paper;
+  readonly page: number;
+  readonly last: number;
+  readonly shelf: Shelf;
+  readonly tags: string[];
+  readonly collection: string;
+  readonly bookmarks: number[];
+  readonly hash?: string;
+  readonly scan?: Inspection;
+  readonly privateNote: string;
 }
 export interface OpenBook {
-  id: string;
-  file: Blob;
-  password?: string;
-  scan: Inspection;
+  readonly id: string;
+  readonly file: Blob;
+  readonly password?: string;
+  readonly scan: Inspection;
 }

@@ -1,6 +1,7 @@
-import { get, setMany } from 'idb-keyval';
+import { setMany } from 'idb-keyval';
 import { z } from 'zod';
-import { paperSchema } from '@dopamindlabs/writer-pdf/library';
+import { backupBook } from './bookSchema';
+import { readPdf } from './bookStore';
 import { sniffPdfMagic } from '@dopamindlabs/writer-pdf/bytes';
 import { fileKey, library, listBooks, reload, type Book } from './library';
 
@@ -13,18 +14,7 @@ export const download = (blob: Blob, name: string) => {
     URL.revokeObjectURL(tag.href);
   }, 60000);
 };
-const row = z.object({
-  paper: paperSchema,
-  page: z.int().nonnegative(),
-  last: z.int(),
-  shelf: z.enum(['reading', 'finished', 'toRead']),
-  tags: z.array(z.string()),
-  collection: z.string(),
-  bookmarks: z.array(z.int().positive()),
-  hash: z.string().optional(),
-  privateNote: z.string(),
-});
-const format = z.object({ format: z.literal('writer-pdf-1'), books: z.array(row) });
+const format = z.object({ format: z.literal('writer-pdf-1'), books: z.array(backupBook) });
 export const backup = async () => {
   const { default: Zip } = await import('jszip');
   const zip = new Zip();
@@ -32,8 +22,7 @@ export const backup = async () => {
   zip.file('library.json', JSON.stringify(format.parse({ format: 'writer-pdf-1', books })));
   for (const { paper } of books) {
     if (paper.source.kind !== 'local') continue;
-    const file = await get<Blob>(fileKey(paper.source.fileId), library);
-    if (!file) throw new Error('Missing local PDF');
+    const file = await readPdf(paper.source.fileId);
     zip.file(paper.id + '.pdf', file);
   }
   return zip.generateAsync({ type: 'blob' });
@@ -54,16 +43,15 @@ export const restore = async (file: File) => {
   const entries: [string, Blob | Book][] = [];
   for (const b of books) {
     const original = b.paper.id;
-    const source = b.paper.source;
-    b.paper.id = crypto.randomUUID();
-    b.paper.scope = 'personal';
+    const paper = { ...b.paper, id: crypto.randomUUID(), scope: 'personal', source: { ...b.paper.source } };
+    const { source } = paper;
     if (source.kind === 'local') {
       const pdf = await zip.file(original + '.pdf')?.async('blob');
       if (!pdf || !(await sniffPdfMagic(pdf))) throw new Error('Invalid PDF backup');
       source.fileId = crypto.randomUUID();
       entries.push([fileKey(source.fileId), pdf]);
     }
-    entries.push([b.paper.id, b]);
+    entries.push([paper.id, { ...b, paper }]);
   }
   if ((await listBooks()).length) throw new Error('Restore into an empty library to avoid duplicates.');
   await setMany(entries, library);

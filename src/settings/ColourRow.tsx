@@ -12,6 +12,7 @@ export interface ColourRowProps {
   onChangeColour: () => void;
   onMove: (step: -1 | 1) => void;
   onRemove: () => void;
+  readonly last: boolean;
 }
 
 export const ColourRow = (props: ColourRowProps) => {
@@ -35,7 +36,7 @@ export const ColourRow = (props: ColourRowProps) => {
       <kbd className="size-6 border border-rule text-center font-sans text-xs leading-[22px] text-ink-3">
         {shortcut}
       </kbd>
-      <IconButton label={`Take ${item.name} off`} icon={Minus} onClick={onRemove} />
+      <IconButton label={`Take ${item.name} off`} icon={Minus} disabled={props.last} onClick={onRemove} />
     </li>
   );
 };

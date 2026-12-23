@@ -122,3 +122,11 @@ test('export opens a panel and full screen leaves it open', async ({ page }) => 
   await panel.click();
   await expect(panel).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('the last highlight colour remains available for marking', async ({ page }) => {
+  await open(page, 'settings-highlights--default');
+  for (const name of ['Method', 'Evidence', 'Question', 'To cite']) {
+    await page.getByRole('button', { name: 'Take ' + name + ' off' }).click();
+  }
+  await expect(page.getByRole('button', { name: 'Take Key idea off' })).toBeDisabled();
+});

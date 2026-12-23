@@ -1,3 +1,4 @@
+import { readShelves } from './savedShelves';
 import type { LibraryState } from '@/useLibrary';
 import type { Review } from './review.types';
 import { shelfData } from './filter';
@@ -5,7 +6,7 @@ import { picture } from './draftPicture';
 import { AddSeveral } from './AddSeveral';
 
 export const BatchReview = ({ state, review: r }: { readonly state: LibraryState; readonly review: Review }) => {
-  const list = shelfData(state.books, localStorage.getItem('shelves')?.split('\n') ?? []).collections;
+  const list = shelfData(state.books, readShelves()).collections;
   const files = r.remaining.map((d) => ({
     id: d.opened.id,
     title: d.book.paper.title,

@@ -1,3 +1,4 @@
+import { readShelves, saveShelves } from './savedShelves';
 import type { Props } from './screen.types';
 import { usePicker } from '@/LibraryPicker';
 import { useState, useEffect } from 'react';
@@ -8,7 +9,7 @@ import { shelfData, visibleBooks } from '@/shelf/filter';
 export const useShelves = (props: Props) => {
   const { state, settings, prefs } = props;
   const picker = usePicker(state.add);
-  const [extra, set] = useState<string[]>(() => localStorage.getItem('shelves')?.split('\n') ?? []);
+  const [extra, set] = useState(readShelves);
   const [current, select] = useState('all');
   const [query, search] = useState('');
   const clear = (id: string) => {
@@ -20,8 +21,8 @@ export const useShelves = (props: Props) => {
     const name = window.prompt('Name')?.trim();
     if (!name) return;
     const next = extra.concat(prefix + name);
+    if (!saveShelves(next)) return;
     set(next);
-    localStorage.setItem('shelves', next.join('\n'));
     clear(prefix + name);
   };
   useEffect(() => {

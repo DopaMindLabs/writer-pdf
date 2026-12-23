@@ -10,7 +10,7 @@ export const useActions = (book: Book) => {
   // The reader can open with marks imported from other devices. Undo is session-local.
   const history = useRef<string[]>([]);
   const undone = useRef<Mark[]>([]);
-  const save = (mark: Mark, repeat = false) => {
+  const save = (mark: Mark, repeat = false, onSaved?: () => void) => {
     run(async () => {
       if (book.paper.source.kind === 'zotero' && mark.kind !== 'strikethrough' && !client?.permissions.write)
         throw new Error('Zotero is read only');
@@ -23,6 +23,7 @@ export const useActions = (book: Book) => {
       history.current = history.current.slice(-99).concat(saved);
       if (repeat) undone.current.pop();
       else undone.current = [];
+      onSaved?.();
     });
   };
   const remove = (mark: Mark) => {
