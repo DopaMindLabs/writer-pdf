@@ -7,7 +7,7 @@ import { syncPaper, type Research } from './sync.js';
 export const researchStore = (session: Session, store: PaperStore) => {
   const read = async (id: string) => {
     const paper = await store.read(id);
-    if (!paper || paper.id !== id) throw new Error('Paper unavailable');
+    if (paper?.id !== id) throw new Error('Paper unavailable');
     return { paper, queue: await recoverQueue(session.vault, paper) };
   };
   const readQueue = (id: string) => exclusive(id, async () => (await read(id)).queue);

@@ -27,6 +27,7 @@ export const Reader = (props: Props) => {
         onBack={props.close}
         bookmarked={props.book.bookmarks.includes(view.page)}
       />
+      {view.error && <p role="alert">{view.error}</p>}
       {tools.error && <p role="alert">{tools.error}</p>}
       <div className="flex min-h-0 flex-1">
         {props.prefs.buttons.toolsGo === 'left' && <ReaderTools {...reading} />}

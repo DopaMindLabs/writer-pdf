@@ -1,3 +1,4 @@
+import { useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
 import { type Book, editBook } from '@/library';
 import { Button } from '@/ui/Button';
 
@@ -10,6 +11,7 @@ export const LibraryBatch = ({
   readonly remove: (list: Book[]) => void;
   readonly end: () => void;
 }) => {
+  const { run, error } = useTask();
   const move = async () => {
     const collection = window.prompt('Collection name');
     if (collection === null) return;
@@ -19,9 +21,10 @@ export const LibraryBatch = ({
   return (
     <div className="flex items-center gap-2 py-4">
       {chosen.length} selected
+      {error && <p role="alert">{error}</p>}
       <Button
         onClick={() => {
-          void move();
+          run(move);
         }}
       >
         Move

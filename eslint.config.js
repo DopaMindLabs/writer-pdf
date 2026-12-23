@@ -68,7 +68,7 @@ export default tseslint.config(
       'func-style': ['error', 'expression'],
       'prefer-arrow-callback': 'error',
 
-      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: false }],
       '@typescript-eslint/no-misused-promises': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',

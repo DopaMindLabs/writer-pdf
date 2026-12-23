@@ -4,17 +4,19 @@ import { useQueue } from './useQueue.js';
 import { useTask } from './useTask.js';
 import { ChangeList } from './ChangeList.js';
 import { ReferenceForm } from './ReferenceForm.js';
-import { queueEdit } from '@dopamindlabs/writer-pdf/zotero';
+import { queueEdit, type Client } from '@dopamindlabs/writer-pdf/zotero';
 import { Recovery } from './Recovery.js';
 import { Notes } from './Notes.js';
 
-const accountClient = (client: import('@dopamindlabs/writer-pdf/zotero').Client | undefined, account: string) =>
+const accountClient = (client: Client | undefined, account: string) =>
   client?.account === account ? client : undefined;
 
 const canDownload = (active: boolean, only?: boolean) => active && !only;
 
-const readOnly = (busy: boolean, write: boolean | undefined, paper: Paper) =>
-  busy || !write || paper.state !== 'active';
+const accessFor = (client: Client | undefined, paper: Paper, waiting: boolean) => {
+  const disabled = waiting || !client?.permissions.write || paper.state !== 'active';
+  return { disabled, notes: !disabled && Boolean(client?.permissions.notes) };
+};
 
 export const PaperDetails = ({ paper, controller, download }: Props) => {
   const { client, ops, error: queueError } = useQueue({ paper, controller });
@@ -26,7 +28,7 @@ export const PaperDetails = ({ paper, controller, download }: Props) => {
   };
   const reference = paper.records.find((i) => i.key === source.itemKey);
   const active = accountClient(client, source.account);
-  const disabled = readOnly(busy || !ops, active?.permissions.write, paper);
+  const { disabled, notes } = accessFor(active, paper, busy || !ops);
   return (
     <section className="zotero" aria-label="Saved research">
       <h3>{paper.title}</h3>
@@ -60,7 +62,7 @@ export const PaperDetails = ({ paper, controller, download }: Props) => {
         )}
         <Recovery {...{ change, paper }} />
       </fieldset>
-      <Notes {...{ paper, change }} enabled={!disabled && Boolean(active?.permissions.notes)} />
+      <Notes {...{ paper, change }} enabled={notes} />
       {error && <p role="alert">{error}</p>}
     </section>
   );

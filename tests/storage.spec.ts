@@ -1,4 +1,14 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+const failNextWrite = async (page: Page) => {
+  await page.evaluate(() => {
+    const original = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = () => {
+      IDBObjectStore.prototype.put = original;
+      throw new Error('Storage full');
+    };
+  });
+};
 
 test('invalid saved preferences cannot prevent the reader from opening', async ({ page }) => {
   await page.addInitScript(() => {
@@ -54,16 +64,25 @@ test('a rejected highlight retains its selection for a successful retry', async 
   });
   const button = page.getByRole('button', { name: 'Highlight, Key idea' });
   await expect(button).toBeVisible();
-  await page.evaluate(() => {
-    const original = IDBObjectStore.prototype.put;
-    IDBObjectStore.prototype.put = function (this: IDBObjectStore, ...args: Parameters<typeof original>) {
-      IDBObjectStore.prototype.put = original;
-      throw new Error('Storage full');
-    };
-  });
+  await failNextWrite(page);
   await button.click();
   await expect(page.getByRole('alert')).toContainText('Storage full');
   await button.click();
   await expect(page.locator('[data-highlight-id]')).toHaveCount(1);
   await expect(button).toHaveCount(0);
+});
+
+test('a failed bookmark save is reported and can be retried', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('input[type=file]').first().setInputFiles('tests/fixtures/two-page.pdf');
+  await page.getByRole('button', { name: 'Add and read' }).click();
+  await expect(page.getByText('Page one of the fixture.').first()).toBeVisible();
+  await failNextWrite(page);
+  const button = page.getByRole('button', { name: 'Bookmark this page' });
+  await button.click();
+  await expect(page.getByRole('alert')).toContainText('Storage full');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('alert')).toHaveCount(0);
 });

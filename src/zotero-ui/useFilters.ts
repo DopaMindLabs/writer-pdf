@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import type { Item } from '@dopamindlabs/writer-pdf/library';
 
 export const useFilters = (client: Client) => {
-  const collections = useCollections(client);
+  const options = useCollections(client);
   const [term, type] = useState('');
   const [params, filter] = useState({ query: '', start: 0, collection: '' });
   const [entries, set] = useState<Item[]>();
@@ -27,5 +27,5 @@ export const useFilters = (client: Client) => {
     fail(false);
     filter({ ...params, start: 0, ...patch });
   };
-  return { params, term, type, collections, change, error, entries };
+  return { params, term, type, ...options, change, error, entries };
 };

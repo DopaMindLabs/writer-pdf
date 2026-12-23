@@ -32,7 +32,7 @@ export const MorePanel = (props: Reading) => {
           defaultValue={book.privateNote}
           onBlur={(e) => {
             const privateNote = e.target.value;
-            void editBook(book.paper.id, (b) => ({ ...b, privateNote }));
+            props.tools.run(() => editBook(book.paper.id, (b) => ({ ...b, privateNote })));
           }}
         />
       </label>

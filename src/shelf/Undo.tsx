@@ -1,8 +1,10 @@
+import { useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
 import { useEffect, useRef, useState } from 'react';
 import { restorePaper } from '@dopamindlabs/writer-pdf/library';
 import { changePaper, type Book } from '@/library';
 import { UndoNotice } from '@/ui/UndoNotice';
 export const Undo = ({ books, dismiss }: { books: Book[]; dismiss: () => void }) => {
+  const { run, error } = useTask();
   const [hover, pause] = useState(false);
   const [focus, hold] = useState(false);
   const remaining = useRef(10000);
@@ -35,6 +37,7 @@ export const Undo = ({ books, dismiss }: { books: Book[]; dismiss: () => void })
         hold(true);
       }}
     >
+      {error && <p role="alert">{error}</p>}
       <UndoNotice
         message={
           books.some((b) => b.paper.source.kind === 'zotero')
@@ -42,7 +45,7 @@ export const Undo = ({ books, dismiss }: { books: Book[]; dismiss: () => void })
             : 'Moved to Recently removed'
         }
         onUndo={() => {
-          void undo();
+          run(undo);
         }}
       />
     </div>

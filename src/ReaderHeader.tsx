@@ -1,3 +1,4 @@
+import { useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
 import type { useFocus } from '@/reading/useFocus';
 import { FocusStart } from '@/reading/FocusStart';
 import { FocusBar } from '@/reading/FocusBar';
@@ -12,12 +13,16 @@ interface Props extends Options, ReaderTopBarProps {
 }
 export const ReaderHeader = ({ focus: f, prefs, setPrefs, id, ...props }: Props) => {
   const minutes = Number(prefs.focus.minutes) || undefined;
-  const save = () => {
+  const { run, error } = useTask();
+  const finish = async () => {
     const line = [f.question, f.found, f.nextStart].filter(Boolean).join('\n');
-    if (line) void editBook(id, (b) => ({ ...b, privateNote: b.privateNote + '\n' + line }));
+    if (line) await editBook(id, (b) => ({ ...b, privateNote: b.privateNote + '\n' + line }));
     f.stop();
     f.note('');
     f.remember('');
+  };
+  const save = () => {
+    run(finish);
   };
   if (f.phase === 'off')
     return <ReaderTopBar {...props} actions={prefs.buttons.topRight.filter((t) => t.shown).map((t) => t.id)} />;
@@ -34,6 +39,7 @@ export const ReaderHeader = ({ focus: f, prefs, setPrefs, id, ...props }: Props)
     );
   return (
     <div className="absolute inset-0 z-30 grid place-items-center overflow-auto bg-desk/80">
+      {error && <p role="alert">{error}</p>}
       {f.phase === 'start' ? (
         <FocusStart
           value={prefs.focus}

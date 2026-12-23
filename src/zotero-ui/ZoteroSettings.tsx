@@ -1,5 +1,6 @@
 import type { ConnectionState } from '@dopamindlabs/writer-pdf/zotero';
 import type { Props } from './connection.types.js';
+import { useTask } from './useTask.js';
 import { useConnection } from './useConnection.js';
 import { SignIn } from './SignIn.js';
 import { Access } from './Access.js';
@@ -14,6 +15,7 @@ const progressMessage = ({ client, disconnecting }: ConnectionState) => {
 
 export const ZoteroSettings = (props: Props) => {
   const { controller } = props;
+  const task = useTask();
   const connection = useConnection(controller);
   const { client, last, busy, error, pending, disconnecting } = connection;
   return (
@@ -23,7 +25,7 @@ export const ZoteroSettings = (props: Props) => {
       {client && (
         <>
           <Access client={client} />
-          {client.server !== 'cloud' && <DesktopAccess controller={controller} />}
+          {client.server !== 'cloud' && <DesktopAccess controller={controller} run={task.run} />}
           <p>
             {pending} pending {last ? ' · Last synced ' + new Date(last).toLocaleString() : ''}
           </p>
@@ -31,7 +33,7 @@ export const ZoteroSettings = (props: Props) => {
             type="button"
             disabled={busy}
             onClick={() => {
-              void controller.sync();
+              task.run(() => controller.sync());
             }}
           >
             Sync now
@@ -40,12 +42,13 @@ export const ZoteroSettings = (props: Props) => {
         </>
       )}
       {busy && <p role="status">{progressMessage(connection)}</p>}
+      {task.error && <p role="alert">{task.error}</p>}
       {error && <p role="alert">{error}</p>}
       {!disconnecting && showDisconnect(connection) && (
         <button
           type="button"
           onClick={() => {
-            void controller.disconnect();
+            task.run(() => controller.disconnect());
           }}
         >
           Disconnect

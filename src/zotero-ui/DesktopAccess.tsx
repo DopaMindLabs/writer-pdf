@@ -1,10 +1,16 @@
 import type { Props } from './connection.types.js';
 
-export const DesktopAccess = ({ controller }: Pick<Props, 'controller'>) => (
+import type { useTask } from './useTask.js';
+
+interface AccessProps extends Pick<Props, 'controller'> {
+  readonly run: ReturnType<typeof useTask>['run'];
+}
+
+export const DesktopAccess = ({ controller, run }: AccessProps) => (
   <button
     type="button"
     onClick={() => {
-      void controller.connect({ mode: 'desktop', authorise: true });
+      run(() => controller.connect({ mode: 'desktop', authorise: true }));
     }}
   >
     Authorise desktop edits

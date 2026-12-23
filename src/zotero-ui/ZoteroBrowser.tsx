@@ -8,6 +8,7 @@ export const ZoteroBrowser = (props: Props) => {
   const { error, entries, params, change } = filters;
   return (
     <section className="zotero" aria-label="Choose from Zotero">
+      {filters.collectionError && <p role="alert">{filters.collectionError}</p>}
       <BrowserFilters {...filters} />
       {error ? (
         <p role="alert">Could not read the library. Check your connection and permissions.</p>

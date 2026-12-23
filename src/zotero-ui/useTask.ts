@@ -7,7 +7,8 @@ export const useTask = () => {
   const run = (task: () => Promise<unknown>) => {
     setBusy(true);
     setError('');
-    void task()
+    Promise.resolve()
+      .then(task)
       .catch((e: unknown) => {
         setError(describeError(e));
       })

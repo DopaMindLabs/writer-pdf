@@ -44,6 +44,11 @@ export class ResearchController {
     };
   };
   status = () => this.state;
+  private background(task: Promise<void>) {
+    task.catch((error: unknown) => {
+      this.update({ error: describeError(error) });
+    });
+  }
   private update(patch: Partial<ConnectionState>) {
     this.state = { ...this.state, ...patch, revision: this.state.revision + 1 };
     this.listeners.forEach((notify) => {
@@ -124,7 +129,7 @@ export class ResearchController {
         this.update({ busy: false });
         if (this.retry) {
           this.retry = false;
-          void this.sync();
+          this.background(this.sync());
         }
       }
     }
@@ -150,27 +155,27 @@ export class ResearchController {
   change = async (id: string, edit: (state: Research) => Research) => {
     const next = await this.repo.change(id, edit);
     this.update({});
-    if (next.queue.length) void this.sync();
+    if (next.queue.length) this.background(this.sync());
     return next.paper;
   };
   start() {
     if (typeof BroadcastChannel !== 'undefined') {
       this.channel = new BroadcastChannel('writer-zotero-connection');
       this.channel.onmessage = (event) => {
-        if (event.data === 'stop') void this.disconnect(false);
+        if (event.data === 'stop') this.background(this.disconnect(false));
       };
     }
     const refresh = () => {
-      if (!document.hidden) void this.sync(false);
+      if (!document.hidden) this.background(this.sync(false));
     };
     const online = () => {
-      if (this.state.client) void this.sync();
-      else void this.connect();
+      if (this.state.client) this.background(this.sync());
+      else this.background(this.connect());
     };
     window.addEventListener('online', online);
     document.addEventListener('visibilitychange', refresh);
     const timer = setInterval(refresh, 60000);
-    void this.connect();
+    this.background(this.connect());
     return () => {
       clearInterval(timer);
       this.channel?.close();

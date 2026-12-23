@@ -23,7 +23,7 @@ export const ReferenceForm = ({
 }) => {
   const [patch, set] = useState<Fields>({});
   const [tags, tag] = useState(item.tags?.map((t) => t.tag).join(', ') ?? '');
-  const collections = useCollections(client);
+  const { collections, collectionError } = useCollections(client);
   const selected = patch.collections ?? item.collections ?? [];
   return (
     <form
@@ -49,6 +49,7 @@ export const ReferenceForm = ({
           }}
         />
       </label>
+      {collectionError && <p role="alert">{collectionError}</p>}
       {collections.map((c) => (
         <label key={c.key}>
           <input

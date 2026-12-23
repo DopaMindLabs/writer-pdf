@@ -6,7 +6,7 @@ playwright-report/
 .preview-auth/
 desktop/target/
 desktop/gen/
-lib/
+/lib/
 .husky/_/
 *.tgz
 release-assets/
