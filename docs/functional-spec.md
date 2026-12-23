@@ -1,16 +1,16 @@
 # Functional spec
 
-What the standalone PDF app does, screen by screen. Use it next to the [design guide](./design-guide.md) and the screens in `docs/screens`.
+What the standalone PDF app does, screen by screen. Use it next to the [design guide](./design-guide.md) and the screens in `docs/screens`. Everything about Zotero is in the [Zotero spec](./zotero-spec.md).
 
 - **Covers:** the PDF app on its own, on computers, tablets and phones.
 - **Leaves out:** the PDF viewer inside Writer. It shares the package in this repository but has its own library and controls.
-- **State:** first design, 22 December 2026. Not reviewed yet, and nothing below is built except where section 3 says so.
+- **State:** first design, 22 December 2026. Zotero added on 23 December. Not reviewed yet, and nothing below is built except where section 3 says so.
 - **Screen names** are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks anything the screens don't settle. Change or strike it before building.
 
 ## 1. What the PDF app is
 
-A place to read papers and books, mark what matters, and take those marks into your writing. It suits studying: one question at a time, colours that mean something, and a citation ready with every quote. Everything stays on the device.
+A place to read papers and books, mark what matters, and take those marks into your writing. It suits studying: one question at a time, colours that mean something, and a citation ready with every quote. Everything stays on the device, unless someone chooses to connect Zotero.
 
 **In the first version:** all of section 6, once section 2 is settled.
 
@@ -18,7 +18,7 @@ A place to read papers and books, mark what matters, and take those marks into y
 
 - Any **AI** (artificial intelligence) or handwriting recognition. Pen marks stay as drawn and can't be searched.
 - Turning the pictures in a scan into words. A scan can be boxed, noted and drawn on.
-- Accounts, syncing between devices, and sharing a library.
+- Accounts, syncing between devices, and sharing a library. Zotero is the one exception, and it is off until someone connects it.
 - Changing the PDF itself: filling forms, signing, moving or deleting pages.
 
 ## 2. Open decisions
@@ -62,12 +62,13 @@ Named on a screen, but with no screen of its own:
 | PDF.js, already installed | Contents, words on each page, page labels, details stored in the file, password prompts, and saving marks into a copy. None of these is used yet |
 | Storage, `src/library.ts` | One store in the browser: each PDF, its name, page count and highlights |
 | React parts | 50 parts under Library, Reading, Settings, Parts and Shared with Writer. They hold no saved data and the app doesn't use them yet |
-| Screens, `docs/screens` | All 71 screens as HTML |
+| Screens, `docs/screens` | All 146 screens as HTML |
 
 **Before joining the parts to the app:** `src/style.css` styles every button, header and footer in the app, so it would change the new parts too. Remove it with the old screens.
 
 ### Drawn, but no React part yet
 
+- Everything for Zotero.
 - Everything made only for phones: sheets, the bottom bar, the settings list.
 - Export and Cite windows, and Add PDF for a single file.
 - Page pictures, the Bookmarks tab, and two PDFs side by side.
@@ -77,7 +78,7 @@ Named on a screen, but with no screen of its own:
 
 ## 4. What the app keeps
 
-One store on the device. Nothing leaves it unless the person exports or backs up.
+One store on the device. Nothing leaves it unless the person exports, backs up or connects Zotero.
 
 | Thing | Holds | Rules |
 | --- | --- | --- |
@@ -144,7 +145,7 @@ Screens: [Library](./screens/library.html), [Tablet](./screens/tablet-library.ht
 
 - Shows every PDF as its first page, with the title and one line: Page 12 of 55, 14 pages if not started, or Finished. A black line under the cover shows how far the reading has got.
 - Continue reading opens the last PDF at the place it was left, and quotes the first words there. It goes away when nothing is being read.
-- The side list has All PDFs, Highlights, Reading, To read, Finished, Collections and Tags, each with a count. Recently removed appears only when it holds something.
+- The side list has All PDFs, Highlights, Reading, To read, Finished, Collections and Tags, each with a count. Recently removed appears only when it holds something, and Zotero only when it is connected.
 - Opening a PDF that is To read moves it to Reading. **Proposed.** Only the person marks a PDF as Finished.
 - Sort: **proposed** as last opened, title, author, year and date added. Show as a list swaps covers for rows and is remembered.
 - A phone has no side list. The folder button opens collections and tags, and More has Sort, Show as a list, Select several, Recently removed and Settings.
@@ -430,6 +431,7 @@ Screens: [Reading](./screens/settings-reading.html), [Highlights](./screens/sett
 | Buttons | Which tools and top buttons show, their order, and tools on the left, bottom or right | All but Underline and Eraser |
 | Shortcuts | Every shortcut, each one changeable | The table below |
 | Library and backup | Status for new PDFs, what happens after adding, how long removed PDFs are kept, space used, backup, start again | To read, stay here, 30 days, weekly |
+| Zotero | The account, what the app may do, what waits, sync, disconnect. See the [Zotero spec](./zotero-spec.md) | Not connected |
 
 - Changes apply at once. Where there is a preview, it shows the change straight away. Reset puts one page of settings back.
 - Search settings finds a choice by its name and goes to it.
@@ -455,7 +457,7 @@ Screens: [Reading](./screens/settings-reading.html), [Highlights](./screens/sett
 
 Single letters and numbers do nothing while someone is typing. A clash names the action that already uses the keys. Some browsers keep ⌘G and others for themselves, so test each one in the web version.
 
-Code: all nine pages are ready as parts. None of the choices does anything yet.
+Code: the first nine pages are ready as parts, Zotero isn't. None of the choices does anything yet.
 
 ## 7. Devices
 
@@ -484,6 +486,7 @@ The desktop window can't be narrower than 640 px today.
 6. **Figures and pen.** Box a figure, pen, PDF with marks (6.15, 6.16, 6.18).
 7. **Phone and tablet.** Text only, sheets, the tablet column (6.11, section 7).
 8. **The rest.** Side by side, buttons, shortcuts, backup (6.19, 6.21).
+9. **Zotero.** Connect and read, then send marks, then add PDFs, then conflicts ([Zotero spec](./zotero-spec.md)). It needs steps 1 and 2.
 
 ## 9. When a feature is done
 

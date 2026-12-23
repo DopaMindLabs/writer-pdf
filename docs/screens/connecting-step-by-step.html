@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connecting, step by step</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 960px; height: 560px">
+      <div
+        style="
+          background: var(--desk);
+          height: 100%;
+          box-sizing: border-box;
+          padding: 40px;
+          display: grid;
+          grid-template-columns: repeat(2, 400px);
+          gap: 28px;
+          justify-content: center;
+          align-content: center;
+        "
+      >
+        <section
+          role="dialog"
+          aria-label="Finish in your browser"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">Finish in your browser</h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            Zotero has opened a page there. Allow access, then bring back the code it shows.
+          </p>
+          <div>
+            <label for="zc1" class="cap">Code from Zotero</label>
+            <div class="r" style="border-bottom: 1px solid var(--ink); height: 30px">
+              <input
+                id="zc1"
+                value=""
+                placeholder=""
+                style="flex: 1; min-width: 0; font-size: 14px"
+              />
+              <button class="g" aria-label="Paste" title="Paste">
+                <svg aria-hidden="true"><use href="#i-clipboard-paste"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="zotero-not-connected.html">Cancel</a>
+            <button class="sec">Open the page again</button>
+            <button class="pri dis" disabled>Finish</button>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="Finish in your browser"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">Finish in your browser</h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            Zotero has opened a page there. Allow access, then bring back the code it shows.
+          </p>
+          <div>
+            <label for="zc2" class="cap">Code from Zotero</label>
+            <div class="r" style="border-bottom: 1px solid var(--ink); height: 30px">
+              <input
+                id="zc2"
+                value="7K4M 92QD"
+                placeholder=""
+                style="flex: 1; min-width: 0; font-size: 14px"
+              />
+              <button class="g" aria-label="Paste" title="Paste">
+                <svg aria-hidden="true"><use href="#i-clipboard-paste"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="zotero-not-connected.html">Cancel</a>
+            <button class="sec">Open the page again</button>
+            <a class="pri" href="zotero-connected.html">Finish</a>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="Checking the code"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">Checking the code</h2>
+          <p class="t" style="margin: 0; line-height: 20px">This takes a few seconds.</p>
+          <div style="padding: 14px 0 6px">
+            <div
+              role="progressbar"
+              aria-label="Checking the code"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="45"
+              style="width: 100%; height: 3px; background: var(--rule)"
+            >
+              <div style="width: 45%; height: 3px; background: var(--ink)"></div>
+            </div>
+          </div>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="zotero-not-connected.html">Cancel</a>
+            <button class="pri dis" disabled>Checking…</button>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="Connected to kit-reader"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">Connected to kit-reader</h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            Your 214 papers are ready to choose from. None has been added yet.
+          </p>
+          <span role="status" class="st ok">
+            <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            Read and edit
+          </span>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="zotero-connected.html">Done</a>
+            <a class="pri" href="choose-from-zotero.html">Choose papers</a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
+        <symbol id="i-clipboard-paste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14h8"></path> <path d="M16 4h2a2 2 0 0 1 2 2v2.37"></path> <path d="m17 17 3-3-3-3"></path> <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"></path> <rect x="8" y="2" width="8" height="4" rx="1"></rect></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

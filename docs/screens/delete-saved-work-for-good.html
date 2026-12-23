@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delete saved work for good</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 960px; height: 330px">
+      <div
+        style="
+          background: var(--desk);
+          height: 100%;
+          box-sizing: border-box;
+          padding: 40px;
+          display: grid;
+          grid-template-columns: repeat(2, 400px);
+          gap: 28px;
+          justify-content: center;
+          align-content: center;
+        "
+      >
+        <section
+          role="dialog"
+          aria-label="Delete saved work for “Reaching in the dark”?"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">
+            Delete saved work for “Reaching in the dark”?
+          </h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            Your 11 highlights and 2 private notes here will be gone for good. The PDF and its
+            Zotero notes stay in Zotero.
+          </p>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="removed-papers-zotero-and-local.html">Keep</a>
+            <a class="sec" href="export.html">Export first</a>
+            <a class="pri" href="removed-papers-zotero-and-local.html">Delete</a>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="Delete “Timing and touch” for good?"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">
+            Delete “Timing and touch” for good?
+          </h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            This app’s copy, 14 highlights and 3 notes will be gone for good. Your original file
+            stays where it is.
+          </p>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="removed-papers-zotero-and-local.html">Keep</a>
+            <a class="sec" href="export.html">Export first</a>
+            <a class="pri" href="removed-papers-zotero-and-local.html">Delete</a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+
+      </defs>
+    </svg>
+  </body>
+</html>

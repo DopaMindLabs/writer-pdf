@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find the PDF again</title>
+    <link rel="stylesheet" href="screens.css" />
+    <style>
+      .tk {
+        --warn: #e65c00;
+        --err: #a11808;
+        --ok: #1b9a52;
+        --okt: #17695a;
+      }
+      .tk.dark {
+        --warn: #f4b41a;
+        --err: #ff9c8c;
+        --ok: #4cc27f;
+        --okt: #7fd6a6;
+      }
+      .tk.hcl {
+        --paper-2: #fff;
+        --ink: #000;
+        --ink-2: #000;
+        --ink-3: #1a1a1a;
+        --rule: #000;
+        --rule-s: #1a1a1a;
+        --desk: #fff;
+        --warn: #000;
+        --err: #000;
+        --ok: #000;
+        --okt: #000;
+      }
+      .tk.hcd {
+        --paper: #000;
+        --paper-2: #000;
+        --ink: #fff;
+        --ink-2: #fff;
+        --ink-3: #e5e5e5;
+        --rule: #fff;
+        --rule-s: #e5e5e5;
+        --desk: #000;
+        --warn: #fff;
+        --err: #fff;
+        --ok: #fff;
+        --okt: #fff;
+      }
+      .st {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--ink-2);
+        white-space: nowrap;
+      }
+      .st svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .st.warn {
+        color: var(--ink);
+      }
+      .st.warn svg {
+        color: var(--warn);
+      }
+      .st.err {
+        color: var(--err);
+      }
+      .st.ok {
+        color: var(--okt);
+      }
+      .st.ok svg {
+        color: var(--ok);
+      }
+      .dis {
+        opacity: 0.45;
+      }
+      .pg mark.o {
+        background: #ffe0c2;
+      }
+      .foc {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      article {
+        --ly: 10.6em;
+      }
+      .lk1 {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tk" style="width: 960px; height: 540px">
+      <div
+        style="
+          background: var(--desk);
+          height: 100%;
+          box-sizing: border-box;
+          padding: 40px;
+          display: grid;
+          grid-template-columns: repeat(2, 400px);
+          gap: 28px;
+          justify-content: center;
+          align-content: center;
+        "
+      >
+        <section
+          role="dialog"
+          aria-label="This is the same paper"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">This is the same paper</h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            “okoro-varga-2019.pdf” has the same 18 pages. Your 11 highlights are already saved, so
+            none is added twice.
+          </p>
+          <span class="st ok">
+            <svg aria-hidden="true"><use href="#i-check"></use></svg>
+            11 of 11 highlights line up
+          </span>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="pdf-gone-saved-work-kept.html">Cancel</a>
+            <a class="pri" href="reading-a-zotero-paper.html">Link it</a>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="This is another version"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">This is another version</h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            “okoro-preprint.pdf” has 22 pages. 9 of your 11 highlights line up. The other 2 stay in
+            the list, without a place on the page.
+          </p>
+          <span class="st warn">
+            <svg aria-hidden="true"><use href="#i-triangle-alert"></use></svg>
+            9 of 11 highlights line up
+          </span>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <button class="sec">Choose another</button>
+            <a class="pri" href="reading-a-zotero-paper.html">Link it</a>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="This looks like a different paper"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">
+            This looks like a different paper
+          </h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            None of your highlights are in “timing-and-touch.pdf”.
+          </p>
+          <span class="st warn">
+            <svg aria-hidden="true"><use href="#i-triangle-alert"></use></svg>
+            0 of 11 highlights line up
+          </span>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <button class="sec">Link it anyway</button>
+            <button class="pri">Choose another</button>
+          </div>
+        </section>
+        <section
+          role="dialog"
+          aria-label="Looking for your highlights"
+          class="pop c"
+          style="width: 400px; padding: 22px 24px 20px; gap: 10px"
+        >
+          <h2 class="ttl" style="font-size: 18px; line-height: 24px">
+            Looking for your highlights
+          </h2>
+          <p class="t" style="margin: 0; line-height: 20px">
+            Checking “okoro-varga-2019.pdf” on this device. Nothing is sent.
+          </p>
+          <div style="padding: 14px 0 6px">
+            <div
+              role="progressbar"
+              aria-label="Looking for your highlights"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="55"
+              style="width: 100%; height: 3px; background: var(--rule)"
+            >
+              <div style="width: 55%; height: 3px; background: var(--ink)"></div>
+            </div>
+          </div>
+          <div
+            class="r"
+            style="justify-content: flex-end; gap: 10px; margin-top: auto; padding-top: 10px"
+          >
+            <a class="sec" href="pdf-gone-saved-work-kept.html">Stop</a>
+          </div>
+        </section>
+      </div>
+    </div>
+    <!-- Lucide icons used on this screen -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
+        <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path> <path d="M12 9v4"></path> <path d="M12 17h.01"></path></symbol>
+      </defs>
+    </svg>
+  </body>
+</html>

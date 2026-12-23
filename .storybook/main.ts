@@ -17,7 +17,7 @@ const config: StorybookConfig = {
     {
       order: [
         'Guides',
-        ['Design guide', 'Functional spec'],
+        ['Design guide', 'Functional spec', 'Zotero spec'],
         'Screens',
         [
           'Library and search',
@@ -28,6 +28,15 @@ const config: StorybookConfig = {
           'Settings',
           'Tablet',
           'Phone',
+          'Zotero',
+          [
+            'Connect',
+            'Choose papers',
+            'Add a PDF',
+            'Read and edit',
+            'Waiting changes',
+            'Remove and recover',
+          ],
         ],
         'Library',
         'Reading',
