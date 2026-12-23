@@ -29,3 +29,9 @@ test('stories may compose imported components and export several examples', () =
   const stories = 'export const Open = {render: () => <Panel />}; export const Closed = {args: {open:false}};';
   assert.deepEqual(lint(stories, 'Panel.stories.tsx'), []);
 });
+
+test('a default export cannot hide an extra anonymous component', () => {
+  assert.deepEqual(lint('export default () => <div />;'), ['anonymous']);
+  assert.deepEqual(lint('const Panel = () => <main/>; export default memo(() => <div />);'), ['anonymous']);
+  assert.deepEqual(lint('export default function Panel() { return <section />; }'), []);
+});
