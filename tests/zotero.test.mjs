@@ -11,6 +11,7 @@ import {
   itemToMark,
   resolveConflict,
   ResearchController,
+  researchStore,
 } from '@dopamindlabs/writer-pdf/zotero';
 
 test('disconnect waits for device storage and blocks automatic reconnection until it is clear', async () => {
@@ -249,4 +250,93 @@ test('version polling uses the library version, including desktop deletions with
   assert.deepEqual(await changesSince(local, 22), { changed: true, version: 23 });
   assert.deepEqual(await changesSince(local, 23), { changed: false, version: 23 });
   assert.equal((await changesSince({ ...local, request: async () => new Response('') }, 23)).changed, true);
+});
+
+const device = (client) => {
+  let paper = state().paper;
+  const rows = new Map();
+  const vault = {
+    read: async (name) => structuredClone(rows.get(name)),
+    save: async (name, value) => { rows.set(name, structuredClone(value)); },
+    clear: async (name) => { rows.delete(name); },
+    readQueue: async (id) => (await vault.read('queue/' + id)) ?? [],
+    saveQueue: async (id, queue) => vault.save('queue/' + id, queue),
+  };
+  const host = {
+    read: async () => structuredClone(paper),
+    write: async (value, expected) => {
+      assert.deepEqual(expected, paper);
+      paper = structuredClone(value);
+    },
+  };
+  const open = () => researchStore({ vault, current: () => client }, host);
+  return { vault, host, open, id: paper.id };
+};
+const changeTitle = (draft) => queueEdit(draft, ref.key, { title: 'Edited' });
+
+test('device storage failure before a joint edit leaves the host unchanged', async () => {
+  const { host, vault, id, open } = device();
+  vault.save = async () => { throw new Error('No space'); };
+  await assert.rejects(open().change(id, changeTitle), /No space/);
+  assert.equal((await host.read(id)).title, 'First');
+  assert.deepEqual(await vault.readQueue(id), []);
+});
+
+test('interrupted saves recover the pending edit on reopen and send it exactly once', async () => {
+  const { client, calls, data } = await service();
+  const { host, vault, id, open } = device(client);
+  const save = vault.saveQueue;
+  vault.saveQueue = async () => { throw new Error('No space'); };
+  await assert.rejects(open().change(id, changeTitle), /No space/);
+  assert.equal((await host.read(id)).title, 'Edited');
+  vault.saveQueue = save;
+  const reopened = open();
+  assert.equal((await reopened.readQueue(id)).length, 1);
+  await reopened.sync(id);
+  await open().sync(id);
+  assert.equal(data.get(ref.key).title, 'Edited');
+  assert.equal(calls.filter((c) => c.method === 'PATCH').length, 1);
+  assert.deepEqual(await reopened.readQueue(id), []);
+});
+
+test('a rejected host write preserves the previous queue across restarts', async () => {
+  const { host, id, open } = device();
+  const initial = await open().change(id, (s) => queueEdit(s, mark.key, { annotationComment: 'new' }));
+  host.write = async () => { throw new Error('Concurrent edit'); };
+  await assert.rejects(open().change(id, changeTitle), /Concurrent edit/);
+  assert.equal((await host.read(id)).title, 'First');
+  assert.deepEqual(await open().readQueue(id), initial.queue);
+});
+
+test('recovery stops on a divergent host record instead of replaying an unrelated edit', async () => {
+  const { host, vault, id, open } = device();
+  vault.saveQueue = async () => { throw new Error('Write interrupted'); };
+  await assert.rejects(open().change(id, changeTitle), /Write interrupted/);
+  const current = await host.read(id);
+  await host.write({ ...current, title: 'Other edit' }, current);
+  await assert.rejects(open().sync(id), /changed/i);
+  assert.equal((await host.read(id)).title, 'Other edit');
+  assert.deepEqual(await vault.readQueue(id), []);
+});
+
+test('recovery after interruption before the host commit discards only the staged edit', async () => {
+  const { host, vault, id, open } = device();
+  const previous = await open().change(id, (s) => queueEdit(s, mark.key, { annotationComment: 'new' }));
+  const clear = vault.clear;
+  vault.clear = async () => { throw new Error('Interrupted'); };
+  host.write = async () => { throw new Error('No space'); };
+  await assert.rejects(open().change(id, changeTitle), /Interrupted/);
+  vault.clear = clear;
+  assert.deepEqual(await open().readQueue(id), previous.queue);
+  assert.equal((await host.read(id)).title, 'First');
+});
+
+test('interruption after queue commit still recovers a single pending operation', async () => {
+  const { vault, id, open } = device();
+  const clear = vault.clear;
+  vault.clear = async () => { throw new Error('Interrupted'); };
+  await assert.rejects(open().change(id, changeTitle), /Interrupted/);
+  vault.clear = clear;
+  assert.equal((await open().readQueue(id)).length, 1);
+  assert.equal((await open().readQueue(id)).length, 1);
 });

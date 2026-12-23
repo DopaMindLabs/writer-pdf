@@ -17,7 +17,7 @@ const readOnly = (busy: boolean, write: boolean | undefined, paper: Paper) =>
   busy || !write || paper.state !== 'active';
 
 export const PaperDetails = ({ paper, controller, download }: Props) => {
-  const { client, ops } = useQueue({ paper, controller });
+  const { client, ops, error: queueError } = useQueue({ paper, controller });
   const { run, error, busy } = useTask();
   const source = paper.source;
   if (source.kind !== 'zotero') return null;
@@ -26,7 +26,7 @@ export const PaperDetails = ({ paper, controller, download }: Props) => {
   };
   const reference = paper.records.find((i) => i.key === source.itemKey);
   const active = accountClient(client, source.account);
-  const disabled = readOnly(busy, active?.permissions.write, paper);
+  const disabled = readOnly(busy || !ops, active?.permissions.write, paper);
   return (
     <section className="zotero" aria-label="Saved research">
       <h3>{paper.title}</h3>
@@ -42,8 +42,9 @@ export const PaperDetails = ({ paper, controller, download }: Props) => {
           Download PDF
         </button>
       )}
+      {queueError && <p role="alert">Could not read pending edits. {queueError}</p>}
       <fieldset disabled={disabled}>
-        <ChangeList ops={ops} change={change} />
+        <ChangeList ops={ops ?? []} change={change} />
         {reference && (
           <details>
             <summary>Edit reference</summary>

@@ -99,8 +99,7 @@ export class ResearchController {
     let pending = 0;
     for (const paper of papers) {
       if (this.session.current() !== client) break;
-      const queue = await this.session.vault.readQueue(paper.id);
-      if (!refresh && !queue.length) continue;
+      if (!refresh && !(await this.repo.readQueue(paper.id)).length) continue;
       const next = await this.repo.sync(paper.id);
       pending += next.queue.length;
     }
@@ -147,6 +146,7 @@ export class ResearchController {
       throw new Error('This PDF is already linked. Open or restore that paper.');
     return this.change(id, (state) => relinkResearch(state, next));
   }
+  readQueue = (id: string) => this.repo.readQueue(id);
   change = async (id: string, edit: (state: Research) => Research) => {
     const next = await this.repo.change(id, edit);
     this.update({});

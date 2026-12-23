@@ -1,24 +1,31 @@
+import { useState, useEffect } from 'react';
+import { describeError, type Operation } from '@dopamindlabs/writer-pdf/zotero';
 import type { Props } from './paperDetails.types.js';
 import { useConnection } from './useConnection.js';
-import { useState, useEffect } from 'react';
-import type { Operation } from '@dopamindlabs/writer-pdf/zotero';
+
+interface QueueState {
+  readonly id: string;
+  readonly ops?: Operation[];
+  readonly error?: string;
+}
 
 export const useQueue = ({ paper, controller }: Props) => {
   const { client, revision } = useConnection(controller);
-  const [ops, set] = useState<Operation[]>([]);
+  const [result, set] = useState<QueueState>();
+  const { id, source } = paper;
   useEffect(() => {
+    if (source.kind === 'local') return;
     let live = true;
-    void controller.session.vault
-      .readQueue(paper.id)
-      .then((q) => {
-        if (live) set(q);
+    controller.readQueue(id)
+      .then((ops) => {
+        if (live) set({ id, ops });
       })
-      .catch(() => {
-        if (live) set([]);
+      .catch((error: unknown) => {
+        if (live) set({ id, error: describeError(error) });
       });
     return () => {
       live = false;
     };
-  }, [paper.id, controller, revision]);
-  return { ops, client };
+  }, [id, source.kind, controller, revision]);
+  return { client, ...(result?.id === id ? result : {}) };
 };
