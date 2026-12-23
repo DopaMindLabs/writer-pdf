@@ -43,7 +43,7 @@ export const createSession = () => {
   };
   const resume = async () => {
     const signal = controller.signal;
-    const profile = saved.optional().parse(await vault.read('profile'));
+    const profile = await exclusive('profile', async () => saved.optional().parse(await vault.read('profile')));
     if (!profile || signal.aborted) return;
     return enable({ ...profile, mode: profile.server === 'cloud' ? 'cloud' : 'desktop' });
   };

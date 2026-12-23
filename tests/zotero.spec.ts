@@ -160,6 +160,8 @@ test('opt-in linking, opening on demand, two-way edits, removal and disconnectio
   const count = requests;
   await page.reload();
   await expect(page.getByRole('button', { name: 'More for Remote change' })).toBeVisible();
+  await settings();
+  await expect(page.getByRole('button', { name: 'Connect with Zotero' })).toBeVisible();
   expect(requests).toBe(count);
   expect(writes).toEqual(['PATCH']);
 });

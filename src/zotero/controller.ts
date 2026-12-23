@@ -9,6 +9,7 @@ export interface ProfileStore extends PaperStore {
 export interface ConnectionState {
   client?: Client;
   busy: boolean;
+  disconnecting?: boolean;
   error?: string;
   last?: number;
   pending: number;
@@ -48,6 +49,7 @@ export class ResearchController {
     });
   }
   async connect(options?: Parameters<Session['enable']>[0]) {
+    if (this.state.disconnecting) return;
     const generation = ++this.generation;
     this.cursor = 0;
     this.update({ busy: true, error: undefined, client: undefined, last: undefined });
@@ -61,10 +63,11 @@ export class ResearchController {
     }
   }
   async disconnect(notify = true) {
+    if (this.state.disconnecting) return;
     if (notify) this.channel?.postMessage('stop');
     this.generation++;
     this.retry = false;
-    this.update({ client: undefined, error: undefined, busy: false, last: undefined, pending: 0 });
+    this.update({ client: undefined, error: undefined, busy: notify, disconnecting: notify, last: undefined, pending: 0 });
     if (!notify) {
       this.session.stop();
       return;
@@ -73,6 +76,8 @@ export class ResearchController {
       await this.session.disable();
     } catch {
       this.update({ error: 'Could not clear this device. Try disconnecting again.' });
+    } finally {
+      this.update({ busy: false, disconnecting: false });
     }
   }
   private async matching(client: Client) {

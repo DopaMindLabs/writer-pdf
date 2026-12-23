@@ -4,6 +4,7 @@ import {
   finishSignIn,
   canUseDesktop,
   launchSignIn,
+  type ConnectionState,
   type ResearchController,
 } from '@dopamindlabs/writer-pdf/zotero';
 import { useTask, useConnection } from './hooks.js';
@@ -123,6 +124,10 @@ const DesktopAccess = ({ controller }: Pick<Props, 'controller'>) => (
   </button>
 );
 const showDisconnect = (client: unknown, error: unknown, busy: boolean) => Boolean(client) || Boolean(error) || busy;
+const progressMessage = ({ client, disconnecting }: ConnectionState) => {
+  if (disconnecting) return 'Disconnecting from Zotero…';
+  return client ? 'Syncing Zotero…' : 'Connecting to Zotero…';
+};
 const Access = ({ client }: { client: import('@dopamindlabs/writer-pdf/zotero').Client }) => (
   <>
     <p>
@@ -136,7 +141,8 @@ const Access = ({ client }: { client: import('@dopamindlabs/writer-pdf/zotero').
 );
 export const ZoteroSettings = (props: Props) => {
   const { controller } = props;
-  const { client, last, busy, error, pending } = useConnection(controller);
+  const connection = useConnection(controller);
+  const { client, last, busy, error, pending, disconnecting } = connection;
   return (
     <section className="zotero" aria-label="Zotero">
       <h2>Zotero</h2>
@@ -160,9 +166,9 @@ export const ZoteroSettings = (props: Props) => {
           <p>Disconnecting keeps saved research and pauses edits. Download any PDFs you need locally first.</p>
         </>
       )}
-      {busy && <p role="status">{client ? 'Syncing Zotero…' : 'Connecting to Zotero…'}</p>}
+      {busy && <p role="status">{progressMessage(connection)}</p>}
       {error && <p role="alert">{error}</p>}
-      {showDisconnect(client, error, busy) && (
+      {!disconnecting && showDisconnect(client, error, busy) && (
         <button
           type="button"
           onClick={() => {
