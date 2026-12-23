@@ -8,10 +8,14 @@ under **Settings → Zotero**. See [Zotero setup](docs/zotero-setup.md) and the
 ## Use as a package
 
 `@dopamindlabs/writer-pdf` is a React 19 ESM package for Vite hosts. The standalone
-app imports the same public entry points as Writer. Run `npm run build:package`
-to generate JavaScript and declarations in `lib/`. Run `npm pack` to build a
-versioned archive containing just the library, manifest, documentation and licence.
-The archive includes the restricted Zotero desktop bridge and the web sign-in handler. Each app owns its library and host controls.
+app imports the same public entry points as Writer. To install from Git, use
+`git+https://github.com/DopaMindLabs/writer-pdf.git#<commit>` as the dependency
+and replace `<commit>` with the full commit hash. Run `npm install` and commit
+both npm manifests. npm runs `prepare` to build the library and declarations.
+
+Run `npm pack` to build a versioned archive. It includes the restricted Zotero
+desktop bridge and the web sign-in handler. Each app owns its library and host
+controls.
 
 | Import | Purpose |
 | --- | --- |
@@ -106,10 +110,8 @@ Vercel **Protection Bypass for Automation** value. The workflow reports a
 skip if it is missing. Only a validated PDF preview receives the initial
 request header. The temporary cookie file is removed after the run.
 
-GitHub delivers deployment events and manual runs once the workflow is on
-the default branch. While `main` is the default, pushes to `develop` also
-wait for the commit's Vercel status and test its branch URL. After switching
-the GitHub default to `develop`, keep Vercel's production branch set to `main`.
+GitHub delivers deployment events to the workflow on `develop`, the default
+branch. The smoke tests use the code on `develop` to check the deployed preview.
 
 To retest, use **Run workflow** with the full HTTPS preview origin. Locally,
 install Chromium and set the automation secret in your environment for a
@@ -135,6 +137,10 @@ the desktop content security policy. They cover file validation, navigation,
 zoom, persistent highlights, offline reopening and removal.
 
 ## Contributing
+
+Target `develop` for feature and fix PRs. Keep `main` for production and release
+PRs. After a release or a direct fix on `main`, merge `main` back into `develop`
+with a merge commit to preserve the published revisions.
 
 Follow [Writer’s coding standards](./CODING_STANDARDS.md), copied from Writer develop at `3552aa5`.
 Run `npm run lint` to check the project. The pre-commit hook checks staged files and CI checks the full project.
@@ -173,8 +179,9 @@ The release contains the tested npm package, web build, unsigned desktop
 builds and `SHA256SUMS`. To retry delivery, run **Release** from the existing
 version tag. The workflow verifies the tag against the tested commit.
 
-Writer can install the release tarball directly with `npm install ./vendor/dopamindlabs-writer-pdf-<version>.tgz`.
-Keep the archive and npm lockfile together in the consuming repository.
+Run `npm run check:git-install` to verify that a fresh consumer can install
+the current Git commit and resolve the viewer, annotations, Zotero modules,
+worker and styles.
 
 ### Repository setup
 
