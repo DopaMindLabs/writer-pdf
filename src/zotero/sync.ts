@@ -188,7 +188,7 @@ const assertTarget = (op: Operation, source: ZoteroSource, remote?: Item) => {
   editable(remote ?? op.base, source);
 };
 export const createRemote = async (client: Client, item: Item) => {
-  const response = await writeJson(client, 'items', [recordSchema.parse(item)]);
+  const response = await writeJson(client, 'items', { data: [recordSchema.parse(item)] });
   const result = z
     .object({
       successful: z.object({ '0': z.object({ data: recordSchema }).optional() }),
@@ -216,7 +216,7 @@ const send = async (client: Client, op: Operation, remote: Item | undefined) => 
     return { deleted: true };
   }
   if (!Object.entries(op.patch).every(([k, v]) => equal(v, remote[k as keyof Fields]))) {
-    await writeJson(client, path, op.patch, remote.version);
+    await writeJson(client, path, { data: op.patch, version: remote.version });
   }
   return { item: await readItem(client, op.key) };
 };

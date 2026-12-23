@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { keySchema, recordSchema, type Item } from '@dopamindlabs/writer-pdf/library';
+import { keySchema, recordSchema, type Fields, type Item } from '@dopamindlabs/writer-pdf/library';
 
 export interface Permissions {
   library: boolean;
@@ -205,19 +205,30 @@ export const newItemKey = () => {
   const alphabet = '23456789ABCDEFGHIJKLMNPQRSTUVWXYZ'.replace('I', '');
   return Array.from(crypto.getRandomValues(new Uint8Array(8)), (v) => alphabet.charAt(v % 32)).join('');
 };
-export const writeJson = (client: Client, path: string, data: unknown, version?: number) => {
+type WriteRequest =
+  | { readonly data: readonly Item[] | readonly Collection[]; readonly version?: never }
+  | { readonly data: Fields | Pick<Collection, 'name'>; readonly version: number };
+
+export const writeJson = (client: Client, path: string, { data, version }: WriteRequest) => {
   if (!client.permissions.write) throw new Error('Zotero write permission required');
   const headers = new Headers({ 'Content-Type': 'application/json' });
   if (version !== undefined) headers.set('If-Unmodified-Since-Version', String(version));
-  return client.request(path, { method: version === undefined ? 'POST' : 'PATCH', headers, body: JSON.stringify(data) });
+  return client.request(path, {
+    method: version === undefined ? 'POST' : 'PATCH',
+    headers,
+    body: JSON.stringify(data),
+  });
 };
 export const writeCollection = async (client: Client, name: string, existing?: Collection) => {
   const label = z.string().trim().min(1).max(255).parse(name);
   if (existing)
-    return writeJson(client, 'collections/' + keySchema.parse(existing.key), { name: label }, existing.version);
-  const response = await writeJson(client, 'collections', [
-    { key: newItemKey(), version: 0, name: label, parentCollection: false },
-  ]);
+    return writeJson(client, 'collections/' + keySchema.parse(existing.key), {
+      data: { name: label },
+      version: existing.version,
+    });
+  const response = await writeJson(client, 'collections', {
+    data: [{ key: newItemKey(), version: 0, name: label, parentCollection: false }],
+  });
   return z.object({ successful: z.object({ '0': z.object({ data: collection }) }) }).parse(await response.json())
     .successful['0'].data;
 };

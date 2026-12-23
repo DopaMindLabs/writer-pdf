@@ -152,12 +152,12 @@ export const uploadPdf = async (client: Client, file: File, plan: UploadPlan) =>
   if (saved.md5 !== plan.md5) throw new Error('Zotero upload could not be verified');
   return saved;
 };
-export const createReference = async (
-  client: Client,
-  type: 'book' | 'journalArticle' | 'bookSection' | 'document',
-  fields: Fields,
-  key = newItemKey(),
-) => {
+interface ReferenceDraft {
+  readonly type: 'book' | 'journalArticle' | 'bookSection' | 'document';
+  readonly fields: Fields;
+  readonly key?: string;
+}
+export const createReference = async (client: Client, { type, fields, key = newItemKey() }: ReferenceDraft) => {
   try {
     const current = await readItem(client, key);
     if (current.itemType !== type || current.title !== fields.title || current.deleted)

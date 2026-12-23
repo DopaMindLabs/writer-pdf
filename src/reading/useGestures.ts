@@ -9,7 +9,13 @@ interface Tap {
   count: number;
   hold?: number;
 }
-const gesture = (tools: Marking, move: (direction: number) => void, action: PenAction, left: boolean) => {
+interface Gesture {
+  readonly tools: Marking;
+  readonly move: (direction: number) => void;
+  readonly action: PenAction;
+  readonly left: boolean;
+}
+const gesture = ({ tools, move, action, left }: Gesture) => {
   switch (action) {
     case 'undo':
       tools.undo();
@@ -80,7 +86,7 @@ const touch = (element: HTMLElement, p: PenPreferences, act: (action: PenAction,
 };
 export const useGestures = (p: PenPreferences, tools: Marking, move: (direction: number) => void) => {
   const act = useEffectEvent((action: PenAction, left: boolean) => {
-    gesture(tools, move, action, left);
+    gesture({ tools, move, action, left });
   });
   const ref = tools.containerRef;
   useEffect(() => {

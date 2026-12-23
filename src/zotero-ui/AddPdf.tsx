@@ -43,7 +43,7 @@ const useUpload = (props: Props, { parent, choose, title, plan, remember }: Draf
     );
     if (duplicate) throw new Error('Already linked to ' + duplicate.title + '. Open or restore that paper.');
     if (!draft.parentItem) {
-      const ref = await createReference(client, 'journalArticle', { title }, key);
+      const ref = await createReference(client, { type: 'journalArticle', fields: { title }, key });
       draft = { ...draft, parentItem: ref.key };
       choose(ref);
     }

@@ -28,7 +28,9 @@ test('a PDF download never forwards account credentials or persists a signed url
     },
   });
   assert.equal(await file.text(), '%PDF-test');
-  await assert.rejects(fetchPdf({ ...client, request: async () => new Response('https://other.invalid/file') }, source));
+  await assert.rejects(
+    fetchPdf({ ...client, request: async () => new Response('https://other.invalid/file') }, source),
+  );
   await assert.rejects(fetchPdf(client, { ...source, account: '8' }));
   const paper = await openAttachment(
     {
@@ -78,5 +80,8 @@ test('a lost reference creation response reuses the same parent on retry', async
       return Response.json({ data: posted });
     },
   };
-  assert.deepEqual(await createReference(retry, posted.itemType, { title: posted.title }, key), posted);
+  assert.deepEqual(
+    await createReference(retry, { type: posted.itemType, fields: { title: posted.title }, key }),
+    posted,
+  );
 });
