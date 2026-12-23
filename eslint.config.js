@@ -3,6 +3,7 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
+import { componentRule } from './scripts/component-rule.mjs';
 
 export default tseslint.config(
   {
@@ -28,6 +29,12 @@ export default tseslint.config(
     ],
   },
 
+  { linterOptions: { noInlineConfig: true } },
+  {
+    files: ['src/**/*.tsx', '.storybook/**/*.tsx'],
+    plugins: { writer: { rules: { 'one-component': componentRule } } },
+    rules: { 'writer/one-component': 'error' },
+  },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
@@ -51,7 +58,7 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/ban-ts-comment': [
         'error',
-        { 'ts-expect-error': 'allow-with-description', 'ts-ignore': true, 'ts-nocheck': true },
+        { 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true },
       ],
       'prefer-const': 'error',
       'no-var': 'error',
@@ -96,7 +103,7 @@ export default tseslint.config(
         'error',
         { max: 60, skipBlankLines: true, skipComments: true, IIFEs: true },
       ],
-      'max-params': ['error', 4],
+      'max-params': ['error', 3],
       'max-depth': ['error', 4],
     },
   },
