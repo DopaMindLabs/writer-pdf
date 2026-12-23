@@ -10,6 +10,7 @@ interface PdfDocumentViewProps {
   onLoadSuccess: (numPages: number) => void;
   onLoadError: () => void;
   children: ReactNode;
+  password?:string;
 }
 
 /**
@@ -24,7 +25,7 @@ export const PdfDocumentView = ({
   file,
   onLoadSuccess,
   onLoadError,
-  children,
+  children,password,
 }: PdfDocumentViewProps) => {
   const [loadedFile, setLoadedFile] = useState<{ data: Uint8Array } | null>(
     null,
@@ -44,6 +45,7 @@ export const PdfDocumentView = ({
   return (
     <Document
       file={file}
+      onPassword={(provide,reason)=>{if(password&&reason===1)provide(password);else handleLoadError();}}
       suspense={false}
       loading={null}
       error={null}

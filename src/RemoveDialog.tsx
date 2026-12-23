@@ -1,18 +1,50 @@
-import type { RefObject } from 'react';
-interface DialogProps {
-  dialog: RefObject<HTMLDialogElement | null>;
-  name?: string;
-  remove: () => void;
-}
-export const RemoveDialog = ({ dialog, name, remove }: DialogProps) => (
-  <dialog ref={dialog} aria-labelledby="remove-title">
-    <h2 id="remove-title">Remove {name}?</h2>
-    <p>This deletes the local copy and its highlights. The original file stays on disk.</p>
-    <form method="dialog">
-      <button>Cancel</button>
-      <button className="accent" onClick={remove}>
-        Remove PDF
-      </button>
-    </form>
-  </dialog>
-);
+import { useEffect, useRef, useState } from 'react';
+import { restorePaper } from '@dopamindlabs/writer-pdf/library';
+import { changePaper, type Book } from './library';
+import { UndoNotice } from '@/ui/UndoNotice';
+export const Undo = ({ books, dismiss }: { books: Book[]; dismiss: () => void }) => {
+  const [hover, pause] = useState(false);
+  const [focus, hold] = useState(false);
+  const remaining = useRef(10000);
+  useEffect(() => {
+    if (hover || focus) return;
+    const start = Date.now();
+    const timer = setTimeout(dismiss, remaining.current);
+    return () => {
+      clearTimeout(timer);
+      remaining.current -= Date.now() - start;
+    };
+  }, [hover, focus, dismiss]);
+  const undo = async () => {
+    for (const b of books) await changePaper(b.paper.id, restorePaper);
+    dismiss();
+  };
+  return (
+    <div
+      className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2"
+      onPointerEnter={() => {
+        pause(true);
+      }}
+      onPointerLeave={() => {
+        pause(false);
+      }}
+      onBlur={() => {
+        hold(false);
+      }}
+      onFocus={() => {
+        hold(true);
+      }}
+    >
+      <UndoNotice
+        message={
+          books.some((b) => b.paper.source.kind === 'zotero')
+            ? 'Removed here. Zotero keeps the original.'
+            : 'Moved to Recently removed'
+        }
+        onUndo={() => {
+          void undo();
+        }}
+      />
+    </div>
+  );
+};

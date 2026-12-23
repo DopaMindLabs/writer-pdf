@@ -4,7 +4,7 @@ What the standalone PDF app does, screen by screen. Use it next to the [design g
 
 - **Covers:** the PDF app on its own, on computers, tablets and phones.
 - **Leaves out:** the PDF viewer inside Writer. It shares the package in this repository but has its own library and controls.
-- **State:** first design, 22 December 2026. Zotero added on 23 December. Not reviewed yet, and nothing below is built except where section 3 says so.
+- **Design reference** from 22 December 2026, with Zotero added on 23 December. Use these screens for visual guidance. See `docs/zotero-functional-spec.md` for the shared Writer and Writer PDF flows.
 - **Screen names** are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks anything the screens don't settle. Change or strike it before building.
 

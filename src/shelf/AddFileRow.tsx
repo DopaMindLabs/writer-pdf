@@ -8,14 +8,14 @@ import type { PdfToAdd, ReadyState } from './shelf.types';
 
 export interface AddFileRowProps {
   file: PdfToAdd;
-  /** Enter a password, or add a second copy, depending on what is in the way. */
+  /** Enter a password, or open the existing paper, depending on what is in the way. */
   onFix: () => void;
   onLeaveOut: () => void;
 }
 
 const PROBLEM: Record<Exclude<ReadyState, 'ready'>, { note: string; fix: string }> = {
   password: { note: 'Needs a password', fix: 'Enter password' },
-  duplicate: { note: 'Already in your library', fix: 'Add a second copy' },
+  duplicate: { note: 'Already in your library', fix: 'Open existing' },
 };
 
 export const AddFileRow = ({ file, onFix, onLeaveOut }: AddFileRowProps) => {

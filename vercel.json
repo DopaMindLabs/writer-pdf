@@ -1,16 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "vite",
-      "installCommand": "npm ci",
-      "buildCommand": "npm run build",
-      "devCommand": "npm run build && vite preview --port $PORT --strictPort --bypass-lock",
-      "outputDirectory": "dist"
-    }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": { "service": "app" } }
-  ]
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers":[{"source":"/(.*)","headers":[
+    {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://api.zotero.org https://zoterofilestorage.s3.amazonaws.com https://files.zotero.net https://files.zotero.org; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"},
+    {"key":"Referrer-Policy","value":"no-referrer"},
+    {"key":"X-Content-Type-Options","value":"nosniff"}
+  ]}]
 }

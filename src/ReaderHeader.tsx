@@ -1,34 +1,62 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
-import type { Book } from './library';
-interface HeaderProps {
-  book: Book;
-  page: number;
-  zoom: number;
-  go: (page: number) => void;
-  setZoom: (zoom: number) => void;
-  close: () => void;
+import type { useFocus } from '@/reading/useFocus';
+import { FocusStart } from '@/reading/FocusStart';
+import { FocusBar } from '@/reading/FocusBar';
+import { FocusEnd } from '@/reading/FocusEnd';
+import { ReaderTopBar, type ReaderTopBarProps } from '@/reading/ReaderTopBar';
+import { editBook } from './library';
+import type { Options } from '@/settings/preferences';
+
+interface Props extends Options, ReaderTopBarProps {
+  id: string;
+  focus: ReturnType<typeof useFocus>;
 }
-export const ReaderHeader = ({ book, page, zoom, go, setZoom, close }: HeaderProps) => (
-  <header>
-    <button aria-label="Back to library" onClick={close}>
-      <ArrowLeft />
-    </button>
-    <strong>{book.name}</strong>
-    <button aria-label="Previous page" disabled={page === 1} onClick={() => { go(page - 1); }}>
-      <ChevronLeft />
-    </button>
-    <span>
-      {page} / {book.pages}
-    </span>
-    <button aria-label="Next page" disabled={page === book.pages} onClick={() => { go(page + 1); }}>
-      <ChevronRight />
-    </button>
-    <button aria-label="Zoom out" disabled={zoom <= 50} onClick={() => { setZoom(zoom - 10); }}>
-      <Minus />
-    </button>
-    <span>{zoom}%</span>
-    <button aria-label="Zoom in" disabled={zoom >= 250} onClick={() => { setZoom(zoom + 10); }}>
-      <Plus />
-    </button>
-  </header>
-);
+export const ReaderHeader = ({ focus: f, prefs, setPrefs, id, ...props }: Props) => {
+  const minutes = Number(prefs.focus.minutes) || undefined;
+  const save = () => {
+    const line = [f.question, f.found, f.nextStart].filter(Boolean).join('\n');
+    if (line) void editBook(id, (b) => ({ ...b, privateNote: b.privateNote + '\n' + line }));
+    f.stop();
+    f.note('');
+    f.remember('');
+  };
+  if (f.phase === 'off')
+    return <ReaderTopBar {...props} actions={prefs.buttons.topRight.filter((t) => t.shown).map((t) => t.id)} />;
+  if (f.phase === 'active' && (!minutes || f.time < minutes))
+    return (
+      <FocusBar
+        question={prefs.focus.askQuestion ? f.question : ''}
+        minutesUsed={f.time}
+        minutes={prefs.focus.showTime ? minutes : undefined}
+        onLeave={() => {
+          f.set('end');
+        }}
+      />
+    );
+  return (
+    <div className="absolute inset-0 z-30 grid place-items-center overflow-auto bg-desk/80">
+      {f.phase === 'start' ? (
+        <FocusStart
+          value={prefs.focus}
+          onChange={(focus) => {
+            setPrefs({ ...prefs, focus });
+          }}
+          question={f.question}
+          onQuestionChange={f.ask}
+          onCancel={f.stop}
+          onStart={f.start}
+        />
+      ) : (
+        <FocusEnd
+          minutes={f.time}
+          found={f.found}
+          nextStart={f.nextStart}
+          onFoundChange={f.note}
+          onNextStartChange={f.remember}
+          onMoreTime={f.start}
+          onStop={save}
+          onBreak={save}
+        />
+      )}
+    </div>
+  );
+};
