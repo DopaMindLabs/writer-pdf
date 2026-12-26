@@ -1,4 +1,5 @@
 @import '@dopamindlabs/writer-ui/tailwind.css';
+@import './type.css';
 
 @theme inline {
   --color-track: var(--track);
@@ -20,7 +21,7 @@
   --color-page-ink: var(--page-ink);
   --color-page-ink-inverse: var(--page-ink-inverse);
   --color-cover-line: var(--cover-line);
-  --color-cover-navy: var(--cover-navy);
+  --color-cover-blue: var(--cover-blue);
   --color-cover-green: var(--cover-green);
   --shadow-popover: var(--shadow-overlay-popover);
 }

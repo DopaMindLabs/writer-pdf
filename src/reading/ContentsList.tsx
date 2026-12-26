@@ -10,7 +10,7 @@ export interface ContentsListProps {
 }
 
 const ROW =
-  'flex min-h-8 w-full cursor-pointer items-center gap-3 pr-5 text-left text-[13px] leading-[18px] hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink';
+  'flex min-h-8 w-full cursor-pointer items-center gap-3 pr-5 text-left text-control hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink';
 
 export const ContentsList = ({ entries, page, onOpen }: ContentsListProps) => {
   const current = entries.findLast((entry) => entry.page <= page);
@@ -24,7 +24,7 @@ export const ContentsList = ({ entries, page, onOpen }: ContentsListProps) => {
               ROW,
               entry.level ? 'pl-9' : 'pl-5',
               entry === current
-                ? 'bg-paper-2 font-medium text-ink shadow-[inset_2px_0_var(--ink)]'
+                ? 'bg-rule-s font-medium text-ink shadow-[inset_2px_0_var(--ink)]'
                 : entry.level
                   ? 'text-ink-2'
                   : 'text-ink',
@@ -34,7 +34,7 @@ export const ContentsList = ({ entries, page, onOpen }: ContentsListProps) => {
             }}
           >
             <span className="flex-1">{entry.title}</span>
-            <span className="text-xs font-normal text-ink-3">{entry.page}</span>
+            <span className="text-caption font-normal text-ink-3">{entry.page}</span>
           </ButtonBase>
         </li>
       ))}

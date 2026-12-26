@@ -21,7 +21,7 @@ export const FocusEnd = (props: FocusEndProps) => {
       aria-labelledby={id}
       className="flex w-120 max-w-full flex-col gap-4.5 border border-rule bg-paper px-7 pt-6.5 pb-6 shadow-popover"
     >
-      <h2 id={id} className="font-serif text-[22px] leading-7 text-ink">
+      <h2 id={id} className="title-dialog text-ink">
         {`${String(props.minutes)} minutes done`}
       </h2>
       <TextField

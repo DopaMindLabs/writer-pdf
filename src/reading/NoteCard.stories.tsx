@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { Held } from '@/stories/Held';
 import { DEFAULT_COLOUR_NAMES } from '@/ui/highlightColour';
-import { NoteCard } from './NoteCard';
+import { NoteCard, type NoteKind } from './NoteCard';
 
 const meta = {
   title: 'Reading/Note',
@@ -41,3 +41,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Written: Story = {};
 export const Empty: Story = { args: { note: '' } };
+
+export const OnAZoteroPaper: Story = {
+  render: (args) => (
+    <Held<NoteKind> initial="comment">
+      {(kind, onKindChange) => <NoteCard {...args} {...{ kind, onKindChange }} />}
+    </Held>
+  ),
+};

@@ -18,7 +18,7 @@ export const ShortcutKeys = ({ action, keys, onEdit }: ShortcutKeysProps) => (
     {keys.map((key) => (
       <Kbd
         key={key}
-        className="h-6 min-w-6 border border-rule px-1.5 text-center font-sans text-xs leading-6 text-ink"
+        className="h-6 min-w-6 border border-rule px-1.5 text-center text-caption leading-6 text-ink"
         keys={key}
       />
     ))}

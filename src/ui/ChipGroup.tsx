@@ -25,7 +25,7 @@ export const ChipGroup = <Value extends string>({
         key={choice.value}
         active={choice.value === value}
         className={cn(
-          'cursor-pointer px-3 whitespace-nowrap',
+          'cursor-pointer px-3 tracking-normal whitespace-nowrap',
           size === 'touch' ? 'h-11 flex-1' : 'h-7',
           FOCUS_RING,
         )}

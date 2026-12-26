@@ -15,7 +15,7 @@ export const SearchField = ({ label, value, onChange, size = 'compact' }: Search
     placeholder="Search"
     value={value}
     className={cn(
-      'border bg-paper pl-2.5 [&_input]:min-w-0 [&_input]:text-[13px] [&_input]:placeholder:text-ink-3 [&_svg]:stroke-[1.5]',
+      'border bg-paper pl-2.5 [&_input]:min-w-0 [&_input]:text-control [&_input]:placeholder:text-ink-3 [&_svg]:stroke-[1.5]',
       size === 'touch' ? 'h-11 [&_button]:size-11' : 'h-8 [&_button]:size-7',
       value && 'border-ink',
     )}

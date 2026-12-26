@@ -48,7 +48,7 @@ export const BookCell = ({
       {tools && <div className="absolute top-11 right-0 z-10">{tools}</div>}
       {b.paper.source.kind === 'zotero' && (
         <ButtonBase
-          className="text-xs underline"
+          className="text-caption underline"
           onClick={() => {
             state.inspect(id);
           }}

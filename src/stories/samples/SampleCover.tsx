@@ -6,7 +6,7 @@ export interface SampleCoverProps {
   kind: 'article' | 'columns' | 'plain' | 'form' | 'slides' | 'scan';
   /** Lines of the title. */
   title: readonly string[];
-  colour?: 'navy' | 'green';
+  colour?: 'blue' | 'green';
 }
 
 const drawings: Record<SampleCoverProps['kind'], ReactNode> = {
@@ -42,7 +42,7 @@ const drawings: Record<SampleCoverProps['kind'], ReactNode> = {
   ),
 };
 
-const COLOURS = { navy: 'bg-cover-navy', green: 'bg-cover-green' };
+const COLOURS = { blue: 'bg-cover-blue', green: 'bg-cover-green' };
 
 /** Stands in for the first page of a real PDF. */
 export const SampleCover = ({ kind, title, colour }: SampleCoverProps) => (

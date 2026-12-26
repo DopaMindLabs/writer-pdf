@@ -14,9 +14,9 @@ export const HighlightRow = ({ highlight, onOpen }: HighlightRowProps) => (
     onClick={onOpen}
   >
     <span className={cn('block border-l-3 pl-3', HIGHLIGHT_EDGE[highlight.colour])}>
-      <span className="block font-serif text-sm leading-5 text-ink">{highlight.text}</span>
+      <span className="block quote text-ink">{highlight.text}</span>
       {highlight.note ? (
-        <span className="mt-1.5 block text-[13px] leading-[19px] text-ink-2">{highlight.note}</span>
+        <span className="mt-1.5 block text-control text-ink-2">{highlight.note}</span>
       ) : null}
     </span>
   </ButtonBase>

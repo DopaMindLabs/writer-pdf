@@ -9,7 +9,11 @@ const meta = {
   args: { label: 'Show highlights', checked: true, onChange: fn() },
   render: (args) => (
     <Held initial={args.checked}>
-      {(checked, onChange) => <SwitchRow {...args} checked={checked} onChange={onChange} />}
+      {(checked, onChange) => (
+        <div className="w-60 text-control">
+          <SwitchRow {...args} checked={checked} onChange={onChange} />
+        </div>
+      )}
     </Held>
   ),
 } satisfies Meta<typeof SwitchRow>;

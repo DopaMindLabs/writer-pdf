@@ -24,14 +24,17 @@ export const ReadingLook = (props: ReadingLookProps) => {
       className="flex w-82 flex-col gap-4 border border-rule bg-paper px-5 pt-3 pb-3.5 shadow-popover"
     >
       <div className="-mr-2.5 flex items-center justify-between">
-        <h2 id={id} className="font-serif text-[17px] text-ink">
+        <h2 id={id} className="title-window text-ink">
           Reading look
         </h2>
         <IconButton label="Close" icon="close" onClick={props.onClose} />
       </div>
-      <PageColourPicker value={value.pageColour} onChange={set('pageColour')} />
       <div>
-        <p className="mb-2 text-xs text-ink-3">Move through pages by</p>
+        <p className="mb-2 text-caption text-ink-3">Page colour</p>
+        <PageColourPicker value={value.pageColour} onChange={set('pageColour')} />
+      </div>
+      <div>
+        <p className="mb-2 text-caption text-ink-3">Move through pages by</p>
         <ChipGroup
           label="Move through pages by"
           choices={PAGE_MOVEMENT}
@@ -39,7 +42,7 @@ export const ReadingLook = (props: ReadingLookProps) => {
           onChange={set('movement')}
         />
       </div>
-      <div className="text-[13px]">
+      <div className="text-control">
         <SwitchRow
           label="Trim wide margins"
           checked={value.trimMargins}

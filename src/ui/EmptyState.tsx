@@ -19,7 +19,7 @@ export const EmptyState = ({ title, picture, actions, drop = 'none' }: EmptyStat
     )}
   >
     {picture}
-    <h1 className="mt-7 font-serif text-[26px] leading-9 text-ink">{title}</h1>
+    <h1 className="mt-7 title-empty text-ink">{title}</h1>
     {actions ? <div className="mt-5 flex flex-wrap justify-center gap-2.5">{actions}</div> : null}
   </div>
 );

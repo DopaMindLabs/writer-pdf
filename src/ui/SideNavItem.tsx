@@ -14,7 +14,7 @@ export const SideNavItem = ({ icon, label, count, current, onSelect }: SideNavIt
   <ButtonBase
     aria-current={current ? 'page' : undefined}
     className={cn(
-      'flex w-full cursor-pointer items-center gap-2.5 px-5 py-1.5 text-left text-[13px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink',
+      'flex w-full cursor-pointer items-center gap-2.5 px-5 py-1.5 text-left text-control focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink',
       current
         ? 'bg-paper font-medium text-ink shadow-[inset_1px_0_var(--ink)]'
         : 'text-ink-2 hover:text-ink',
@@ -23,6 +23,8 @@ export const SideNavItem = ({ icon, label, count, current, onSelect }: SideNavIt
   >
     <Icon icon={icon} size={14} strokeWidth={1.5} className="shrink-0" />
     <span className="min-w-0 flex-1 truncate">{label}</span>
-    {count === undefined ? null : <span className="text-xs font-normal text-ink-3">{count}</span>}
+    {count === undefined ? null : (
+      <span className="text-caption font-normal text-ink-3">{count}</span>
+    )}
   </ButtonBase>
 );

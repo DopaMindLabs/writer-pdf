@@ -20,9 +20,7 @@ export const FocusBar = ({ question, minutesUsed, minutes, onLeave }: FocusBarPr
         className="absolute inset-x-0 top-0 h-[3px] w-full appearance-none bg-transparent [&::-moz-progress-bar]:bg-ink [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-ink"
       />
     ) : null}
-    <h1 className="min-w-0 flex-1 truncate pl-7 text-center font-serif text-[15px] text-ink">
-      {question}
-    </h1>
+    <h1 className="min-w-0 flex-1 truncate pl-7 text-center title-pdf text-ink">{question}</h1>
     <IconButton label="Leave focus" icon="close" onClick={onLeave} />
   </header>
 );

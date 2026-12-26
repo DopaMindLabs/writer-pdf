@@ -1,0 +1,56 @@
+/* Line heights of the shared text styles on the PDF app's screens. A `leading-` class still wins. */
+@layer components {
+  .text-caption {
+    line-height: 16px;
+  }
+  .text-control {
+    line-height: 18px;
+  }
+  .text-field {
+    line-height: 20px;
+  }
+}
+
+/* Titles, and words taken from a PDF. The names don't start with `text-`,
+   because `cn` takes a `text-` name it doesn't know for a colour. */
+@utility title-empty {
+  font-family: --theme(--font-serif);
+  font-size: 26px;
+  line-height: 34px;
+  letter-spacing: -0.2px;
+}
+@utility title-page {
+  font-family: --theme(--font-serif);
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.2px;
+}
+@utility title-dialog {
+  font-family: --theme(--font-serif);
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+}
+@utility title-message {
+  font-family: --theme(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+@utility title-window {
+  font-family: --theme(--font-serif);
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+@utility title-pdf {
+  font-family: --theme(--font-serif);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.2px;
+}
+@utility quote {
+  font-family: --theme(--font-serif);
+  font-size: 14px;
+  line-height: 20px;
+}

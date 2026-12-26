@@ -31,7 +31,7 @@ export const PageColourPicker = ({ value, onChange }: PageColourPickerProps) => 
           <span
             aria-hidden="true"
             className={cn(
-              'block h-14 text-center font-serif text-[22px] leading-14',
+              'title-dialog block h-14 text-center leading-14',
               page.look,
               chosen ? 'outline-2 outline-offset-2 outline-ink' : 'outline outline-rule',
             )}
@@ -39,7 +39,10 @@ export const PageColourPicker = ({ value, onChange }: PageColourPickerProps) => 
             Aa
           </span>
           <span
-            className={cn('mt-2 block text-xs', chosen ? 'font-medium text-ink' : 'text-ink-3')}
+            className={cn(
+              'mt-2 block text-caption',
+              chosen ? 'font-medium text-ink' : 'text-ink-3',
+            )}
           >
             {page.name}
           </span>

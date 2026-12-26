@@ -22,7 +22,7 @@ export const SettingsSide = (props: SettingsSideProps) => (
   >
     <div className="flex items-center gap-1 pt-4.5 pr-5 pb-4 pl-3">
       <IconButton label="Back to library" icon="returnToLibrary" onClick={props.onBack} />
-      <p className="font-serif text-2xl leading-8 text-ink">Settings</p>
+      <p className="title-page text-ink">Settings</p>
     </div>
     <div className="px-5 pb-4">
       <SearchField label="Search settings" value={props.query} onChange={props.onSearch} />
@@ -45,6 +45,6 @@ export const SettingsSide = (props: SettingsSideProps) => (
       </div>
     ))}
     <span className="flex-1" />
-    <p className="px-5 py-4 text-xs text-ink-3">{`Version ${props.version}`}</p>
+    <p className="px-5 py-4 text-caption text-ink-3">{`Version ${props.version}`}</p>
   </nav>
 );

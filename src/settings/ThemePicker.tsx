@@ -38,7 +38,10 @@ export const ThemePicker = ({ value, onChange }: ThemePickerProps) => (
             <ThemePicture theme={theme.value} />
           </span>
           <span
-            className={cn('mt-2 block text-xs', chosen ? 'font-medium text-ink' : 'text-ink-3')}
+            className={cn(
+              'mt-2 block text-caption',
+              chosen ? 'font-medium text-ink' : 'text-ink-3',
+            )}
           >
             {theme.name}
           </span>

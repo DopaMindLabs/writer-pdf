@@ -13,7 +13,14 @@ export interface ReaderTopBarProps {
   onAction: (action: ReaderAction) => void;
 }
 
-export const ReaderTopBar = ({ title, open, bookmarked, onBack, onAction, actions }: ReaderTopBarProps) => {
+export const ReaderTopBar = ({
+  title,
+  open,
+  bookmarked,
+  onBack,
+  onAction,
+  actions,
+}: ReaderTopBarProps) => {
   const pressed = (id: ReaderAction) => {
     if (id === 'bookmark') return Boolean(bookmarked);
     return isReaderPanel(id) ? id === open : undefined;
@@ -29,7 +36,7 @@ export const ReaderTopBar = ({ title, open, bookmarked, onBack, onAction, action
           onAction('contents');
         }}
       />
-      <h1 className="ml-1.5 min-w-0 flex-1 truncate font-serif text-[15px] text-ink">{title}</h1>
+      <h1 className="ml-1.5 min-w-0 flex-1 truncate title-pdf text-ink">{title}</h1>
       {READER_ACTIONS.map((group, index) => (
         <Fragment key={group.map((action) => action.id).join()}>
           {index ? <ToolbarDivider /> : null}

@@ -8,15 +8,15 @@
     <style>
       .tk {
         --warn: #e65c00;
-        --err: #a11808;
+        --err: #e11d2e;
+        --errt: #a60321;
         --ok: #1b9a52;
         --okt: #17695a;
       }
       .tk.dark {
         --warn: #f4b41a;
-        --err: #ff9c8c;
-        --ok: #4cc27f;
-        --okt: #7fd6a6;
+        --errt: #f5f5f5;
+        --okt: #f5f5f5;
       }
       .tk.hcl {
         --paper-2: #fff;
@@ -26,9 +26,7 @@
         --rule: #000;
         --rule-s: #1a1a1a;
         --desk: #fff;
-        --warn: #000;
-        --err: #000;
-        --ok: #000;
+        --errt: #000;
         --okt: #000;
       }
       .tk.hcd {
@@ -40,10 +38,16 @@
         --rule: #fff;
         --rule-s: #e5e5e5;
         --desk: #000;
-        --warn: #fff;
-        --err: #fff;
-        --ok: #fff;
+        --errt: #fff;
         --okt: #fff;
+      }
+      .tk.hcl .pg {
+        --y: #f4b41a;
+        --p: #ff8fab;
+        --b: #7db8f5;
+        --g: #8fd07a;
+        --v: #c29fe6;
+        --pi: #000;
       }
       .st {
         display: inline-flex;
@@ -67,6 +71,9 @@
         color: var(--warn);
       }
       .st.err {
+        color: var(--errt);
+      }
+      .st.err svg {
         color: var(--err);
       }
       .st.ok {
@@ -79,7 +86,7 @@
         opacity: 0.45;
       }
       .pg mark.o {
-        background: #ffe0c2;
+        background: #ffebd6;
       }
       .foc {
         outline: 2px solid var(--ink);
@@ -354,7 +361,7 @@
                     x="12"
                     y="22.0"
                     font-size="9"
-                    fill="#1c1c1c"
+                    fill="#111"
                     text-anchor="start"
                     font-weight="500"
                     font-family="'Source Serif 4',serif"
@@ -365,7 +372,7 @@
                     x="12"
                     y="32.4"
                     font-size="9"
-                    fill="#1c1c1c"
+                    fill="#111"
                     text-anchor="start"
                     font-weight="500"
                     font-family="'Source Serif 4',serif"
@@ -434,7 +441,7 @@
                 <span class="cap" style="width: 52px; flex-shrink: 0; line-height: 24px">
                   Page 5
                 </span>
-                <span style="flex: 1; border-left: 3px solid #6f9fd8; padding-left: 16px">
+                <span style="flex: 1; border-left: 3px solid #7db8f5; padding-left: 16px">
                   <span
                     style="
                       display: block;
@@ -463,7 +470,7 @@
                 <span class="cap" style="width: 52px; flex-shrink: 0; line-height: 24px">
                   Page 7
                 </span>
-                <span style="flex: 1; border-left: 3px solid #d9849b; padding-left: 16px">
+                <span style="flex: 1; border-left: 3px solid #ff8fab; padding-left: 16px">
                   <span
                     style="
                       display: block;
@@ -503,7 +510,7 @@
                     x="12"
                     y="30.0"
                     font-size="11"
-                    fill="#1c1c1c"
+                    fill="#111"
                     text-anchor="start"
                     font-weight="500"
                     font-family="'Source Serif 4',serif"
@@ -514,7 +521,7 @@
                     x="12"
                     y="42.8"
                     font-size="11"
-                    fill="#1c1c1c"
+                    fill="#111"
                     text-anchor="start"
                     font-weight="500"
                     font-family="'Source Serif 4',serif"
@@ -551,7 +558,7 @@
                 <span class="cap" style="width: 52px; flex-shrink: 0; line-height: 24px">
                   Page 12
                 </span>
-                <span style="flex: 1; border-left: 3px solid #dcc02c; padding-left: 16px">
+                <span style="flex: 1; border-left: 3px solid #f4b41a; padding-left: 16px">
                   <span
                     style="
                       display: block;
@@ -577,7 +584,7 @@
                 <span class="cap" style="width: 52px; flex-shrink: 0; line-height: 24px">
                   Page 12
                 </span>
-                <span style="flex: 1; border-left: 3px solid #6f9fd8; padding-left: 16px">
+                <span style="flex: 1; border-left: 3px solid #7db8f5; padding-left: 16px">
                   <span
                     style="
                       display: block;
@@ -607,7 +614,7 @@
                 <span class="cap" style="width: 52px; flex-shrink: 0; line-height: 24px">
                   Page 13
                 </span>
-                <span style="flex: 1; border-left: 3px solid #a482c8; padding-left: 16px">
+                <span style="flex: 1; border-left: 3px solid #c29fe6; padding-left: 16px">
                   <span
                     style="
                       display: block;

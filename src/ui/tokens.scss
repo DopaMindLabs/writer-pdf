@@ -15,11 +15,10 @@ svg[data-theme='light'] {
   @each $name in 'yellow', 'blue', 'green', 'pink', 'ash' {
     --swatch-#{$name}: #{map.get(ui.$light, 'hl-#{$name}')};
   }
-  --edge-yellow: #dcb93a;
-  --edge-blue: #6f9fd8;
-  --edge-green: #7fb573;
-  --edge-pink: #dd7d98;
-  --edge-ash: #a583cc;
+  /* The stronger step of each highlight, for thin lines and marks. */
+  @each $name in 'yellow', 'blue', 'green', 'pink', 'ash' {
+    --edge-#{$name}: #{map.get(ui.$strong-highlights, 'hl-#{$name}')};
+  }
   --page-white: #{map.get(ui.$light, paper)};
   --page-cream: #fbf6ea;
   --page-grey: #ececec;
@@ -27,12 +26,11 @@ svg[data-theme='light'] {
   --page-ink: #{map.get(ui.$light, ink)};
   --page-ink-inverse: #{map.get(ui.$dark, ink)};
   --cover-line: #cfcfcf;
-  --cover-navy: #27405c;
-  --cover-green: #2f5d50;
+  --cover-blue: #{ui.$deep-blue};
+  --cover-green: #{ui.$viridis};
 }
 
 [data-theme='dark'] {
-  --ink-3: #9a9a9a;
   --track: #{map.get(ui.$dark, rule)};
   --desk: #0a0a0a;
 }
@@ -45,13 +43,4 @@ svg[data-theme='light'] {
 [data-theme='hc-dark'] {
   --track: #595959;
   --desk: #{map.get(ui.$hc-dark, paper)};
-}
-
-[data-theme='dark'],
-[data-theme='hc-dark'] {
-  --hl-yellow: #4a4318;
-  --hl-blue: #1d3449;
-  --hl-green: #23381e;
-  --hl-pink: #4d2a34;
-  --hl-ash: #3b2d4b;
 }

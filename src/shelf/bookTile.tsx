@@ -9,6 +9,8 @@ export const tile = (b: Book) => ({
   picture: b.scan?.cover ? (
     <img className="size-full object-cover object-top" src={b.scan.cover} alt="" />
   ) : (
-    <span className="block h-full bg-desk p-4 font-serif">{b.paper.source.kind === 'zotero' ? 'Zotero' : 'PDF'}</span>
+    <span className="block h-full bg-desk title-pdf p-4">
+      {b.paper.source.kind === 'zotero' ? 'Zotero' : 'PDF'}
+    </span>
   ),
 });

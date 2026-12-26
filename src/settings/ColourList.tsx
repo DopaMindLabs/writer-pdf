@@ -56,7 +56,7 @@ export const ColourList = ({ colours, onChange }: ColourListProps) => {
       </ul>
       {free ? (
         <ButtonBase
-          className={`flex h-13 cursor-pointer items-center gap-3.5 text-sm text-ink ${FOCUS_RING}`}
+          className={`flex h-13 cursor-pointer items-center gap-3.5 text-field text-ink ${FOCUS_RING}`}
           onClick={() => {
             onChange([...colours, { id: crypto.randomUUID(), colour: free, name: 'New colour' }]);
           }}

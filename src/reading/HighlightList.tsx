@@ -11,7 +11,7 @@ export const HighlightList = ({ highlights, onOpen }: HighlightListProps) => {
   const pages = [...new Set(highlights.map((highlight) => highlight.page))];
   return pages.map((page) => (
     <section key={page} className="pt-1.5">
-      <h3 className="px-5 py-1 text-xs text-ink-3">{`Page ${String(page)}`}</h3>
+      <h3 className="px-5 py-1 text-caption text-ink-3">{`Page ${String(page)}`}</h3>
       {highlights
         .filter((highlight) => highlight.page === page)
         .map((highlight) => (

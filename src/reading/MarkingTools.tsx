@@ -51,7 +51,7 @@ export const MarkingTools = (props: MarkingToolsProps) => {
         label={`Colour, ${colour.name}`}
         colour={colour.colour}
         size={size}
-        small
+        square="small"
         onClick={props.onColour}
       />
       <ToolbarDivider upright={row} />

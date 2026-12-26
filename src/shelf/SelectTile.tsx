@@ -30,9 +30,7 @@ export const SelectTile = ({ pdf, selected, onToggle }: SelectTileProps) => (
         {selected ? <Icon icon="complete" size={16} strokeWidth={1.5} /> : null}
       </span>
     </span>
-    <span className="mt-2.5 block font-serif text-[15px] leading-5 text-balance text-ink">
-      {pdf.title}
-    </span>
-    <span className="block text-xs text-ink-3">{readingStatus(pdf)}</span>
+    <span className="mt-2.5 block title-pdf text-balance text-ink">{pdf.title}</span>
+    <span className="block text-caption text-ink-3">{readingStatus(pdf)}</span>
   </ButtonBase>
 );

@@ -4,28 +4,38 @@ import { FOCUS_RING } from './focusRing';
 import type { HighlightColour } from './highlightColour';
 import type { ControlSize } from './ui.types';
 
+/** `small` sits beside icons, `medium` in a row of colours, `large` in a filter. */
+type SquareSize = 'small' | 'medium' | 'large';
+
 export interface SwatchProps {
   label: string;
   colour: HighlightColour;
   pressed?: boolean;
   size?: ControlSize;
-  /** A smaller square, to sit beside icons in a toolbar. */
-  small?: boolean;
+  square?: SquareSize;
   onClick: () => void;
 }
 
-const squareSize = (size: ControlSize, small?: boolean) => {
-  if (size === 'touch') return small ? 'size-11 border-[11px]' : 'size-11 border-8';
-  return small ? 'size-7 border-[6px]' : 'size-7 border-4';
+/* The space around each square makes up the size of an icon button, and it can be pressed too. */
+const SQUARE: Record<ControlSize, Record<SquareSize, string>> = {
+  compact: {
+    small: 'm-1.5 size-4 after:-inset-1.75',
+    medium: 'm-1 size-5 after:-inset-1.25',
+    large: 'm-0.5 size-6 after:-inset-0.75',
+  },
+  touch: {
+    small: 'm-2.75 size-5.5 after:-inset-3',
+    medium: 'm-1.75 size-7.5 after:-inset-2',
+    large: 'm-1 size-9 after:-inset-1.25',
+  },
 };
 
-/** The square is small, the button around it is not. */
 export const Swatch = ({
   label,
   colour,
   pressed,
   size = 'compact',
-  small,
+  square = 'medium',
   onClick,
 }: SwatchProps) => (
   <WriterSwatch
@@ -34,9 +44,10 @@ export const Swatch = ({
     selected={pressed}
     onSelect={onClick}
     className={cn(
-      'cursor-pointer border-transparent bg-clip-padding inset-ring-1 inset-ring-ink/20',
-      squareSize(size, small),
+      "relative cursor-pointer after:absolute after:content-['']",
+      SQUARE[size][square],
       FOCUS_RING,
+      'focus-visible:outline-offset-4',
     )}
   />
 );

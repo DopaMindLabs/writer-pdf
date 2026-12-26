@@ -22,7 +22,7 @@ export const BookDetails = ({
   return (
     <aside className="controls details">
       <Button className="my-1 mr-1.5" onClick={close}>Close details</Button>
-      <h2 className="font-serif text-xl">{book.paper.title}</h2>
+      <h2 className="title-window text-ink">{book.paper.title}</h2>
       {book.paper.state === 'archived' && (
         <Button
           className="my-1 mr-1.5"

@@ -28,5 +28,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Filled: Story = {};
 export const Empty: Story = {
-  args: { annotations: [], emptySlot: <p className="text-[13px] text-ink-2">No highlights yet</p> },
+  args: {
+    annotations: [],
+    emptySlot: <p className="px-5 py-2 text-control text-ink-2">No highlights yet</p>,
+  },
 };

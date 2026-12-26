@@ -37,7 +37,7 @@ export const LibrarySide = (props: LibrarySideProps) => {
       aria-label="Library"
       className="flex w-56 shrink-0 flex-col border-r border-rule bg-paper-2"
     >
-      <p className="px-5 pt-5 pb-4.5 font-serif text-2xl leading-7 text-ink">PDF</p>
+      <p className="px-5 pt-5 pb-4.5 title-page text-ink">PDF</p>
       <div className="flex flex-col gap-2 px-5 pb-5">
         <SearchField label="Search every PDF" value={query} onChange={actions.onSearch} />
         <Button kind="primary" icon="add" onClick={actions.onAdd}>

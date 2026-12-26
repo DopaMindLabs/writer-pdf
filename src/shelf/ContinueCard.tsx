@@ -17,9 +17,9 @@ export const ContinueCard = ({ title, place, disabled, onContinue }: ContinueCar
     onClick={onContinue}
   >
     <span className="min-w-0 flex-1">
-      <span className="block text-xs">Continue reading</span>
-      <span className="mt-0.5 mb-1 block truncate font-serif text-2xl leading-[30px]">{title}</span>
-      <span className="block truncate text-[13px] leading-[18px]">{place}</span>
+      <span className="block text-caption">Continue reading</span>
+      <span className="mt-0.5 mb-1 block truncate title-page">{title}</span>
+      <span className="block truncate text-control">{place}</span>
     </span>
     <Icon icon="forward" size={20} strokeWidth={1.5} className="shrink-0" />
   </ButtonBase>

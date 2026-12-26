@@ -31,7 +31,7 @@ export const AddSeveral = (props: AddSeveralProps) => {
       className="flex w-180 max-w-full flex-col border border-rule bg-paper shadow-popover"
     >
       <div className="flex items-center justify-between border-b border-rule py-3.5 pr-4 pl-5">
-        <h2 id={id} className="font-serif text-[17px] text-ink">
+        <h2 id={id} className="title-window text-ink">
           Add PDFs
         </h2>
         <IconButton label="Close" icon="close" onClick={props.onCancel} />
@@ -52,7 +52,7 @@ export const AddSeveral = (props: AddSeveralProps) => {
       </ul>
       <div className="mx-5 flex flex-wrap gap-8 border-t border-rule pt-4.5 pb-5">
         <div>
-          <p className="mb-1.5 text-xs text-ink-3">Collection</p>
+          <p className="mb-1.5 text-caption text-ink-3">Collection</p>
           <SelectField
             label="Collection"
             choices={props.collections}
@@ -61,7 +61,7 @@ export const AddSeveral = (props: AddSeveralProps) => {
           />
         </div>
         <div>
-          <p className="mb-2 text-xs text-ink-3">Put them in</p>
+          <p className="mb-2 text-caption text-ink-3">Put them in</p>
           <ChipGroup
             label="Put them in"
             choices={SHELVES}

@@ -35,7 +35,7 @@ export const MorePanel = (props: Reading) => {
         Private notes
         <TextArea
           rows={2}
-          className="font-sans"
+          className="text-field leading-6"
           defaultValue={book.privateNote}
           onBlur={(e) => {
             const privateNote = e.target.value;

@@ -64,7 +64,7 @@ export const Settings = (props: Props) => {
       <SettingsSide {...{ current, query }} version="0.1.1" onBack={back} onSearch={search} onSelect={select} />
       <main className="flex-1 overflow-y-auto p-8">
         <div className="mx-auto max-w-3xl space-y-6">
-          <h1 className="font-serif text-3xl">{SETTINGS_SECTIONS.flat().find((e) => e.id === current)?.name}</h1>
+          <h1 className="title-page text-ink">{SETTINGS_SECTIONS.flat().find((e) => e.id === current)?.name}</h1>
           {content[current]}
         </div>
       </main>

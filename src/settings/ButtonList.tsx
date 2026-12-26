@@ -22,7 +22,7 @@ export const ButtonList = ({ label, buttons, onChange }: ButtonListProps) => (
     {buttons.map(({ id, name, icon, shown }, index) => (
       <li
         key={id}
-        className="flex h-11 items-center gap-3.5 border-b border-rule-s text-sm last:border-b-0 [--control:2.75rem]"
+        className="flex h-11 items-center gap-3.5 border-b border-rule-s text-field last:border-b-0 [--control:2.75rem] [&_button]:last:text-ink"
       >
         <DragHandle
           name={name}

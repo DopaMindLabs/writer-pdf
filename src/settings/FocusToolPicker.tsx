@@ -25,7 +25,7 @@ export const FocusToolPicker = ({ value, onChange }: FocusToolPickerProps) => (
         <Chip
           key={id}
           active={kept}
-          className={`h-8 cursor-pointer gap-1.5 px-3 ${FOCUS_RING}`}
+          className={`h-7 cursor-pointer gap-1.5 px-3 tracking-normal ${FOCUS_RING}`}
           onClick={() => {
             onChange(kept ? value.filter((tool) => tool !== id) : [...value, id]);
           }}

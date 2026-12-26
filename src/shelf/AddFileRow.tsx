@@ -25,15 +25,10 @@ export const AddFileRow = ({ file, onFix, onLeaveOut }: AddFileRowProps) => {
         <Cover picture={file.picture} />
       </span>
       <span className="min-w-0 flex-1">
-        <span
-          className={cn(
-            'block truncate font-serif text-[15px] leading-5',
-            problem ? 'text-ink-3' : 'text-ink',
-          )}
-        >
+        <span className={cn('title-pdf block truncate', problem ? 'text-ink-3' : 'text-ink')}>
           {file.title}
         </span>
-        <span className="block text-xs text-ink-3">
+        <span className="block text-caption text-ink-3">
           {problem ? problem.note : pageCount(file.pages)}
         </span>
       </span>

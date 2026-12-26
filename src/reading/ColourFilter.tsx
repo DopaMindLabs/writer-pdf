@@ -11,10 +11,10 @@ export interface ColourFilterProps {
 }
 
 export const ColourFilter = ({ colours, value, onChange }: ColourFilterProps) => (
-  <div role="group" aria-label="Show" className="flex items-center gap-1">
+  <div role="group" aria-label="Show" className="flex items-center gap-1.5">
     <Chip
       active={value === undefined}
-      className={`mr-1 h-7 cursor-pointer px-3 ${FOCUS_RING}`}
+      className={`mr-0.5 h-7 cursor-pointer px-3 tracking-normal ${FOCUS_RING}`}
       onClick={() => {
         onChange(undefined);
       }}
@@ -26,6 +26,7 @@ export const ColourFilter = ({ colours, value, onChange }: ColourFilterProps) =>
         key={colour}
         label={name}
         colour={colour}
+        square="large"
         pressed={colour === value}
         onClick={() => {
           onChange(colour);

@@ -19,7 +19,7 @@ export const BookPreview = ({
   simple ? (
     <div className="flex items-center justify-between border-b border-rule py-3">
       <ButtonBase
-        className="text-left font-serif"
+        className="title-pdf text-left"
         onClick={() => {
           open(b);
         }}

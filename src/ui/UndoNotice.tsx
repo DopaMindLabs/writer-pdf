@@ -7,7 +7,7 @@ export interface UndoNoticeProps {
 export const UndoNotice = ({ message, onUndo }: UndoNoticeProps) => (
   <div
     role="status"
-    className="inline-flex h-11 items-center gap-3 bg-ink pr-1.5 pl-4.5 text-sm whitespace-nowrap text-paper"
+    className="inline-flex h-11 items-center gap-3 bg-ink pr-1.5 pl-4.5 text-field whitespace-nowrap text-paper"
   >
     {message}
     <ButtonBase

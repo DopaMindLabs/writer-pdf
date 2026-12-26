@@ -12,7 +12,7 @@ export const TextField = ({ label, value, onChange }: TextFieldProps) => {
   const id = useId();
   return (
     <div className="min-w-0">
-      <Label htmlFor={id} tone="ink3" weight="regular" className="block text-xs">
+      <Label htmlFor={id} tone="ink3" weight="regular" className="block text-caption">
         {label}
       </Label>
       <WriterTextField

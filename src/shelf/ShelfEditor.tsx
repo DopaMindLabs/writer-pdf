@@ -51,7 +51,7 @@ export const ShelfEditor = ({ book }: { readonly book: Book }) => {
         Private notes
         <TextArea
           rows={2}
-          className="font-sans"
+          className="text-field leading-6"
           defaultValue={book.privateNote}
           onBlur={(e) => {
             save({ privateNote: e.target.value });

@@ -26,7 +26,10 @@ const useEditor = (mark: Mark, book: Book) => {
       }),
     );
   const remove = () => {
-    if (mark.remoteKey && !window.confirm('Delete this annotation from Zotero? You can recover it for 30 days.'))
+    if (
+      mark.remoteKey &&
+      !window.confirm('Delete this annotation from Zotero? You can recover it for 30 days.')
+    )
       return;
     run(() => controller.change(book.paper.id, (s) => deleteMark(s, mark, true)));
   };
@@ -41,7 +44,7 @@ export const MarkEditor = ({ mark, book }: { readonly mark: Mark; readonly book:
         Comment
         <TextArea
           rows={2}
-          className="font-sans"
+          className="text-field leading-6"
           value={note}
           onChange={(e) => {
             set(e.target.value);

@@ -13,18 +13,18 @@ export interface FindResultsProps {
 }
 
 const ROW =
-  'block w-full cursor-pointer px-5 py-2 text-left text-[13px] leading-[19px] text-ink-2 hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink';
+  'block w-full cursor-pointer px-5 py-2.25 text-left text-control text-ink-2 hover:bg-paper-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink';
 
 export const FindResults = ({ query, results, current, onCurrentChange }: FindResultsProps) => {
   const total = results.length;
   const step = (by: number) => () => {
     onCurrentChange((current + by + total) % total);
   };
-  if (total === 0) return <p className="px-5 py-2 text-[13px] text-ink-2">Nothing found</p>;
+  if (total === 0) return <p className="px-5 py-2 text-control text-ink-2">Nothing found</p>;
   return (
     <>
       <div className="flex items-center pr-2 pb-1.5 pl-5">
-        <p role="status" className="flex-1 text-xs text-ink-3">
+        <p role="status" className="flex-1 text-caption text-ink-3">
           {`${String(current + 1)} of ${String(total)}`}
         </p>
         <IconButton label="Previous result" icon="previousResult" onClick={step(-1)} />
@@ -35,15 +35,12 @@ export const FindResults = ({ query, results, current, onCurrentChange }: FindRe
           <li key={result.id}>
             <ButtonBase
               aria-current={index === current ? 'true' : undefined}
-              className={cn(
-                ROW,
-                index === current && 'bg-paper-2 shadow-[inset_2px_0_var(--ink)]',
-              )}
+              className={cn(ROW, index === current && 'bg-rule-s shadow-[inset_2px_0_var(--ink)]')}
               onClick={() => {
                 onCurrentChange(index);
               }}
             >
-              <span className="block text-xs text-ink-3">{`Page ${String(result.page)}`}</span>
+              <span className="block text-caption text-ink-3">{`Page ${String(result.page)}`}</span>
               <MatchedText text={result.text} query={query} />
             </ButtonBase>
           </li>

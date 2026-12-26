@@ -28,7 +28,7 @@ export const FocusStart = (props: FocusStartProps) => {
       className="w-130 max-w-full border border-rule bg-paper shadow-popover"
     >
       <div className="flex items-center justify-between border-b border-rule py-3.5 pr-4 pl-5">
-        <h2 id={id} className="font-serif text-[17px] text-ink">
+        <h2 id={id} className="title-window text-ink">
           Focus
         </h2>
         <IconButton label="Close" icon="close" onClick={props.onCancel} />

@@ -16,10 +16,10 @@ export const RemovedRow = ({ pdf, onPutBack, onDelete }: RemovedRowProps) => (
       <Cover picture={pdf.picture} />
     </span>
     <span className="min-w-0 flex-1">
-      <span className="block truncate font-serif text-[17px] leading-6 text-ink">{pdf.title}</span>
-      <span className="block text-xs text-ink-3">{pagesAndHighlights(pdf)}</span>
+      <span className="block truncate title-window text-ink">{pdf.title}</span>
+      <span className="block text-caption text-ink-3">{pagesAndHighlights(pdf)}</span>
     </span>
-    <span className="w-24 text-xs text-ink-3">
+    <span className="w-24 text-caption text-ink-3">
       {pdf.daysLeft === 1 ? '1 day left' : `${String(pdf.daysLeft)} days left`}
     </span>
     <Button aria-label={`Put back “${pdf.title}”`} onClick={onPutBack}>

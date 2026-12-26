@@ -19,7 +19,7 @@ export const AllFive: Story = {
   render: ({ onClick }) => (
     <div className="flex flex-col gap-2">
       {DEFAULT_COLOUR_NAMES.map(({ colour, name }) => (
-        <span key={colour} className="flex items-center gap-2 text-[13px]">
+        <span key={colour} className="flex items-center gap-2 text-control">
           <Swatch label={name} colour={colour} onClick={onClick} />
           {name}
         </span>
