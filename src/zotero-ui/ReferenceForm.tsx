@@ -2,31 +2,25 @@ import type { Item, Fields } from '@dopamindlabs/writer-pdf/library';
 import type { Client } from '@dopamindlabs/writer-pdf/zotero';
 import { useState } from 'react';
 import { useCollections } from './useCollections.js';
+import { Action } from './Action.js';
+import { CollectionChoice } from './CollectionChoice.js';
 import { Creators } from './Creators.js';
+import { Problem } from './Problem.js';
 import { ReferenceFields } from './ReferenceFields.js';
+import { TagField } from './TagField.js';
 
-const tagsOf = (s: string, item: Item) =>
-  s
-    .split(',')
-    .map((t) => t.trim())
-    .filter(Boolean)
-    .map((tag) => item.tags?.find((t) => t.tag === tag) ?? { tag });
-
-export const ReferenceForm = ({
-  item,
-  client,
-  save,
-}: {
+interface Props {
   readonly item: Item;
   readonly client?: Client;
   readonly save: (patch: Fields) => void;
-}) => {
+}
+
+export const ReferenceForm = ({ item, client, save }: Props) => {
   const [patch, set] = useState<Fields>({});
-  const [tags, tag] = useState(item.tags?.map((t) => t.tag).join(', ') ?? '');
   const { collections, collectionError } = useCollections(client);
-  const selected = patch.collections ?? item.collections ?? [];
   return (
     <form
+      className="zotero flex flex-col gap-4 py-3"
       onSubmit={(e) => {
         e.preventDefault();
         save(patch);
@@ -39,33 +33,30 @@ export const ReferenceForm = ({
           set({ ...patch, creators });
         }}
       />
-      <label>
-        Tags
-        <input
-          value={tags}
-          onChange={(e) => {
-            tag(e.target.value);
-            set({ ...patch, tags: tagsOf(e.target.value, item) });
-          }}
-        />
-      </label>
-      {collectionError && <p role="alert">{collectionError}</p>}
-      {collections.map((c) => (
-        <label key={c.key}>
-          <input
-            type="checkbox"
-            checked={selected.includes(c.key)}
-            onChange={(e) => {
-              set({
-                ...patch,
-                collections: e.target.checked ? [...selected, c.key] : selected.filter((k) => k !== c.key),
-              });
-            }}
-          />
-          {c.name}
-        </label>
-      ))}
-      <button disabled={!Object.keys(patch).length}>Save reference</button>
+      <TagField
+        tags={patch.tags ?? item.tags ?? []}
+        change={(tags) => {
+          set({ ...patch, tags });
+        }}
+      />
+      <Problem message={collectionError} />
+      <CollectionChoice
+        collections={collections}
+        chosen={patch.collections ?? item.collections ?? []}
+        change={(chosen) => {
+          set({ ...patch, collections: chosen });
+        }}
+      />
+      <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+        {client && (
+          <p className="mr-auto text-control text-ink-2">
+            Changes show everywhere this paper is used in Zotero.
+          </p>
+        )}
+        <Action kind="primary" type="submit" disabled={!Object.keys(patch).length}>
+          Save reference
+        </Action>
+      </div>
     </form>
   );
 };

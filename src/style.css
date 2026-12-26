@@ -42,7 +42,7 @@ fieldset:disabled {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-[role='alert'] {
+[role='alert']:not(.zotero *) {
   color: var(--ink);
   font-weight: 500;
   padding: 12px;

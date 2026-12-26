@@ -54,7 +54,7 @@
     "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#5bb2bcc2c186c00aa4e67bc0b150661f6f381883",
+    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#14e7adb6eca28ff4c91876b9f0fe1b8bad153212",
     "@eslint/js": "10.0.1",
     "@fontsource/caveat": "5.3.1",
     "@fontsource/geist": "5.3.1",
@@ -155,8 +155,14 @@
     "./broker": "./lib/zotero-broker.mjs"
   },
   "peerDependencies": {
+    "@dopamindlabs/writer-ui": "*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@dopamindlabs/writer-ui": {
+      "optional": true
+    }
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {

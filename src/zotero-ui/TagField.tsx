@@ -1,0 +1,59 @@
+import { useState } from 'react';
+import type { Item } from '@dopamindlabs/writer-pdf/library';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+
+type Tag = NonNullable<Item['tags']>[number];
+
+interface Props {
+  readonly tags: readonly Tag[];
+  readonly change: (tags: Tag[]) => void;
+}
+
+export const TagField = ({ tags, change }: Props) => {
+  const [draft, type] = useState('');
+  const add = () => {
+    const names = draft
+      .split(',')
+      .map((name) => name.trim())
+      .filter((name) => name && !tags.some(({ tag }) => tag === name));
+    if (names.length) change([...tags, ...[...new Set(names)].map((tag) => ({ tag }))]);
+    type('');
+  };
+  return (
+    <fieldset>
+      <legend className="pb-1.5 text-caption text-ink-3">Tags</legend>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {tags.map(({ tag }) => (
+          <button
+            key={tag}
+            type="button"
+            aria-label={`Remove tag ${tag}`}
+            className="inline-flex h-7 max-w-full cursor-pointer items-center gap-2 border border-rule px-2.5 text-caption text-ink pointer-coarse:h-11"
+            onClick={() => {
+              change(tags.filter((entry) => entry.tag !== tag));
+            }}
+          >
+            <span className="truncate">{tag}</span>
+            <Icon icon="remove" size={12} strokeWidth={1.5} className="shrink-0 text-ink-3" />
+          </button>
+        ))}
+        <TextField
+          aria-label="Add a tag"
+          placeholder="Add a tag"
+          value={draft}
+          className="h-7 w-28 text-control placeholder:text-ink-3 pointer-coarse:h-11"
+          onBlur={add}
+          onChange={(event) => {
+            type(event.target.value);
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            add();
+          }}
+        />
+      </div>
+    </fieldset>
+  );
+};

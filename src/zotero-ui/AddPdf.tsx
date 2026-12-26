@@ -1,109 +1,52 @@
-import {
-  type Client,
-  type UploadPlan,
-  newItemKey,
-  uploadPlan,
-  createReference,
-  uploadPdf,
-  openAttachment,
-} from '@dopamindlabs/writer-pdf/zotero';
-import type { Paper, Item } from '@dopamindlabs/writer-pdf/library';
 import { useState } from 'react';
+import type { AddPdfProps } from './addPdf.types.js';
+import { Action } from './Action.js';
+import { KeepWhere } from './KeepWhere.js';
+import { Problem } from './Problem.js';
+import { ZoteroPlace } from './ZoteroPlace.js';
 import { useTask } from './useTask.js';
-import { KeepLocal } from './KeepLocal.js';
-import { UploadParent } from './UploadParent.js';
-import { ZoteroBrowser } from './ZoteroBrowser.js';
+import { useUpload } from './useUpload.js';
 
-interface Props {
-  readonly file: File;
-  readonly client: Client;
-  readonly scope: string;
-  readonly papers: Paper[];
-  readonly parent?: Item;
-  readonly onLink: (paper: Paper) => Promise<void>;
-  readonly onLocal?: () => Promise<void>;
-  readonly cancel: () => void;
-}
-
-interface Draft {
-  readonly parent?: Item;
-  readonly choose: (item: Item) => void;
-  readonly title: string;
-  readonly plan?: UploadPlan;
-  readonly remember: (plan: UploadPlan) => void;
-}
-
-const useUpload = (props: Props, { parent, choose, title, plan, remember }: Draft) => {
-  const { client, file, scope, papers, onLink } = props;
-  const [key] = useState(newItemKey);
-  const upload = async () => {
-    let draft = plan ?? (await uploadPlan(file, parent?.key));
-    const duplicate = papers.find(
-      (p) => p.source.kind === 'zotero' && p.source.account === client.account && p.source.fingerprint === draft.md5,
-    );
-    if (duplicate) throw new Error('Already linked to ' + duplicate.title + '. Open or restore that paper.');
-    if (!draft.parentItem) {
-      const ref = await createReference(client, { type: 'journalArticle', fields: { title }, key });
-      draft = { ...draft, parentItem: ref.key };
-      choose(ref);
-    }
-    remember(draft);
-    const item = await uploadPdf(client, file, draft);
-    await onLink(await openAttachment(client, item, scope));
-  };
-  return upload;
-};
-
-export const AddPdf = (props: Props) => {
-  const { client, file, scope, papers, onLink, onLocal, cancel } = props;
-  const [parent, choose] = useState(props.parent);
-  const [picking, pick] = useState(false);
-  const [title, name] = useState(file.name.replace(/\.pdf$/i, ''));
-  const [plan, remember] = useState<UploadPlan>();
+export const AddPdf = (props: AddPdfProps) => {
+  const { client, file, onLocal, cancel } = props;
+  const [chosen, keep] = useState(false);
   const { run, error, busy } = useTask();
-  const upload = useUpload(props, { parent, choose, title, plan, remember });
+  const draft = useUpload(props);
+  const local = onLocal !== undefined && chosen;
+  const allowed = client.permissions.write && client.permissions.files;
+  const ready = local || (allowed && Boolean(draft.parent ?? draft.title.trim()));
+  const save = draft.started ? 'Try again' : 'Save to Zotero';
   return (
-    <section className="zotero" aria-label="Add a PDF">
-      <h3>
-        {file.name} · Personal library {client.account}
-      </h3>
+    <section className="zotero mb-6 border border-rule bg-paper" aria-label="Add a PDF">
+      <h2 className="border-b border-rule px-5 py-3 text-heading break-words text-ink">
+        {file.name}
+      </h2>
       <fieldset disabled={busy}>
-        {onLocal && <KeepLocal run={run} onLocal={onLocal} />}
-        <UploadParent {...{ parent, title, name }} />
-        {!props.parent && !plan && (
-          <button
-            type="button"
+        <div className="p-5">
+          {onLocal && <KeepWhere account={client.account} local={local} onLocal={keep} />}
+          {!local && (
+            <ZoteroPlace {...props} draft={draft} allowed={allowed} fixed={Boolean(props.parent)} />
+          )}
+          <Problem message={error} />
+        </div>
+        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-rule px-5 py-3">
+          {busy && (
+            <p role="status" className="mr-auto text-control text-ink-2">
+              Saving…
+            </p>
+          )}
+          <Action onClick={cancel}>Cancel</Action>
+          <Action
+            kind="primary"
+            disabled={!ready}
             onClick={() => {
-              pick(!picking);
+              run(local ? onLocal : draft.upload);
             }}
           >
-            Choose existing reference
-          </button>
-        )}
-        {picking && (
-          <ZoteroBrowser
-            {...{ client, scope, papers, onLink }}
-            onParent={(entry) => {
-              choose(entry);
-              pick(false);
-            }}
-          />
-        )}
-        <button
-          type="button"
-          disabled={!client.permissions.write || !client.permissions.files || (!parent && !title.trim())}
-          onClick={() => {
-            run(upload);
-          }}
-        >
-          {plan ? 'Retry upload' : 'Save to Zotero'}
-        </button>
-        <button type="button" onClick={cancel}>
-          Cancel
-        </button>
+            {local ? 'Keep local' : save}
+          </Action>
+        </div>
       </fieldset>
-      {busy && <p role="status">Saving {file.name}…</p>}
-      {error && <p role="alert">{error}</p>}
     </section>
   );
 };

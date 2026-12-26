@@ -2,7 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useArgs } from 'storybook/preview-api';
 import { PaperDetails } from '@dopamindlabs/writer-pdf/zotero-ui';
 import type { ConnectionState, Research } from '@dopamindlabs/writer-pdf/zotero';
-import { conflicting, exampleClient, original, pending } from './zoteroFixtures';
+import {
+  conflicting,
+  deletedInZotero,
+  exampleClient,
+  missing,
+  original,
+  pending,
+  withDeleted,
+} from './zoteroFixtures';
 
 interface Args {
   readonly research: Research;
@@ -23,7 +31,7 @@ const meta = {
       client: exampleClient(write),
     };
     return (
-      <div className="max-w-md">
+      <div className="w-md max-w-full">
         <PaperDetails
           paper={research.paper}
           controller={{
@@ -52,3 +60,6 @@ export const ReadOnly: Story = { args: { write: false } };
 export const Pending: Story = { args: { research: pending } };
 export const Conflict: Story = { args: { research: conflicting } };
 export const QueueUnavailable: Story = { args: { unavailable: true } };
+export const DeletedInZotero: Story = { args: { research: deletedInZotero } };
+export const DeletedHere: Story = { args: { research: withDeleted } };
+export const PdfGone: Story = { args: { research: missing } };

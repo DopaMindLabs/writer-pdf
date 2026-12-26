@@ -1,58 +1,81 @@
-import type { ConnectionState } from '@dopamindlabs/writer-pdf/zotero';
+import { canUseDesktop, type ConnectionState } from '@dopamindlabs/writer-pdf/zotero';
 import type { Props } from './connection.types.js';
 import { useTask } from './useTask.js';
 import { useConnection } from './useConnection.js';
-import { SignIn } from './SignIn.js';
 import { Access } from './Access.js';
+import { Action } from './Action.js';
 import { DesktopAccess } from './DesktopAccess.js';
+import { DesktopHelp } from './DesktopHelp.js';
+import { Group } from './Group.js';
+import { Problem } from './Problem.js';
+import { Row } from './Row.js';
+import { SignIn } from './SignIn.js';
+import { lastSync } from './lastSync.js';
 
-const showDisconnect = ({ client, error, busy }: ConnectionState) => Boolean(client) || Boolean(error) || busy;
+const showDisconnect = ({ client, error, busy }: ConnectionState) =>
+  Boolean(client) || Boolean(error) || busy;
 
 const progressMessage = ({ client, disconnecting }: ConnectionState) => {
   if (disconnecting) return 'Disconnecting from Zotero…';
-  return client ? 'Syncing Zotero…' : 'Connecting to Zotero…';
+  return client ? 'Syncing…' : 'Connecting to Zotero…';
+};
+
+const waiting = (pending: number) => {
+  if (!pending) return 'None';
+  return pending === 1 ? '1 change' : `${String(pending)} changes`;
 };
 
 export const ZoteroSettings = (props: Props) => {
   const { controller } = props;
-  const task = useTask();
+  const { run, error: taskError } = useTask();
   const connection = useConnection(controller);
   const { client, last, busy, error, pending, disconnecting } = connection;
   return (
     <section className="zotero" aria-label="Zotero">
-      <h2>Zotero</h2>
       {!client && !busy && <SignIn {...props} />}
       {client && (
         <>
-          <Access client={client} />
-          {client.server !== 'cloud' && <DesktopAccess controller={controller} run={task.run} />}
-          <p>
-            {pending} pending {last ? ' · Last synced ' + new Date(last).toLocaleString() : ''}
-          </p>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              task.run(() => controller.sync());
-            }}
-          >
-            Sync now
-          </button>
-          <p>Disconnecting keeps saved research and pauses edits. Download any PDFs you need locally first.</p>
+          <Access client={client}>
+            {client.server !== 'cloud' && <DesktopAccess controller={controller} run={run} />}
+          </Access>
+          <Group title="Changes">
+            <Row label="Waiting to send" value={waiting(pending)} />
+            <Row label="Last sync" value={lastSync(last)}>
+              <Action
+                disabled={busy}
+                onClick={() => {
+                  run(() => controller.sync());
+                }}
+              >
+                Sync now
+              </Action>
+            </Row>
+          </Group>
         </>
       )}
-      {busy && <p role="status">{progressMessage(connection)}</p>}
-      {task.error && <p role="alert">{task.error}</p>}
-      {error && <p role="alert">{error}</p>}
+      {busy && (
+        <p role="status" className="py-2 text-control text-ink-2">
+          {progressMessage(connection)}
+        </p>
+      )}
+      <Problem message={taskError} />
+      <Problem message={error} />
+      {error && !client && canUseDesktop() && <DesktopHelp />}
       {!disconnecting && showDisconnect(connection) && (
-        <button
-          type="button"
-          onClick={() => {
-            task.run(() => controller.disconnect());
-          }}
-        >
-          Disconnect
-        </button>
+        <Group title="Leave">
+          <Row
+            label="Papers and highlights you have added stay here"
+            note={client && 'Download any PDFs you need first.'}
+          >
+            <Action
+              onClick={() => {
+                run(() => controller.disconnect());
+              }}
+            >
+              Disconnect
+            </Action>
+          </Row>
+        </Group>
       )}
     </section>
   );

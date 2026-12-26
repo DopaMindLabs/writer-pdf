@@ -1,27 +1,13 @@
 import type { Item, Fields } from '@dopamindlabs/writer-pdf/library';
+import { Field } from './Field.js';
+import { FIELD_LABELS, type TextField } from './fieldLabels.js';
 
-const labels = {
-  title: 'Title',
-  date: 'Date',
-  publicationTitle: 'Publication',
-  volume: 'Volume',
-  issue: 'Issue',
-  pages: 'Pages',
-  publisher: 'Publisher',
-  place: 'Place',
-  edition: 'Edition',
-  DOI: 'DOI',
-  ISBN: 'ISBN',
-  url: 'URL',
-  language: 'Language',
-  abstractNote: 'Abstract',
-  extra: 'Extra',
-};
+const ALWAYS: readonly TextField[] = ['title', 'date', 'url', 'DOI'];
+const SHORT: readonly TextField[] = ['date', 'volume', 'issue', 'pages', 'edition', 'language'];
+const LONG: readonly TextField[] = ['abstractNote', 'extra'];
 
 const editableFields = (item: Item) =>
-  Object.keys(labels).filter(
-    (key): key is keyof typeof labels => key in item || ['title', 'date', 'url', 'DOI'].includes(key),
-  );
+  (Object.keys(FIELD_LABELS) as TextField[]).filter((key) => key in item || ALWAYS.includes(key));
 
 interface Props {
   readonly item: Item;
@@ -29,16 +15,19 @@ interface Props {
   readonly set: (fields: Fields) => void;
 }
 
-export const ReferenceFields = ({ item, patch, set }: Props) =>
-  editableFields(item).map((key) => (
-    <label key={key}>
-      {labels[key]}
-      <textarea
-        rows={1}
+export const ReferenceFields = ({ item, patch, set }: Props) => (
+  <div className="flex flex-wrap gap-x-4 gap-y-3">
+    {editableFields(item).map((key) => (
+      <Field
+        key={key}
+        label={FIELD_LABELS[key]}
+        long={LONG.includes(key)}
+        className={SHORT.includes(key) ? 'min-w-20 flex-1' : 'w-full'}
         value={patch[key] ?? item[key] ?? ''}
-        onChange={(e) => {
-          set({ ...patch, [key]: e.target.value });
+        onChange={(value) => {
+          set({ ...patch, [key]: value });
         }}
       />
-    </label>
-  ));
+    ))}
+  </div>
+);

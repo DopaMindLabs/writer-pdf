@@ -13,6 +13,7 @@ export const SearchField = ({ label, value, onChange, size = 'compact' }: Search
   <WriterSearchField
     aria-label={label}
     placeholder="Search"
+    clearLabel="Clear search"
     value={value}
     className={cn(
       'border bg-paper pl-2.5 [&_input]:min-w-0 [&_input]:text-control [&_input]:placeholder:text-ink-3 [&_svg]:stroke-[1.5]',

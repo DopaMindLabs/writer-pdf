@@ -1,45 +1,55 @@
 import type { Item } from '@dopamindlabs/writer-pdf/library';
 import { useState } from 'react';
-import { html } from './noteHtml.js';
+import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
+import { NoteEditor } from './NoteEditor.js';
+import { NoteText } from './NoteText.js';
 
-export const ChildNote = ({
-  item,
-  change,
-}: {
-  readonly item?: Item;
+interface Props {
+  readonly item: Item;
+  /** The new words, or null to delete the note. */
   readonly change: (note: string | null) => void;
-}) => {
-  const [note, set] = useState(item?.note ?? '');
-  return (
-    <details>
-      <summary>{item ? 'Zotero note' : 'Add Zotero note'}</summary>
-      {item && <div dangerouslySetInnerHTML={{ __html: html(item.note ?? '') }} />}
-      <textarea
-        aria-label="Note (HTML)"
-        value={note}
-        onChange={(e) => {
-          set(e.target.value);
+}
+
+export const ChildNote = ({ item, change }: Props) => {
+  const [editing, edit] = useState(false);
+  if (editing)
+    return (
+      <NoteEditor
+        note={item.note ?? ''}
+        onSave={change}
+        onCancel={() => {
+          edit(false);
         }}
       />
-      <button
-        type="button"
-        disabled={!note.trim()}
-        onClick={() => {
-          change(html(note));
-        }}
-      >
-        Save note
-      </button>
-      {item && (
-        <button
-          type="button"
-          onClick={() => {
-            if (window.confirm('Delete this note from Zotero? You can recover it for 30 days.')) change(null);
-          }}
-        >
-          Delete note
-        </button>
-      )}
-    </details>
+    );
+  return (
+    <div className="border-b border-rule-s py-3">
+      <NoteText note={item.note} />
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-2 text-caption text-ink-2">
+          <Icon icon="zotero" size={14} strokeWidth={1.5} className="text-ink-3" />
+          Zotero note
+        </span>
+        <span className="flex">
+          <IconButton
+            icon="write"
+            label="Edit note"
+            className="disabled:opacity-50"
+            onClick={() => {
+              edit(true);
+            }}
+          />
+          <IconButton
+            icon="delete"
+            label="Delete note"
+            className="disabled:opacity-50"
+            onClick={() => {
+              if (window.confirm('Delete this note from Zotero? You can recover it for 30 days.'))
+                change(null);
+            }}
+          />
+        </span>
+      </div>
+    </div>
   );
 };

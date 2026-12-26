@@ -1,5 +1,7 @@
 import type { ResearchController } from '@dopamindlabs/writer-pdf/zotero';
 import type { useTask } from './useTask.js';
+import { Action } from './Action.js';
+import { Row } from './Row.js';
 
 export const DesktopOptions = ({
   controller,
@@ -8,23 +10,13 @@ export const DesktopOptions = ({
   readonly controller: Pick<ResearchController, 'connect'>;
   readonly run: ReturnType<typeof useTask>['run'];
 }) => (
-  <>
-    <p>Open Zotero and enable the local API in Advanced settings. Edits require Zotero 10 or later.</p>
-    <button
-      type="button"
+  <Row label="Zotero Desktop" note="Uses the Zotero app on this computer. Works offline.">
+    <Action
       onClick={() => {
         run(() => controller.connect({ mode: 'desktop' }));
       }}
     >
       Use Zotero Desktop
-    </button>
-    <button
-      type="button"
-      onClick={() => {
-        run(() => controller.connect({ mode: 'desktop', authorise: true }));
-      }}
-    >
-      Request desktop write access
-    </button>
-  </>
+    </Action>
+  </Row>
 );
