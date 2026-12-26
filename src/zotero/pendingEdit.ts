@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { paperSchema, type Paper } from '@dopamindlabs/writer-pdf/library';
-import { operationSchema, type Research } from './sync.types.js';
+import { operationSchema, type Research } from './syncPaper.types.js';
 import type { PaperStore } from './researchStore.types.js';
-import type { Vault } from './vault.js';
+import type { Vault } from './deviceVault.js';
 
 const pendingSchema = z.strictObject({
   before: z.string(),

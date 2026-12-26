@@ -1,9 +1,9 @@
-import type { Session } from './session.js';
+import type { Session } from './createSession.js';
 import type { PaperStore } from './researchStore.types.js';
 import { exclusive } from './exclusive.js';
 import { persistResearch, recoverQueue } from './pendingEdit.js';
-import { syncPaper } from './sync.js';
-import type { Research } from './sync.types.js';
+import { syncPaper } from './syncPaper.js';
+import type { Research } from './syncPaper.types.js';
 
 export const researchStore = (session: Session, store: PaperStore) => {
   const read = async (id: string) => {

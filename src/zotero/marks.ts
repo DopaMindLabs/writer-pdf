@@ -1,7 +1,7 @@
 import { markSchema, type Item, type Mark, type Paper } from '@dopamindlabs/writer-pdf/library';
 import { itemToMark, markToItem, positionOf, type PageFrame } from './geometry.js';
 import { queueChild, queueDelete, queueEdit } from './drafts.js';
-import type { Research } from './sync.types.js';
+import type { Research } from './syncPaper.types.js';
 
 const project = (item: Item, frames: readonly PageFrame[]): Mark => {
   let page = 1;

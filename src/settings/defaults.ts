@@ -1,6 +1,6 @@
-import { MARKING_TOOLS } from '@/reading/markingToolList';
+import { MARKING_TOOLS } from '@/reading/markingTools';
 import { READER_ACTIONS } from '@/reading/readerPanels';
-import type { ButtonPreferences } from '@/settings/ButtonSettings';
+import type { ButtonPreferences } from './ButtonSettings';
 import type {
   AppearancePreferences,
   CitationPreferences,
@@ -9,8 +9,8 @@ import type {
   LibraryPreferences,
   PenPreferences,
   ReadingPreferences,
-} from '@/settings/settings.types';
-import type { ShortcutGroup } from '@/settings/ShortcutSettings';
+} from './settings.types';
+import type { ShortcutGroup } from './ShortcutSettings';
 import { DEFAULT_COLOUR_NAMES } from '@/ui/highlightColour';
 
 export const READING: ReadingPreferences = {

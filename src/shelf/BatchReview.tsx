@@ -2,7 +2,7 @@ import { readShelves } from './savedShelves';
 import type { LibraryState } from '@/useLibrary';
 import type { Review } from './review.types';
 import { shelfData } from './filter';
-import { picture } from './draftPicture';
+import { draftPicture } from './draftPicture';
 import { AddSeveral } from './AddSeveral';
 
 export const BatchReview = ({ state, review: r }: { readonly state: LibraryState; readonly review: Review }) => {
@@ -10,7 +10,7 @@ export const BatchReview = ({ state, review: r }: { readonly state: LibraryState
   const files = r.remaining.map((d) => ({
     id: d.opened.id,
     title: d.book.paper.title,
-    picture: picture(d),
+    picture: draftPicture(d),
     pages: d.opened.scan.frames.length,
     state: r.duplicate(d) ? ('duplicate' as const) : ('ready' as const),
   }));

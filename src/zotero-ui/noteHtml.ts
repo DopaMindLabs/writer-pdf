@@ -1,6 +1,6 @@
 import DOMPurify from 'dompurify';
 
-export const html = (text: string) =>
+export const noteHtml = (text: string) =>
   DOMPurify.sanitize(text, {
     ALLOWED_TAGS: [
       'p',
@@ -28,4 +28,4 @@ export const html = (text: string) =>
 
 /** The words of a note, without its layout. */
 export const plain = (text: string) =>
-  new DOMParser().parseFromString(html(text), 'text/html').body.textContent.trim();
+  new DOMParser().parseFromString(noteHtml(text), 'text/html').body.textContent.trim();

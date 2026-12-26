@@ -1,11 +1,11 @@
 import type { Paper } from '@dopamindlabs/writer-pdf/library';
 import { changesSince } from './api.js';
 import type { Client } from './api.types.js';
-import { createSession, type Session } from './session.js';
+import { createSession, type Session } from './createSession.js';
 import { researchStore } from './researchStore.js';
-import type { ProfileStore, ConnectionState } from './controller.types.js';
+import type { ProfileStore, ConnectionState } from './ResearchController.types.js';
 import { relinkResearch } from './drafts.js';
-import type { Research } from './sync.types.js';
+import type { Research } from './syncPaper.types.js';
 
 export const describeError = (e: unknown) =>
   e instanceof Error && !(e instanceof TypeError)

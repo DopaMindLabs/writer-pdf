@@ -1,10 +1,10 @@
 import { readShelves, saveShelves } from './savedShelves';
 import type { Props } from './screen.types';
-import { usePicker } from '@/LibraryPicker';
+import { usePicker } from '@/usePicker';
 import { useState, useEffect } from 'react';
 import { shortcut } from '@/settings/preferences';
-import { LibrarySide } from '@/shelf/LibrarySide';
-import { shelfData, visibleBooks } from '@/shelf/filter';
+import { LibrarySide } from './LibrarySide';
+import { shelfData, visibleBooks } from './filter';
 
 export const useShelves = (props: Props) => {
   const { state, settings, prefs } = props;

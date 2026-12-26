@@ -4,7 +4,7 @@ import type { Client } from './api.types.js';
 import { ZoteroError } from './connection.js';
 import { child } from './drafts.js';
 import { assertTarget, send } from './remoteWrite.js';
-import { operationSchema, type Operation, type Research } from './sync.types.js';
+import { operationSchema, type Operation, type Research } from './syncPaper.types.js';
 
 const getOptional = async (client: Client, key: string) => {
   try {

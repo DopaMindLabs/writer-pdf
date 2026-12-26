@@ -149,8 +149,8 @@
       "default": "./lib/zotero-ui/index.js"
     },
     "./inspection": {
-      "types": "./lib/search/inspect.d.ts",
-      "default": "./lib/search/inspect.js"
+      "types": "./lib/search/inspectPdf.d.ts",
+      "default": "./lib/search/inspectPdf.js"
     },
     "./broker": "./lib/zotero-broker.mjs"
   },

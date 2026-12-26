@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Action } from './Action.js';
 import { Field } from './Field.js';
-import { html } from './noteHtml.js';
+import { noteHtml } from './noteHtml.js';
 
 interface Props {
   readonly note: string;
@@ -20,7 +20,7 @@ export const NoteEditor = ({ note, onSave, onCancel }: Props) => {
           kind="primary"
           disabled={!text.trim()}
           onClick={() => {
-            onSave(html(text));
+            onSave(noteHtml(text));
           }}
         >
           Save note

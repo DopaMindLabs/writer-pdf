@@ -1,6 +1,6 @@
 import { type Book, marksFor } from '@/library';
 
-export const tile = (b: Book) => ({
+export const bookTile = (b: Book) => ({
   id: b.paper.id,
   title: b.paper.title,
   page: b.page,

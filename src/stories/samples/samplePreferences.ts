@@ -1,4 +1,4 @@
-import { MARKING_TOOLS } from '@/reading/markingToolList';
+import { MARKING_TOOLS } from '@/reading/markingTools';
 import { READER_ACTIONS } from '@/reading/readerPanels';
 import type { ButtonPreferences } from '@/settings/ButtonSettings';
 import type {

@@ -17,8 +17,8 @@ The [ESLint configuration](../eslint.config.js) now enforces three parameters pe
 | Reader composition, navigation and shortcuts | [Reader](../src/Reader.tsx), [view](../src/reading/useView.ts), [shortcuts](../src/reading/useShortcuts.ts) |
 | Selection, save and undo | [Capture](../src/reading/useCapture.ts), [actions](../src/reading/useActions.ts) |
 | Preferences, library records and cached PDF metadata | [Preference schema](../src/settings/preferenceSchema.ts), [book schema](../src/bookSchema.ts), [book store](../src/bookStore.ts) |
-| Cloud and desktop connections | [Connection](../src/zotero/connection.ts), [session](../src/zotero/session.ts) |
-| Drafts and synchronisation | [Drafts](../src/zotero/drafts.ts), [sync](../src/zotero/sync.ts), [remote writes](../src/zotero/remoteWrite.ts) |
+| Cloud and desktop connections | [Connection](../src/zotero/connection.ts), [session](../src/zotero/createSession.ts) |
+| Drafts and synchronisation | [Drafts](../src/zotero/drafts.ts), [sync](../src/zotero/syncPaper.ts), [remote writes](../src/zotero/remoteWrite.ts) |
 | Device queue and interrupted saves | [Research store](../src/zotero/researchStore.ts), [recovery](../src/zotero/pendingEdit.ts) |
 | Interactive examples | [Zotero settings](../src/stories/shared/ZoteroSettings.stories.tsx), [paper details](../src/stories/shared/PaperDetails.stories.tsx), [PDF viewer](../src/stories/shared/PdfViewer.stories.tsx) |
 

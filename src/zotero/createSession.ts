@@ -3,7 +3,7 @@ import { accountSchema } from '@dopamindlabs/writer-pdf/library';
 import { connectCloud } from './connection.js';
 import type { Client } from './api.types.js';
 import { nativeClient } from './native.js';
-import { deviceVault } from './vault.js';
+import { deviceVault } from './deviceVault.js';
 import { exclusive } from './exclusive.js';
 
 const saved = z.object({ account: accountSchema, server: z.string(), apiKey: z.string().optional() });

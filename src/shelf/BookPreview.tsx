@@ -2,8 +2,8 @@ import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import type { Book } from '@/library';
 import type { CellProps } from './screen.types';
 import { Button } from '@/ui/Button';
-import { PdfTile } from '@/shelf/PdfTile';
-import { tile } from './bookTile';
+import { PdfTile } from './PdfTile';
+import { bookTile } from './bookTile';
 
 export const BookPreview = ({
   book: b,
@@ -30,7 +30,7 @@ export const BookPreview = ({
     </div>
   ) : (
     <PdfTile
-      pdf={tile(b)}
+      pdf={bookTile(b)}
       onOpen={() => {
         open(b);
       }}

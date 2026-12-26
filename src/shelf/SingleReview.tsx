@@ -1,7 +1,7 @@
 import type { Prepared } from '@/library';
 import type { Review } from './review.types';
 import { useDraft } from './useDraft';
-import { picture } from './draftPicture';
+import { draftPicture } from './draftPicture';
 import { Button } from '@/ui/Button';
 import { ReviewField } from './ReviewField';
 import { ReviewStatus } from './ReviewStatus';
@@ -11,7 +11,7 @@ export const SingleReview = ({ draft, review: r }: { readonly draft: Prepared; r
   return (
     <section className="controls w-120 max-w-full border border-rule bg-paper p-6 shadow-popover">
       <h2>Add a PDF</h2>
-      <div className="float-right ml-4 w-24">{picture(draft)}</div>
+      <div className="float-right ml-4 w-24">{draftPicture(draft)}</div>
       {r.duplicate(draft) ? (
         <>
           <p>Already in your library. Keep the existing highlights and notes.</p>

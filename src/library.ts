@@ -2,7 +2,7 @@ import { setMany, delMany } from 'idb-keyval';
 import { createPaper, expireRemoval, paperSchema, restorePaper, type Paper } from '@dopamindlabs/writer-pdf/library';
 import { ResearchController, fetchPdf, projectMarks, relinkResearch } from '@dopamindlabs/writer-pdf/zotero';
 import { inspectPdf } from '@dopamindlabs/writer-pdf/inspection';
-import { requestPassword } from './password';
+import { requestPassword } from './requestPassword';
 import type { Shelf } from '@/shelf/shelves';
 
 import type { Book, OpenBook } from './book.types';
