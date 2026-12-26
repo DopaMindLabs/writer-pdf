@@ -4,7 +4,7 @@ What the standalone PDF app does, screen by screen. Use it next to the [design g
 
 - **Covers:** the PDF app on its own, on computers, tablets and phones.
 - **Leaves out:** the PDF viewer inside Writer. It shares the package in this repository but has its own library and controls.
-- **Design reference** from 22 December 2026, with Zotero added on 23 December. Use these screens for visual guidance. See `docs/zotero-functional-spec.md` for the shared Writer and Writer PDF flows.
+- **Design reference** from 22 December 2026, with Zotero added on 23 December. Use these screens for visual guidance. See the [Zotero functional spec](./zotero-functional-spec.md) for the shared Writer and Writer PDF flows.
 - **Screen names** are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks anything the screens don't settle. Change or strike it before building.
 
@@ -56,24 +56,22 @@ Named on a screen, but with no screen of its own:
 
 | Part | State |
 | --- | --- |
-| Today's app, `src/App.tsx` | Adds one PDF at a time from a button or by dropping it. Lists PDFs by file name, opens one page at a time, zooms from 50% to 250%, saves yellow highlights, lists and removes them, removes a PDF after asking. Files up to 100 MB, no passwords |
-| Viewer package, `src/viewer` | Scrolling or one page at a time, any zoom, words that can be chosen. Two pages at once is missing |
-| Marks package, `src/pdf-annotator` | Reads the chosen words and their place on one page. Draws highlight, underline and strike through in every colour. No boxes, no pen |
-| PDF.js, already installed | Contents, words on each page, page labels, details stored in the file, password prompts, and saving marks into a copy. None of these is used yet |
-| Storage, `src/library.ts` | One store in the browser: each PDF, its name, page count and highlights |
-| React parts | 50 parts under Library, Reading, Settings, Parts and Shared with Writer. They hold no saved data and the app doesn't use them yet |
+| The app, `src/App.tsx` | Library, reader, find, marks, pen, focus, two PDFs side by side, cite and export, settings and Zotero. Its screens are joined from the parts below, and don't match the drawn screens everywhere yet |
+| Parts, `src/ui`, `src/shelf`, `src/reading`, `src/settings` | Match the screens. They hold no saved data. Each has stories, except the ones that only join others |
+| Zotero parts, `src/zotero-ui` | Connect, choose papers, add a PDF, notes, waiting changes, two versions, edit a reference. Shared with Writer |
+| Viewer package, `src/viewer` | Scrolling or one page at a time, any zoom, words that can be chosen |
+| Marks package, `src/pdf-annotator` | Reads the chosen words and their place on one page. Draws highlight, underline and strike through in every colour |
+| Storage, `src/library.ts` | One store in the browser |
 | Screens, `docs/screens` | All 146 screens as HTML |
-
-**Before joining the parts to the app:** `src/style.css` styles every button, header and footer in the app, so it would change the new parts too. Remove it with the old screens.
 
 ### Drawn, but no React part yet
 
-- Everything for Zotero.
+- Zotero: the question before disconnecting, the list of everything waiting, and saving several files.
 - Everything made only for phones: sheets, the bottom bar, the settings list.
 - Export and Cite windows, and Add PDF for a single file.
-- Page pictures, the Bookmarks tab, and two PDFs side by side.
+- Page pictures and the Bookmarks tab.
 - Search results for the whole library.
-- The box around a figure, pen marks, and the marks at the window's edge.
+- The marks at the window's edge.
 - Dragging rows with a mouse or finger. Arrow keys work.
 
 ## 4. What the app keeps

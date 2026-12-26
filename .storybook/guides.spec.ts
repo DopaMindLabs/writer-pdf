@@ -5,11 +5,17 @@ interface StoryIndex {
   entries: Record<string, unknown>;
 }
 
-const GUIDES = ['design-guide', 'functional-spec', 'zotero-spec'];
+/** Each guide's file in docs, and the end of its address in Storybook. */
+const GUIDES = [
+  ['README', 'start-here'],
+  ['functional-spec', 'functional-spec'],
+  ['design-guide', 'design-guide'],
+  ['zotero-spec', 'zotero-spec'],
+] as const;
 const { entries } = JSON.parse(readFileSync('storybook-static/index.json', 'utf8')) as StoryIndex;
 
-for (const guide of GUIDES) {
-  const text = readFileSync(`docs/${guide}.md`, 'utf8');
+for (const [file, guide] of GUIDES) {
+  const text = readFileSync(`docs/${file}.md`, 'utf8');
 
   test(`${guide}: links lead to files on GitHub`, () => {
     const files = [...text.matchAll(/\]\(\.\/([^)]+)\)/g)].map(([, file]) => file ?? '');
