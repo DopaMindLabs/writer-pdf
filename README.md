@@ -89,7 +89,9 @@ The group **Guides** holds the [design guide](docs/design-guide.md), the
 [Zotero spec](docs/zotero-spec.md). Both specs open with the decisions still to be made.
 
 Parts live in `src/ui`, `src/shelf`, `src/reading` and `src/settings`, each with its story
-beside it. Colours come from `src/ui/tokens.css`. The group **Shared with Writer** shows the
+beside it. Vite compiles the reader’s [SCSS tokens](src/ui/tokens.scss) for both the app and Storybook.
+Fixed previews and colour swatches use Writer UI’s Sass maps. [Tailwind mappings](src/ui/tokens.css)
+stay in CSS. The group **Shared with Writer** shows the
 package components as they look today.
 
 ## Vercel

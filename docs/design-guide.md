@@ -33,7 +33,7 @@ The page being read is the main thing on screen. The app around it is black, whi
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
 | Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
 
-- Writer UI supplies the base colours and four themes. `src/ui/tokens.css` adds the desk, page colours and PDF overrides. Never write a colour in a component.
+- Writer UI supplies the base colours and four themes. `src/ui/tokens.scss` adds the desk, page colours and PDF overrides. Keep Tailwind mappings in `src/ui/tokens.css` and colours out of components.
 - `--ink-3` on `--desk` (4.3 to 1) and on `--rule-s` (4.2 to 1) falls short of the 4.5 to 1 that small text needs. Use `--ink-2` there. Some screens still show the lighter grey, such as the page number of the chosen row in [Contents](./screens/contents.html).
 - No brown. Cream exists only as a page colour people choose for reading.
 

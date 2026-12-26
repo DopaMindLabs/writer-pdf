@@ -1,0 +1,57 @@
+@use 'sass:map';
+@use '@dopamindlabs/writer-ui/palettes.scss' as ui;
+
+/* The light preview can appear inside a dark or high-contrast settings panel. */
+svg[data-theme='light'] {
+  @each $name in paper, paper-2, ink, rule {
+    --#{$name}: #{map.get(ui.$light, $name)};
+  }
+}
+
+:root {
+  --track: #{map.get(ui.$light, rule)};
+  --desk: #f4f4f4;
+  /* Colour choices look the same in every theme. */
+  @each $name in 'yellow', 'blue', 'green', 'pink', 'ash' {
+    --swatch-#{$name}: #{map.get(ui.$light, 'hl-#{$name}')};
+  }
+  --edge-yellow: #dcb93a;
+  --edge-blue: #6f9fd8;
+  --edge-green: #7fb573;
+  --edge-pink: #dd7d98;
+  --edge-ash: #a583cc;
+  --page-white: #{map.get(ui.$light, paper)};
+  --page-cream: #fbf6ea;
+  --page-grey: #ececec;
+  --page-dark: #{map.get(ui.$dark, paper-2)};
+  --page-ink: #{map.get(ui.$light, ink)};
+  --page-ink-inverse: #{map.get(ui.$dark, ink)};
+  --cover-line: #cfcfcf;
+  --cover-navy: #27405c;
+  --cover-green: #2f5d50;
+}
+
+[data-theme='dark'] {
+  --ink-3: #9a9a9a;
+  --track: #{map.get(ui.$dark, rule)};
+  --desk: #0a0a0a;
+}
+
+[data-theme='hc-light'] {
+  --track: #b3b3b3;
+  --desk: #{map.get(ui.$hc-light, paper)};
+}
+
+[data-theme='hc-dark'] {
+  --track: #595959;
+  --desk: #{map.get(ui.$hc-dark, paper)};
+}
+
+[data-theme='dark'],
+[data-theme='hc-dark'] {
+  --hl-yellow: #4a4318;
+  --hl-blue: #1d3449;
+  --hl-green: #23381e;
+  --hl-pink: #4d2a34;
+  --hl-ash: #3b2d4b;
+}
