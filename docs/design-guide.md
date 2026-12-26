@@ -25,9 +25,8 @@ The page being read is the main thing on screen. The app around it is black, whi
 | --- | --- | --- | --- | --- |
 | Page, bars, panels | `--paper` | `bg-paper` | `#ffffff` | `#111111` |
 | Side lists | `--paper-2` | `bg-paper-2` | `#fafafa` | `#1a1a1a` |
-| The row you are on, such as the open chapter | `--row-current` | `bg-row-current` | `#f0f0f0` | `#1f1f1f` |
 | Behind the PDF | `--desk` | `bg-desk` | `#f4f4f4` | `#0a0a0a` |
-| Chosen row in a list | `--rule-s` | `bg-rule-s` | `#f0f0f0` | `#1f1f1f` |
+| Chosen row in a list | `--rule-s` | `bg-row-current` | `#f0f0f0` | `#1f1f1f` |
 | Lines | `--rule` | `border-rule` | `#e5e5e5` | `#2c2c2c` |
 | Icons, captions | `--ink-3` | `text-ink-3` | `#737373` | `#8a8a8a` |
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
@@ -81,6 +80,8 @@ The Zotero screens use these status colours. Writer UI provides the shared statu
 | Dark | `#1a1a1a` | `#8a8a8a` |
 
 The page colour and the app's theme are two separate choices. A dark app can hold a white page.
+
+Highlights lie on the page colour and under the PDF's own words, so each keeps its colour from the table above on every page.
 
 ## 3. Type
 

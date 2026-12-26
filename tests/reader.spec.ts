@@ -1,4 +1,19 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+/** The colour someone sees at one point of the screen. */
+const colourAt = async (page: Page, x: number, y: number) => {
+  const shot = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
+  return page.evaluate(
+    async (bytes) => {
+      const image = await createImageBitmap(new Blob([new Uint8Array(bytes)]));
+      const context = new OffscreenCanvas(1, 1).getContext('2d');
+      context?.drawImage(image, 0, 0);
+      const [red = 0, green = 0, blue = 0] = context?.getImageData(0, 0, 1, 1).data ?? [];
+      return `#${[red, green, blue].map((part) => part.toString(16).padStart(2, '0')).join('')}`;
+    },
+    [...shot],
+  );
+};
 
 test('opens, navigates, highlights, reopens offline and removes a PDF', async ({ page, context }) => {
   await page.goto('/');
@@ -122,3 +137,26 @@ test('clearing a library search returns focus to the search field', async ({ pag
   await expect(search).toBeFocused();
   await expect(clear).toHaveCount(0);
 });
+
+for (const [name, paper] of [
+  ['White', '#ffffff'],
+  ['Cream', '#fbf6ea'],
+  ['Grey', '#ececec'],
+  ['Dark', '#1a1a1a'],
+] as const) {
+  test(`a highlight stays pale on ${name.toLowerCase()} paper`, async ({ page }) => {
+    await page.goto('/');
+    await page.locator('input[type=file]').first().setInputFiles('tests/fixtures/two-page.pdf');
+    await page.getByRole('button', { name: 'Add and read' }).click();
+    const line = page.getByText('Page one of the fixture.', { exact: true }).first();
+    await line.selectText();
+    await line.dispatchEvent('pointerup');
+    await page.getByRole('button', { name: 'Highlight, Key idea' }).click();
+    await page.getByRole('button', { name: 'Reading look' }).click();
+    await page.getByRole('button', { name, exact: true }).click();
+    const box = await page.locator('[data-highlight-id]').boundingBox();
+    if (!box) throw new Error('The highlight is not on screen');
+    await expect.poll(() => colourAt(page, box.x + 1, box.y + 1)).toBe('#fff3a8');
+    expect(await colourAt(page, box.x + 1, box.y + box.height + 20)).toBe(paper);
+  });
+}

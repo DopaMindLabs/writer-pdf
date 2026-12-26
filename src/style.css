@@ -65,14 +65,35 @@ fieldset:disabled {
 [data-controls='small'] button {
   font-size: 12px;
 }
-[data-page-colour='cream'] canvas {
-  filter: sepia(0.13);
+/* From the back: the page colour, the highlights, then the PDF's own ink. */
+[data-page-colour] [role='group'][data-page-number] {
+  isolation: isolate;
+  background: var(--page-white);
 }
-[data-page-colour='grey'] canvas {
-  filter: brightness(0.91);
+[data-page-colour='cream'] [role='group'][data-page-number] {
+  background: var(--page-cream);
 }
+[data-page-colour='grey'] [role='group'][data-page-number] {
+  background: var(--page-grey);
+}
+[data-page-colour='dark'] [role='group'][data-page-number] {
+  background: var(--page-dark);
+}
+[data-page-colour] [data-testid='pdf-highlight-layer'] {
+  z-index: -1;
+  mix-blend-mode: normal;
+}
+[data-page-colour] .react-pdf__Page {
+  /* react-pdf paints its own white behind the page, as an inline style. */
+  background: transparent !important;
+}
+[data-page-colour] canvas {
+  mix-blend-mode: multiply;
+}
+/* Light words on the dark page, dark words on a pale highlight. */
 [data-page-colour='dark'] canvas {
   filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: difference;
 }
 @media (max-width: 740px) {
   .shell {
