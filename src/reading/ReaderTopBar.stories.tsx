@@ -30,3 +30,4 @@ type Story = StoryObj<typeof meta>;
 export const Reading: Story = {};
 export const HighlightsOpen: Story = { args: { open: 'highlights' } };
 export const Bookmarked: Story = { args: { bookmarked: true } };
+export const FullScreen: Story = { args: { fullScreen: true } };

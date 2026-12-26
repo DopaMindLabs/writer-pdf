@@ -33,7 +33,7 @@ export const SETTINGS_SECTIONS: readonly (readonly SettingsEntry[])[] = [
     { id: 'shortcuts', name: 'Shortcuts', icon: 'shortcuts' },
   ],
   [
-    { id: 'zotero', name: 'Zotero', icon: 'link' },
+    { id: 'zotero', name: 'Zotero', icon: 'zotero' },
     { id: 'library', name: 'Library and backup', icon: 'library' },
   ],
 ];

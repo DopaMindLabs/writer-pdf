@@ -35,8 +35,10 @@ for (const { id, title, name } of stories) {
     expect(capitals, 'text is in sentence case').toEqual([]);
 
     for (const theme of THEMES) {
-      await story.evaluate((element, value) => {
+      // Colours fade over to the new theme. Halfway through, they belong to neither.
+      await story.evaluate(async (element, value) => {
         element.setAttribute('data-theme', value);
+        await Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished));
       }, theme);
       const { violations } = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
       const found = violations.map(

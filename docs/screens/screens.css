@@ -154,6 +154,9 @@ a:hover {
   line-height: 16px;
   color: var(--ink-3);
 }
+[aria-current="true"][style*="--rule-s"] .cap {
+  color: var(--ink-2);
+}
 .t {
   font-size: 13px;
   line-height: 18px;

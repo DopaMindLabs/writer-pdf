@@ -3,6 +3,7 @@
 
 @theme inline {
   --color-track: var(--track);
+  --color-row-current: var(--row-current);
   --color-desk: var(--desk);
   --color-swatch-yellow: var(--swatch-yellow);
   --color-swatch-blue: var(--swatch-blue);

@@ -12,6 +12,13 @@ export interface ReaderActionEntry {
   icon: IconName;
 }
 
+/** Takes the place of Full screen while the window fills the screen. */
+export const LEAVE_FULL_SCREEN: ReaderActionEntry = {
+  id: 'fullScreen',
+  name: 'Leave full screen',
+  icon: 'leaveFullScreen',
+};
+
 /** The buttons at the top right. A line separates the two groups. */
 export const READER_ACTIONS: readonly (readonly ReaderActionEntry[])[] = [
   [

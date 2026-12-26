@@ -48,7 +48,7 @@ export const PaperDetails = ({ paper, controller, download }: Props) => {
           Download PDF
         </Action>
       )}
-      <Problem message={queueError && `Could not read pending edits. ${queueError}`} />
+      <Problem message={queueError && `Could not read what is waiting for Zotero. ${queueError}`} />
       <Problem message={error} />
       {ops && ops.length > 0 && (
         <fieldset disabled={disabled}>

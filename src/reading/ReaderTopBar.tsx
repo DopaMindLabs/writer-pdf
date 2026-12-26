@@ -1,7 +1,13 @@
 import { Fragment } from 'react';
 import { IconButton } from '@/ui/IconButton';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
-import { isReaderPanel, READER_ACTIONS, type ReaderAction, type ReaderPanel } from './readerPanels';
+import {
+  isReaderPanel,
+  LEAVE_FULL_SCREEN,
+  READER_ACTIONS,
+  type ReaderAction,
+  type ReaderPanel,
+} from './readerPanels';
 
 export interface ReaderTopBarProps {
   title: string;
@@ -9,6 +15,7 @@ export interface ReaderTopBarProps {
   /** Only one panel is open at a time. */
   open?: ReaderPanel;
   bookmarked?: boolean;
+  fullScreen?: boolean;
   onBack: () => void;
   onAction: (action: ReaderAction) => void;
 }
@@ -17,6 +24,7 @@ export const ReaderTopBar = ({
   title,
   open,
   bookmarked,
+  fullScreen,
   onBack,
   onAction,
   actions,
@@ -42,6 +50,7 @@ export const ReaderTopBar = ({
           {index ? <ToolbarDivider /> : null}
           {group
             .filter((a) => !actions || actions.includes(a.id) || a.id === 'more')
+            .map((a) => (a.id === 'fullScreen' && fullScreen ? LEAVE_FULL_SCREEN : a))
             .map(({ id, name, icon }) => (
               <IconButton
                 key={id}

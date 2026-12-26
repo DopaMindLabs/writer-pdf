@@ -213,7 +213,7 @@ test('a Zotero note is edited in place', async ({ page }) => {
 
 test('the reader surfaces a queue error and blocks edits', async ({ page }) => {
   await open(page, 'shared-with-writer-zotero-paper--queue-unavailable');
-  await expect(page.getByRole('alert')).toContainText('Could not read pending edits');
+  await expect(page.getByRole('alert')).toContainText('Could not read what is waiting for Zotero');
   await page.getByText('Edit reference').click();
   await expect(page.getByRole('textbox', { name: 'Title', exact: true })).toBeDisabled();
 });

@@ -10,6 +10,8 @@ svg[data-theme='light'] {
 
 :root {
   --track: #{map.get(ui.$light, rule)};
+  /* The fill of the row someone is on. High contrast keeps the page colour and its bar. */
+  --row-current: #{map.get(ui.$light, rule-s)};
   --desk: #f4f4f4;
   /* Colour choices look the same in every theme. */
   @each $name in 'yellow', 'blue', 'green', 'pink', 'ash' {
@@ -32,15 +34,18 @@ svg[data-theme='light'] {
 
 [data-theme='dark'] {
   --track: #{map.get(ui.$dark, rule)};
+  --row-current: #{map.get(ui.$dark, rule-s)};
   --desk: #0a0a0a;
 }
 
 [data-theme='hc-light'] {
-  --track: #b3b3b3;
+  --track: #{map.get(ui.$light, ink-4)};
+  --row-current: #{map.get(ui.$hc-light, paper-2)};
   --desk: #{map.get(ui.$hc-light, paper)};
 }
 
 [data-theme='hc-dark'] {
-  --track: #595959;
+  --track: #{map.get(ui.$dark, ink-4)};
+  --row-current: #{map.get(ui.$hc-dark, paper-2)};
   --desk: #{map.get(ui.$hc-dark, paper)};
 }

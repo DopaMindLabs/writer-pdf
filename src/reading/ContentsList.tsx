@@ -24,7 +24,7 @@ export const ContentsList = ({ entries, page, onOpen }: ContentsListProps) => {
               ROW,
               entry.level ? 'pl-9' : 'pl-5',
               entry === current
-                ? 'bg-rule-s font-medium text-ink shadow-[inset_2px_0_var(--ink)]'
+                ? 'bg-row-current font-medium text-ink shadow-[inset_2px_0_var(--ink)]'
                 : entry.level
                   ? 'text-ink-2'
                   : 'text-ink',
@@ -34,7 +34,14 @@ export const ContentsList = ({ entries, page, onOpen }: ContentsListProps) => {
             }}
           >
             <span className="flex-1">{entry.title}</span>
-            <span className="text-caption font-normal text-ink-3">{entry.page}</span>
+            <span
+              className={cn(
+                'text-caption font-normal',
+                entry === current ? 'text-ink-2' : 'text-ink-3',
+              )}
+            >
+              {entry.page}
+            </span>
           </ButtonBase>
         </li>
       ))}

@@ -20,8 +20,8 @@ export const Relink = (props: Omit<Props, 'onParent' | 'papers'>) => {
         <div className="mt-4">
           <Group title="Choose the same PDF">
             <p className="pb-3 text-control text-ink-2">
-              Saved notes and pending changes for the old file stay in your research. They will not
-              be sent to a different file.
+              Notes and changes for the old file stay here. They will not be sent to a different
+              file.
             </p>
             <ZoteroBrowser {...props} papers={[]} />
           </Group>

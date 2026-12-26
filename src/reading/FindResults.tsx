@@ -35,12 +35,22 @@ export const FindResults = ({ query, results, current, onCurrentChange }: FindRe
           <li key={result.id}>
             <ButtonBase
               aria-current={index === current ? 'true' : undefined}
-              className={cn(ROW, index === current && 'bg-rule-s shadow-[inset_2px_0_var(--ink)]')}
+              className={cn(
+                ROW,
+                index === current && 'bg-row-current shadow-[inset_2px_0_var(--ink)]',
+              )}
               onClick={() => {
                 onCurrentChange(index);
               }}
             >
-              <span className="block text-caption text-ink-3">{`Page ${String(result.page)}`}</span>
+              <span
+                className={cn(
+                  'block text-caption',
+                  index === current ? 'text-ink-2' : 'text-ink-3',
+                )}
+              >
+                {`Page ${String(result.page)}`}
+              </span>
               <MatchedText text={result.text} query={query} />
             </ButtonBase>
           </li>
