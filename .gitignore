@@ -8,6 +8,8 @@ desktop/target/
 desktop/gen/
 /lib/
 .husky/_/
+.claude/
+CLAUDE.md
 *.tgz
 release-assets/
 storybook-static/
