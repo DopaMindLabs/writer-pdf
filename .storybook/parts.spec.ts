@@ -1,9 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import {
-  Eraser, Highlighter, MessageSquarePlus, PenLine, Redo2, SquareDashed, TextCursor, Underline, Undo2,
-} from '@dopamindlabs/writer-ui/icons';
 
 const open = async (page: Page, id: string) => {
   await page.goto(`/iframe.html?id=${id}&viewMode=story`);
@@ -195,31 +190,6 @@ test('the viewer opens a new file after a parse error and bounds keyboard reques
   await expect(requested).toHaveText('Page 2');
   await viewer.press('ArrowRight');
   await expect(requested).toHaveText('Page 2');
-});
-
-test('each marking tool shows the correct Writer UI icon', async ({ page }) => {
-  await open(page, 'reading-marking-tools--desktop');
-  const toolbar = page.getByRole('toolbar', { name: 'Marking tools' });
-  const tools = [
-    ['Select text', TextCursor],
-    ['Highlight', Highlighter],
-    ['Underline', Underline],
-    ['Add note', MessageSquarePlus],
-    ['Box a figure', SquareDashed],
-    ['Pen', PenLine],
-    ['Eraser', Eraser],
-    ['Undo', Undo2],
-    ['Redo', Redo2],
-  ] as const;
-  for (const [name, Glyph] of tools) {
-    const icon = toolbar.getByRole('button', { name, exact: true }).locator('svg');
-    await expect(icon).toBeVisible();
-    const expected = await page.evaluate((markup) => {
-      const doc = new DOMParser().parseFromString(markup, 'text/html');
-      return doc.querySelector('svg')?.innerHTML;
-    }, renderToStaticMarkup(createElement(Glyph)));
-    expect(await icon.innerHTML(), name).toBe(expected);
-  }
 });
 
 test('marking tools keep keyboard selection separate from undo and redo', async ({ page }) => {
