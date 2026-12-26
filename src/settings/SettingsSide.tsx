@@ -1,4 +1,3 @@
-import { ChevronLeft } from 'lucide-react';
 import { IconButton } from '@/ui/IconButton';
 import { SearchField } from '@/ui/SearchField';
 import { SideNavItem } from '@/ui/SideNavItem';
@@ -22,7 +21,7 @@ export const SettingsSide = (props: SettingsSideProps) => (
     className="flex w-56 shrink-0 flex-col border-r border-rule bg-paper-2"
   >
     <div className="flex items-center gap-1 pt-4.5 pr-5 pb-4 pl-3">
-      <IconButton label="Back to library" icon={ChevronLeft} onClick={props.onBack} />
+      <IconButton label="Back to library" icon="returnToLibrary" onClick={props.onBack} />
       <p className="font-serif text-2xl leading-8 text-ink">Settings</p>
     </div>
     <div className="px-5 pb-4">

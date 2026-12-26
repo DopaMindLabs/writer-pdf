@@ -89,7 +89,7 @@ fieldset:disabled {
     width: 100%;
     z-index: 12;
     max-height: 55dvh;
-    box-shadow: var(--shadow-popover);
+    box-shadow: var(--shadow-overlay-popover);
   }
   .reader header {
     overflow-x: auto;

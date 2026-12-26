@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { X } from 'lucide-react';
 import { Button } from '@/ui/Button';
 import { ChipGroup } from '@/ui/ChipGroup';
 import { IconButton } from '@/ui/IconButton';
@@ -35,7 +34,7 @@ export const AddSeveral = (props: AddSeveralProps) => {
         <h2 id={id} className="font-serif text-[17px] text-ink">
           Add PDFs
         </h2>
-        <IconButton label="Close" icon={X} onClick={props.onCancel} />
+        <IconButton label="Close" icon="close" onClick={props.onCancel} />
       </div>
       <ul className="px-5 pt-2">
         {props.files.map((file) => (

@@ -48,7 +48,11 @@ host's content security policy.
 
 ## Run
 
-Use Node.js 24 and npm. Run `npm ci`, then choose a command.
+Use Node.js 24, npm and Git. Run `npm ci` with lifecycle scripts enabled, then choose a command.
+The standalone app and Storybook use [Writer UI](https://github.com/DopaMindLabs/writer-ui)
+for controls, icons and themes. The build reads the page mark from its web and desktop
+icon folders. Keep Writer UI pinned to a full commit in both npm manifests as a development
+dependency. Hosts that embed the viewer supply their own UI and styles.
 
 | Command | Result |
 | --- | --- |

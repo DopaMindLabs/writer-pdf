@@ -1,5 +1,4 @@
-import { clsx } from 'clsx';
-import { X } from 'lucide-react';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { Cover } from './Cover';
@@ -22,12 +21,12 @@ export const AddFileRow = ({ file, onFix, onLeaveOut }: AddFileRowProps) => {
   const problem = file.state === 'ready' ? undefined : PROBLEM[file.state];
   return (
     <li className="flex h-17 items-center gap-4 border-t border-rule-s first:border-t-0">
-      <span className={clsx('w-9 shrink-0', problem && 'opacity-45')}>
+      <span className={cn('w-9 shrink-0', problem && 'opacity-45')}>
         <Cover picture={file.picture} />
       </span>
       <span className="min-w-0 flex-1">
         <span
-          className={clsx(
+          className={cn(
             'block truncate font-serif text-[15px] leading-5',
             problem ? 'text-ink-3' : 'text-ink',
           )}
@@ -43,7 +42,7 @@ export const AddFileRow = ({ file, onFix, onLeaveOut }: AddFileRowProps) => {
           {problem.fix}
         </Button>
       ) : null}
-      <IconButton label={`Leave out ${file.title}`} icon={X} onClick={onLeaveOut} />
+      <IconButton label={`Leave out ${file.title}`} icon="close" onClick={onLeaveOut} />
     </li>
   );
 };

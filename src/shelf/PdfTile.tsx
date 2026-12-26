@@ -1,5 +1,5 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import type { ReactNode } from 'react';
-import { Ellipsis } from 'lucide-react';
 import { FOCUS_RING } from '@/ui/focusRing';
 import { IconButton } from '@/ui/IconButton';
 import { Cover } from './Cover';
@@ -16,8 +16,7 @@ export interface PdfTileProps {
 
 export const PdfTile = ({ pdf, onOpen, onMenu, menu }: PdfTileProps) => (
   <div className="group relative min-w-0">
-    <button
-      type="button"
+    <ButtonBase
       className={`block w-full cursor-pointer text-left ${FOCUS_RING}`}
       onClick={onOpen}
     >
@@ -26,15 +25,15 @@ export const PdfTile = ({ pdf, onOpen, onMenu, menu }: PdfTileProps) => (
         {pdf.title}
       </span>
       <span className="block text-xs text-ink-3">{readingStatus(pdf)}</span>
-    </button>
+    </ButtonBase>
     <span
       className={`absolute top-2 right-2 flex bg-paper group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100 ${menu ? '' : 'opacity-0'}`}
     >
       <IconButton
         label={`More for ${pdf.title}`}
-        icon={Ellipsis}
+        icon="more"
         aria-expanded={Boolean(menu)}
-        className={menu ? 'bg-ink text-paper hover:text-paper' : undefined}
+        className={menu ? 'bg-ink text-paper enabled:hover:text-paper' : undefined}
         onClick={onMenu}
       />
     </span>

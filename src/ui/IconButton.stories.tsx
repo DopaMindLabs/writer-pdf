@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Highlighter } from 'lucide-react';
 import { IconButton } from './IconButton';
 
 const meta = {
   title: 'Parts/Icon button',
   component: IconButton,
-  args: { label: 'Highlight', icon: Highlighter, onClick: fn() },
+  args: { label: 'Highlight', icon: 'highlight', onClick: fn() },
 } satisfies Meta<typeof IconButton>;
 
 export default meta;

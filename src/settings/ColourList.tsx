@@ -1,4 +1,5 @@
-import { Plus } from 'lucide-react';
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { Icon } from '@dopamindlabs/writer-ui/icon';
 import { FOCUS_RING } from '@/ui/focusRing';
 import { HIGHLIGHT_COLOURS, type HighlightColour, type NamedColour } from '@/ui/highlightColour';
 import { ColourRow } from './ColourRow';
@@ -54,16 +55,15 @@ export const ColourList = ({ colours, onChange }: ColourListProps) => {
         ))}
       </ul>
       {free ? (
-        <button
-          type="button"
+        <ButtonBase
           className={`flex h-13 cursor-pointer items-center gap-3.5 text-sm text-ink ${FOCUS_RING}`}
           onClick={() => {
             onChange([...colours, { id: crypto.randomUUID(), colour: free, name: 'New colour' }]);
           }}
         >
-          <Plus aria-hidden="true" size={14} strokeWidth={1.5} />
+          <Icon icon="add" size={14} strokeWidth={1.5} />
           Add a colour
-        </button>
+        </ButtonBase>
       ) : null}
     </>
   );

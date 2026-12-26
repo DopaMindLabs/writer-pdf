@@ -3,7 +3,6 @@ import { fn } from 'storybook/test';
 import { Held } from '@/stories/Held';
 import { SAMPLE_HIGHLIGHTS } from '@/stories/samples/sampleReading';
 import { DEFAULT_COLOUR_NAMES, type HighlightColour } from '@/ui/highlightColour';
-import { ArrowUpDown, Share } from 'lucide-react';
 import { IconButton } from '@/ui/IconButton';
 import { ColourFilter } from './ColourFilter';
 import { SidePanel } from './SidePanel';
@@ -27,8 +26,8 @@ export const Panel: Story = {
         onClose={fn()}
         actions={
           <>
-            <IconButton label="Sort" icon={ArrowUpDown} />
-            <IconButton label="Export highlights" icon={Share} />
+            <IconButton label="Sort" icon="sortOrder" />
+            <IconButton label="Export highlights" icon="share" />
           </>
         }
       >

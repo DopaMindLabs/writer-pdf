@@ -1,3 +1,4 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import type { Book } from '@/library';
 import type { CellProps } from './screen.types';
 import { Button } from '@/ui/Button';
@@ -17,14 +18,14 @@ export const BookPreview = ({
 }) =>
   simple ? (
     <div className="flex items-center justify-between border-b border-rule py-3">
-      <button
+      <ButtonBase
         className="text-left font-serif"
         onClick={() => {
           open(b);
         }}
       >
         {b.paper.title}
-      </button>
+      </ButtonBase>
       <Button onClick={show}>More</Button>
     </div>
   ) : (

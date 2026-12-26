@@ -191,3 +191,33 @@ test('the viewer opens a new file after a parse error and bounds keyboard reques
   await viewer.press('ArrowRight');
   await expect(requested).toHaveText('Page 2');
 });
+
+test('marking tools keep keyboard selection separate from undo and redo', async ({ page }) => {
+  await open(page, 'reading-marking-tools--tablet');
+  const toolbar = page.getByRole('toolbar', { name: 'Marking tools' });
+  const button = (name: string) => toolbar.getByRole('button', { name, exact: true });
+  await expect(button('Select text')).toHaveAttribute('aria-pressed', 'true');
+  await button('Add note').press('Space');
+  await expect(button('Add note')).toBeFocused();
+  await expect(button('Add note')).toHaveAttribute('aria-pressed', 'true');
+  await expect(button('Select text')).toHaveAttribute('aria-pressed', 'false');
+  for (const name of ['Undo', 'Redo']) {
+    await expect(button(name)).not.toHaveAttribute('aria-pressed');
+  }
+});
+
+test('a hidden tool stays available for keyboard reordering', async ({ page }) => {
+  await open(page, 'settings-buttons--default');
+  const note = page.getByRole('switch', { name: 'Show Add note' });
+  await expect(note).toHaveText('Add note');
+  await expect(note).toBeChecked();
+  await note.press('Space');
+  await expect(note).not.toBeChecked();
+  await expect(note).toBeFocused();
+  const move = page.getByRole('button', { name: 'Move Add note' });
+  await move.press('ArrowUp');
+  await expect(move).toBeFocused();
+  await expect(note).not.toBeChecked();
+  const tools = page.getByRole('list', { name: 'Tools' });
+  await expect(tools.getByRole('switch').nth(2)).toHaveAccessibleName('Show Add note');
+});

@@ -1,4 +1,5 @@
-import { clsx } from 'clsx';
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from '@/ui/focusRing';
 import type { PageColour } from './settings.types';
 
@@ -19,9 +20,8 @@ export const PageColourPicker = ({ value, onChange }: PageColourPickerProps) => 
     {PAGES.map((page) => {
       const chosen = page.value === value;
       return (
-        <button
+        <ButtonBase
           key={page.value}
-          type="button"
           aria-pressed={chosen}
           className={`min-w-14 flex-1 cursor-pointer text-left ${FOCUS_RING}`}
           onClick={() => {
@@ -30,7 +30,7 @@ export const PageColourPicker = ({ value, onChange }: PageColourPickerProps) => 
         >
           <span
             aria-hidden="true"
-            className={clsx(
+            className={cn(
               'block h-14 text-center font-serif text-[22px] leading-14',
               page.look,
               chosen ? 'outline-2 outline-offset-2 outline-ink' : 'outline outline-rule',
@@ -39,11 +39,11 @@ export const PageColourPicker = ({ value, onChange }: PageColourPickerProps) => 
             Aa
           </span>
           <span
-            className={clsx('mt-2 block text-xs', chosen ? 'font-medium text-ink' : 'text-ink-3')}
+            className={cn('mt-2 block text-xs', chosen ? 'font-medium text-ink' : 'text-ink-3')}
           >
             {page.name}
           </span>
-        </button>
+        </ButtonBase>
       );
     })}
   </div>

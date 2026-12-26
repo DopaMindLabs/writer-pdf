@@ -1,27 +1,18 @@
-import {
-  Eraser,
-  Highlighter,
-  MessageSquarePlus,
-  PenLine,
-  SquareDashed,
-  TextCursor,
-  Underline,
-  type LucideIcon,
-} from 'lucide-react';
+import type { IconName } from '@dopamindlabs/writer-ui/icon';
 import type { MarkingTool } from './reading.types';
 
 export interface MarkingToolEntry {
   id: MarkingTool;
   name: string;
-  icon: LucideIcon;
+  icon: IconName;
 }
 
 export const MARKING_TOOLS: readonly MarkingToolEntry[] = [
-  { id: 'select', name: 'Select text', icon: TextCursor },
-  { id: 'highlight', name: 'Highlight', icon: Highlighter },
-  { id: 'underline', name: 'Underline', icon: Underline },
-  { id: 'note', name: 'Add note', icon: MessageSquarePlus },
-  { id: 'box', name: 'Box a figure', icon: SquareDashed },
-  { id: 'pen', name: 'Pen', icon: PenLine },
-  { id: 'eraser', name: 'Eraser', icon: Eraser },
+  { id: 'select', name: 'Select text', icon: 'selectText' },
+  { id: 'highlight', name: 'Highlight', icon: 'highlight' },
+  { id: 'underline', name: 'Underline', icon: 'underline' },
+  { id: 'note', name: 'Add note', icon: 'addNote' },
+  { id: 'box', name: 'Box a figure', icon: 'boxSelect' },
+  { id: 'pen', name: 'Pen', icon: 'pen' },
+  { id: 'eraser', name: 'Eraser', icon: 'erase' },
 ];

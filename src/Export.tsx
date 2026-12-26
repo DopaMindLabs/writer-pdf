@@ -1,3 +1,4 @@
+import { Button } from '@/ui/Button';
 import { bookReference } from './bookReference';
 import { cite, handOffSchema, toBibtex, toRis } from '@dopamindlabs/writer-pdf/citations';
 import { useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
@@ -122,11 +123,11 @@ export const Export = (props: Props) => {
       <h3>Export</h3>
       <p>{cited.entry}</p>
       {!!cited.missing.length && <p>Missing {cited.missing.join(', ')}</p>}
-      <fieldset disabled={busy}>
+      <fieldset disabled={busy} className="flex flex-wrap gap-1.5">
         {actions.map(([label, execute]) => (
-          <button key={label} onClick={execute}>
+          <Button key={label} onClick={execute}>
             {label}
-          </button>
+          </Button>
         ))}
       </fieldset>
       {error && <p role="alert">{error}</p>}

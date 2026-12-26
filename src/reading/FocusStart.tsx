@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { X } from 'lucide-react';
 import { fieldSetter } from '@/settings/fieldSetter';
 import { FOCUS_MINUTES, FOCUS_READ } from '@/settings/focusChoices';
 import { FocusToolPicker } from '@/settings/FocusToolPicker';
@@ -32,7 +31,7 @@ export const FocusStart = (props: FocusStartProps) => {
         <h2 id={id} className="font-serif text-[17px] text-ink">
           Focus
         </h2>
-        <IconButton label="Close" icon={X} onClick={props.onCancel} />
+        <IconButton label="Close" icon="close" onClick={props.onCancel} />
       </div>
       <div className="flex flex-col gap-5.5 px-6 py-5.5">
         <TextField
