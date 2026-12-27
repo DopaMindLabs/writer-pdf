@@ -20,7 +20,7 @@ export const BookDetails = ({
 }) => {
   const { run, error } = useTask();
   return (
-    <aside className="controls details">
+    <aside className="details text-field wrap-anywhere">
       <Button className="my-1 mr-1.5" onClick={close}>Close details</Button>
       <h2 className="title-window text-ink">{book.paper.title}</h2>
       {book.paper.state === 'archived' && (

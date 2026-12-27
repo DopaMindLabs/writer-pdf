@@ -1,4 +1,4 @@
-import { Label } from '@dopamindlabs/writer-ui/Label';
+import { LabelledField } from '@/ui/LabelledField';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { Button } from '@/ui/Button';
@@ -39,37 +39,35 @@ const useEditor = (mark: Mark, book: Book) => {
 export const MarkEditor = ({ mark, book }: { readonly mark: Mark; readonly book: Book }) => {
   const { note, set, tags, tag, color, tint, save, remove, error, run } = useEditor(mark, book);
   return (
-    <section className="controls">
-      <Label weight="regular">
-        Comment
+    <section>
+      <LabelledField label="Comment">
         <TextArea
           rows={2}
-          className="text-field leading-6"
+          className="mt-1 text-field leading-6"
           value={note}
           onChange={(e) => {
             set(e.target.value);
           }}
         />
-      </Label>
-      <Label weight="regular">
-        Tags
+      </LabelledField>
+      <LabelledField label="Tags">
         <TextField
           value={tags}
           onChange={(e) => {
             tag(e.target.value);
           }}
         />
-      </Label>
-      <Label weight="regular">
-        Colour
+      </LabelledField>
+      <LabelledField label="Colour">
         <input
           type="color"
+          className="mt-1 h-8 w-full border border-rule bg-paper p-1"
           value={color}
           onChange={(e) => {
             tint(e.target.value);
           }}
         />
-      </Label>
+      </LabelledField>
       <Button
         className="my-1 mr-1.5"
         onClick={() => {

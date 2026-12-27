@@ -156,12 +156,10 @@ export class ResearchController {
     return next.paper;
   };
   start() {
-    if (typeof BroadcastChannel !== 'undefined') {
-      this.channel = new BroadcastChannel('writer-zotero-connection');
-      this.channel.onmessage = (event) => {
-        if (event.data === 'stop') this.background(this.disconnect(false));
-      };
-    }
+    this.channel = new BroadcastChannel('writer-zotero-connection');
+    this.channel.onmessage = (event) => {
+      if (event.data === 'stop') this.background(this.disconnect(false));
+    };
     const refresh = () => {
       if (!document.hidden) this.background(this.sync(false));
     };

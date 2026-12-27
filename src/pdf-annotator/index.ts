@@ -3,7 +3,6 @@ export type {
   AnnotationKind,
   SelectionCapture,
   AnnotatorAnnotation,
-  PdfSelectionCapture,
 } from './core/types.js';
 export {
   rectToNormalized,

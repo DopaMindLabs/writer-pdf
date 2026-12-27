@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @import './ui/tokens.css';
-@import './ui/controls.css';
 @import '@fontsource/geist/latin-400.css';
 @import '@fontsource/geist/latin-500.css';
 @import '@fontsource/source-serif-4/latin-400.css';
@@ -38,9 +37,12 @@ button:disabled,
 fieldset:disabled {
   opacity: 0.62;
 }
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+@layer base {
+  /* For plain elements. The shared parts bring their own. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
 }
 [role='alert']:not(.zotero *) {
   color: var(--ink);

@@ -32,7 +32,7 @@ export const ReaderPanel = (props: Reading) => {
     more: <MorePanel {...props} />,
   } satisfies Record<PanelName, React.ReactNode>;
   return (
-    <aside className="details controls">
+    <aside className="details text-field wrap-anywhere">
       <Button className="my-1 mr-1.5" onClick={hide}>Close panel</Button>
       {v.panel && panels[v.panel]}
     </aside>

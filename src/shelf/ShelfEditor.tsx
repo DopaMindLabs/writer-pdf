@@ -1,4 +1,4 @@
-import { Label } from '@dopamindlabs/writer-ui/Label';
+import { LabelledField } from '@/ui/LabelledField';
 import { NativeSelect } from '@dopamindlabs/writer-ui/Select';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
@@ -13,8 +13,7 @@ export const ShelfEditor = ({ book }: { readonly book: Book }) => {
   };
   return (
     <>
-      <Label weight="regular">
-        Status
+      <LabelledField label="Status">
         <NativeSelect
           options={SHELVES}
           value={book.shelf}
@@ -23,18 +22,16 @@ export const ShelfEditor = ({ book }: { readonly book: Book }) => {
             if (shelf) save({ shelf: shelf.value });
           }}
         />
-      </Label>
-      <Label weight="regular">
-        Local collection
+      </LabelledField>
+      <LabelledField label="Local collection">
         <TextField
           defaultValue={book.collection}
           onBlur={(e) => {
             save({ collection: e.target.value.trim() });
           }}
         />
-      </Label>
-      <Label weight="regular">
-        Local tags
+      </LabelledField>
+      <LabelledField label="Local tags">
         <TextField
           defaultValue={book.tags.join(', ')}
           onBlur={(e) => {
@@ -46,18 +43,17 @@ export const ShelfEditor = ({ book }: { readonly book: Book }) => {
             });
           }}
         />
-      </Label>
-      <Label weight="regular">
-        Private notes
+      </LabelledField>
+      <LabelledField label="Private notes">
         <TextArea
           rows={2}
-          className="text-field leading-6"
+          className="mt-1 text-field leading-6"
           defaultValue={book.privateNote}
           onBlur={(e) => {
             save({ privateNote: e.target.value });
           }}
         />
-      </Label>
+      </LabelledField>
       {error && <p role="alert">{error}</p>}
     </>
   );

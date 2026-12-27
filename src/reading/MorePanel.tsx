@@ -1,4 +1,4 @@
-import { Label } from '@dopamindlabs/writer-ui/Label';
+import { LabelledField } from '@/ui/LabelledField';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { Button } from '@/ui/Button';
 import type { Reading } from './reader.types';
@@ -31,18 +31,17 @@ export const MorePanel = (props: Reading) => {
       >
         Focus
       </Button>
-      <Label weight="regular">
-        Private notes
+      <LabelledField label="Private notes">
         <TextArea
           rows={2}
-          className="text-field leading-6"
+          className="mt-1 text-field leading-6"
           defaultValue={book.privateNote}
           onBlur={(e) => {
             const privateNote = e.target.value;
             props.tools.run(() => editBook(book.paper.id, (b) => ({ ...b, privateNote })));
           }}
         />
-      </Label>
+      </LabelledField>
       <PaperDetails paper={book.paper} controller={controller} />
     </>
   );

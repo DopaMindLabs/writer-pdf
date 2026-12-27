@@ -160,3 +160,21 @@ for (const [name, paper] of [
     expect(await colourAt(page, box.x + 1, box.y + box.height + 20)).toBe(paper);
   });
 }
+
+test('asks for the password of a locked PDF and opens it', async ({ page }) => {
+  await page.goto('/');
+  const files = page.locator('input[type=file]').first();
+  await files.setInputFiles('tests/fixtures/password.pdf');
+  const dialog = page.getByRole('dialog', { name: 'This PDF needs a password' });
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole('alert')).toBeVisible();
+  await files.setInputFiles('tests/fixtures/password.pdf');
+  const password = dialog.getByLabel('Password');
+  await expect(password).toBeFocused();
+  await expect(password).toHaveAttribute('type', 'password');
+  await password.fill('reading');
+  await password.press('Enter');
+  await page.getByRole('button', { name: 'Add and read' }).click();
+  await expect(page.getByText('Page one of the fixture.').first()).toBeVisible();
+});

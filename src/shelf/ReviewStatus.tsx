@@ -1,11 +1,10 @@
-import { Label } from '@dopamindlabs/writer-ui/Label';
+import { LabelledField } from '@/ui/LabelledField';
 import { NativeSelect } from '@dopamindlabs/writer-ui/Select';
 import type { Review } from './review.types';
 import { SHELVES } from './shelves';
 
 export const ReviewStatus = ({ review: r }: { readonly review: Review }) => (
-  <Label weight="regular">
-    Status
+  <LabelledField label="Status">
     <NativeSelect
       options={SHELVES}
       value={r.shelf}
@@ -14,5 +13,5 @@ export const ReviewStatus = ({ review: r }: { readonly review: Review }) => (
         if (s) r.place(s.value);
       }}
     />
-  </Label>
+  </LabelledField>
 );

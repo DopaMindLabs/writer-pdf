@@ -119,10 +119,10 @@ const useExports = ({ book, file, style }: Props) => {
 export const Export = (props: Props) => {
   const { actions, error, busy, cited } = useExports(props);
   return (
-    <section className="controls">
-      <h3>Export</h3>
-      <p>{cited.entry}</p>
-      {!!cited.missing.length && <p>Missing {cited.missing.join(', ')}</p>}
+    <section>
+      <h3 className="pt-4 pb-1.5 text-caption text-ink-3">Export</h3>
+      <p className="mb-2.5">{cited.entry}</p>
+      {!!cited.missing.length && <p className="mb-2.5">Missing {cited.missing.join(', ')}</p>}
       <fieldset disabled={busy} className="flex flex-wrap gap-1.5">
         {actions.map(([label, execute]) => (
           <Button key={label} onClick={execute}>
