@@ -1,5 +1,5 @@
 import type { Reading } from './reader.types';
-import { MARKING_TOOLS } from './markingTools';
+import { MARKING_TOOLS } from './markingToolList';
 import { SelectionTools } from './SelectionTools';
 import { hex } from './colours';
 import { MarkingTools } from './MarkingTools';

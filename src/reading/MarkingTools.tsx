@@ -4,7 +4,7 @@ import { IconButton } from '@/ui/IconButton';
 import { Swatch } from '@/ui/Swatch';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
 import type { ControlSize } from '@/ui/ui.types';
-import { MARKING_TOOLS } from './markingTools';
+import { MARKING_TOOLS } from './markingToolList';
 import type { MarkingTool } from './reading.types';
 
 export interface MarkingToolsProps {
