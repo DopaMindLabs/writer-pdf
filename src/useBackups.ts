@@ -15,8 +15,7 @@ export const useBackups = (schedule: LibraryPreferences['backup'], hasBooks: boo
       await saveBackup();
     };
     const download = () => {
-      const task = 'locks' in navigator ? navigator.locks.request('writer-pdf-backup', check) : check();
-      void task.catch(() => {
+      void navigator.locks.request('writer-pdf-backup', check).catch(() => {
         window.alert('Backup failed. Try Back up now in Library and backup.');
       });
     };
