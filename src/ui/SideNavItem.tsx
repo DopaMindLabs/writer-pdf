@@ -1,19 +1,19 @@
-import { clsx } from 'clsx';
-import type { LucideIcon } from 'lucide-react';
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { Icon, type IconName } from '@dopamindlabs/writer-ui/icon';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 
 export interface SideNavItemProps {
-  icon: LucideIcon;
+  icon: IconName;
   label: string;
   count?: number;
   current: boolean;
   onSelect: () => void;
 }
 
-export const SideNavItem = ({ icon: Icon, label, count, current, onSelect }: SideNavItemProps) => (
-  <button
-    type="button"
+export const SideNavItem = ({ icon, label, count, current, onSelect }: SideNavItemProps) => (
+  <ButtonBase
     aria-current={current ? 'page' : undefined}
-    className={clsx(
+    className={cn(
       'flex w-full cursor-pointer items-center gap-2.5 px-5 py-1.5 text-left text-[13px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink',
       current
         ? 'bg-paper font-medium text-ink shadow-[inset_1px_0_var(--ink)]'
@@ -21,8 +21,8 @@ export const SideNavItem = ({ icon: Icon, label, count, current, onSelect }: Sid
     )}
     onClick={onSelect}
   >
-    <Icon aria-hidden="true" size={14} strokeWidth={1.5} className="shrink-0" />
+    <Icon icon={icon} size={14} strokeWidth={1.5} className="shrink-0" />
     <span className="min-w-0 flex-1 truncate">{label}</span>
     {count === undefined ? null : <span className="text-xs font-normal text-ink-3">{count}</span>}
-  </button>
+  </ButtonBase>
 );

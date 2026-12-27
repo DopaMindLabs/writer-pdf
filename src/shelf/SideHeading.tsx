@@ -1,10 +1,10 @@
-import type { LucideIcon } from 'lucide-react';
+import type { IconName } from '@dopamindlabs/writer-ui/icon';
 import { IconButton } from '@/ui/IconButton';
 
 export interface SideHeadingProps {
   title: string;
   actionLabel: string;
-  actionIcon: LucideIcon;
+  actionIcon: IconName;
   onAction: () => void;
 }
 

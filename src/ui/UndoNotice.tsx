@@ -1,3 +1,4 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 export interface UndoNoticeProps {
   message: string;
   onUndo: () => void;
@@ -9,12 +10,11 @@ export const UndoNotice = ({ message, onUndo }: UndoNoticeProps) => (
     className="inline-flex h-11 items-center gap-3 bg-ink pr-1.5 pl-4.5 text-sm whitespace-nowrap text-paper"
   >
     {message}
-    <button
-      type="button"
+    <ButtonBase
       className="h-11 cursor-pointer px-3 font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-paper"
       onClick={onUndo}
     >
       Undo
-    </button>
+    </ButtonBase>
   </div>
 );

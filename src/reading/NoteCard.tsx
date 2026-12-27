@@ -1,4 +1,4 @@
-import { Tag, Trash2 } from 'lucide-react';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { Button } from '@/ui/Button';
 import type { HighlightColour, NamedColour } from '@/ui/highlightColour';
 import { IconButton } from '@/ui/IconButton';
@@ -35,10 +35,11 @@ export const NoteCard = (props: NoteCardProps) => (
         />
       ))}
       <span className="flex-1" />
-      <IconButton label="Tag" icon={Tag} onClick={props.onTag} />
-      <IconButton label="Delete" icon={Trash2} onClick={props.onDelete} />
+      <IconButton label="Tag" icon="tag" onClick={props.onTag} />
+      <IconButton label="Delete" icon="delete" onClick={props.onDelete} />
     </div>
-    <textarea
+    <TextArea
+      variant="bare"
       aria-label="Note text"
       value={props.note}
       className="my-2 block h-19 w-full resize-none bg-transparent font-serif text-base leading-6 text-ink outline-none focus-visible:shadow-[inset_0_-1px_var(--ink)]"

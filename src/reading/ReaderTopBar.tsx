@@ -1,5 +1,4 @@
 import { Fragment } from 'react';
-import { ChevronLeft, PanelLeft } from 'lucide-react';
 import { IconButton } from '@/ui/IconButton';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
 import { isReaderPanel, READER_ACTIONS, type ReaderAction, type ReaderPanel } from './readerPanels';
@@ -21,10 +20,10 @@ export const ReaderTopBar = ({ title, open, bookmarked, onBack, onAction, action
   };
   return (
     <header className="flex h-11 items-center gap-0.5 border-b border-rule bg-paper px-3">
-      <IconButton label="Library" icon={ChevronLeft} onClick={onBack} />
+      <IconButton label="Library" icon="returnToLibrary" onClick={onBack} />
       <IconButton
         label="Contents and pages"
-        icon={PanelLeft}
+        icon="contents"
         pressed={pressed('contents')}
         onClick={() => {
           onAction('contents');

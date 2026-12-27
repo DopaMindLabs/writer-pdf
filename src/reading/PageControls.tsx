@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Minus, MoveHorizontal, Plus } from 'lucide-react';
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
 import { FOCUS_RING } from '@/ui/focusRing';
 import { IconButton } from '@/ui/IconButton';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
@@ -35,25 +35,23 @@ export const PageControls = (props: PageControlsProps) => {
       aria-label="Page and zoom"
       className="inline-flex items-center gap-0.5 border border-rule bg-paper p-1"
     >
-      <IconButton label="Previous page" icon={ChevronUp} disabled={page <= 1} onClick={turn(-1)} />
-      <button
-        type="button"
+      <IconButton label="Previous page" icon="previousPage" disabled={page <= 1} onClick={turn(-1)} />
+      <ButtonBase
         aria-label={`Page ${place}, go to page`}
         className={NUMBER}
         onClick={props.onGoToPage}
       >
         {place}
-      </button>
-      <IconButton label="Next page" icon={ChevronDown} disabled={page >= pages} onClick={turn(1)} />
+      </ButtonBase>
+      <IconButton label="Next page" icon="nextPage" disabled={page >= pages} onClick={turn(1)} />
       <ToolbarDivider />
       <IconButton
         label="Zoom out"
-        icon={Minus}
+        icon="zoomOut"
         disabled={zoom <= ZOOM_MIN}
         onClick={zoomBy(-ZOOM_STEP)}
       />
-      <button
-        type="button"
+      <ButtonBase
         aria-label={`${percent}, back to 100%`}
         className={`${NUMBER} w-10 px-0`}
         onClick={() => {
@@ -61,14 +59,14 @@ export const PageControls = (props: PageControlsProps) => {
         }}
       >
         {percent}
-      </button>
+      </ButtonBase>
       <IconButton
         label="Zoom in"
-        icon={Plus}
+        icon="zoomIn"
         disabled={zoom >= ZOOM_MAX}
         onClick={zoomBy(ZOOM_STEP)}
       />
-      <IconButton label="Fit width" icon={MoveHorizontal} onClick={props.onFitWidth} />
+      <IconButton label="Fit width" icon="fitWidth" onClick={props.onFitWidth} />
     </div>
   );
 };

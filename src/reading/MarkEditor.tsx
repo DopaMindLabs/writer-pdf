@@ -1,3 +1,7 @@
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { Button } from '@/ui/Button';
 import type { Mark } from '@dopamindlabs/writer-pdf/library';
 import { type Book, controller } from '@/library';
 import { useState } from 'react';
@@ -33,25 +37,27 @@ export const MarkEditor = ({ mark, book }: { readonly mark: Mark; readonly book:
   const { note, set, tags, tag, color, tint, save, remove, error, run } = useEditor(mark, book);
   return (
     <section className="controls">
-      <label>
+      <Label weight="regular">
         Comment
-        <textarea
+        <TextArea
+          rows={2}
+          className="font-sans"
           value={note}
           onChange={(e) => {
             set(e.target.value);
           }}
         />
-      </label>
-      <label>
+      </Label>
+      <Label weight="regular">
         Tags
-        <input
+        <TextField
           value={tags}
           onChange={(e) => {
             tag(e.target.value);
           }}
         />
-      </label>
-      <label>
+      </Label>
+      <Label weight="regular">
         Colour
         <input
           type="color"
@@ -60,17 +66,18 @@ export const MarkEditor = ({ mark, book }: { readonly mark: Mark; readonly book:
             tint(e.target.value);
           }}
         />
-      </label>
-      <button
+      </Label>
+      <Button
+        className="my-1 mr-1.5"
         onClick={() => {
           run(save);
         }}
       >
         Save comment
-      </button>
-      <button onClick={remove} aria-label="Remove highlight">
+      </Button>
+      <Button className="my-1 mr-1.5" onClick={remove} aria-label="Remove highlight">
         Remove highlight
-      </button>
+      </Button>
       {error && <p role="alert">{error}</p>}
     </section>
   );

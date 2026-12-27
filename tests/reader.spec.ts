@@ -109,3 +109,16 @@ test('phone settings keep Zotero optional and a local paper fits the reader', as
   expect(saved.suggestedFilename()).toMatch(/\.zip$/);
   expect(await saved.failure()).toBeNull();
 });
+
+test('clearing a library search returns focus to the search field', async ({ page }) => {
+  await page.goto('/');
+  const search = page.getByRole('searchbox', { name: 'Search every PDF' });
+  await search.fill('climate');
+  await search.press('Tab');
+  const clear = page.getByRole('button', { name: 'Clear search' });
+  await expect(clear).toBeFocused();
+  await clear.press('Enter');
+  await expect(search).toHaveValue('');
+  await expect(search).toBeFocused();
+  await expect(clear).toHaveCount(0);
+});

@@ -1,16 +1,4 @@
-import {
-  ALargeSmall,
-  Link2,
-  Focus,
-  Highlighter,
-  Keyboard,
-  Library,
-  PanelBottom,
-  PenLine,
-  Quote,
-  SunMoon,
-  type LucideIcon,
-} from 'lucide-react';
+import type { IconName } from '@dopamindlabs/writer-ui/icon';
 
 export type SettingsSection =
   | 'reading'
@@ -27,25 +15,25 @@ export type SettingsSection =
 export interface SettingsEntry {
   id: SettingsSection;
   name: string;
-  icon: LucideIcon;
+  icon: IconName;
 }
 
 /** A gap separates one group from the next. */
 export const SETTINGS_SECTIONS: readonly (readonly SettingsEntry[])[] = [
   [
-    { id: 'reading', name: 'Reading', icon: ALargeSmall },
-    { id: 'highlights', name: 'Highlights', icon: Highlighter },
-    { id: 'focus', name: 'Focus', icon: Focus },
-    { id: 'citations', name: 'Citations', icon: Quote },
+    { id: 'reading', name: 'Reading', icon: 'readingLook' },
+    { id: 'highlights', name: 'Highlights', icon: 'highlight' },
+    { id: 'focus', name: 'Focus', icon: 'focus' },
+    { id: 'citations', name: 'Citations', icon: 'cite' },
   ],
   [
-    { id: 'appearance', name: 'Appearance', icon: SunMoon },
-    { id: 'pen', name: 'Pen and touch', icon: PenLine },
-    { id: 'buttons', name: 'Buttons', icon: PanelBottom },
-    { id: 'shortcuts', name: 'Shortcuts', icon: Keyboard },
+    { id: 'appearance', name: 'Appearance', icon: 'appearance' },
+    { id: 'pen', name: 'Pen and touch', icon: 'pen' },
+    { id: 'buttons', name: 'Buttons', icon: 'toolbar' },
+    { id: 'shortcuts', name: 'Shortcuts', icon: 'shortcuts' },
   ],
   [
-    { id: 'zotero', name: 'Zotero', icon: Link2 },
-    { id: 'library', name: 'Library and backup', icon: Library },
+    { id: 'zotero', name: 'Zotero', icon: 'link' },
+    { id: 'library', name: 'Library and backup', icon: 'library' },
   ],
 ];

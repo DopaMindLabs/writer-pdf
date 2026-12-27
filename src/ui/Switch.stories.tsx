@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { Held } from '@/stories/Held';
-import { Switch } from './Switch';
+import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 
 const meta = {
   title: 'Parts/Switch',
-  component: Switch,
+  component: SwitchRow,
   args: { label: 'Show highlights', checked: true, onChange: fn() },
   render: (args) => (
     <Held initial={args.checked}>
-      {(checked, onChange) => <Switch {...args} checked={checked} onChange={onChange} />}
+      {(checked, onChange) => <SwitchRow {...args} checked={checked} onChange={onChange} />}
     </Held>
   ),
-} satisfies Meta<typeof Switch>;
+} satisfies Meta<typeof SwitchRow>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

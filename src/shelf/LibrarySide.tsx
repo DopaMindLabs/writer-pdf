@@ -1,17 +1,4 @@
-import {
-  Book,
-  BookCheck,
-  BookOpen,
-  Folder,
-  FolderPlus,
-  Highlighter,
-  Library,
-  Plus,
-  Settings,
-  Tag,
-  Trash2,
-  type LucideIcon,
-} from 'lucide-react';
+import type { IconName } from '@dopamindlabs/writer-ui/icon';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { SearchField } from '@/ui/SearchField';
@@ -28,7 +15,7 @@ export interface LibrarySideProps {
   actions: LibrarySideActions;
 }
 
-type Row = readonly [id: string, icon: LucideIcon, name: string, count: number];
+type Row = readonly [id: string, icon: IconName, name: string, count: number];
 
 /** Recently removed shows only while something is in it. */
 export const LibrarySide = (props: LibrarySideProps) => {
@@ -53,34 +40,34 @@ export const LibrarySide = (props: LibrarySideProps) => {
       <p className="px-5 pt-5 pb-4.5 font-serif text-2xl leading-7 text-ink">PDF</p>
       <div className="flex flex-col gap-2 px-5 pb-5">
         <SearchField label="Search every PDF" value={query} onChange={actions.onSearch} />
-        <Button kind="primary" icon={Plus} onClick={actions.onAdd}>
+        <Button kind="primary" icon="add" onClick={actions.onAdd}>
           Add PDF
         </Button>
       </div>
-      {row(['all', Library, 'All PDFs', counts.all])}
-      {row(['highlights', Highlighter, 'Highlights', counts.highlights])}
+      {row(['all', 'library', 'All PDFs', counts.all])}
+      {row(['highlights', 'highlight', 'Highlights', counts.highlights])}
       <div className="h-3.5" />
-      {row(['reading', BookOpen, 'Reading', counts.reading])}
-      {row(['toRead', Book, 'To read', counts.toRead])}
-      {row(['finished', BookCheck, 'Finished', counts.finished])}
+      {row(['reading', 'read', 'Reading', counts.reading])}
+      {row(['toRead', 'toRead', 'To read', counts.toRead])}
+      {row(['finished', 'finishedReading', 'Finished', counts.finished])}
       <SideHeading
         title="Collections"
         actionLabel="New collection"
-        actionIcon={FolderPlus}
+        actionIcon="newCollection"
         onAction={actions.onNewCollection}
       />
-      {collections.map(({ id, name, count }) => row([id, Folder, name, count]))}
+      {collections.map(({ id, name, count }) => row([id, 'collection', name, count]))}
       <SideHeading
         title="Tags"
         actionLabel="New tag"
-        actionIcon={Plus}
+        actionIcon="add"
         onAction={actions.onNewTag}
       />
-      {tags.map(({ id, name, count }) => row([id, Tag, name, count]))}
+      {tags.map(({ id, name, count }) => row([id, 'tag', name, count]))}
       <span className="flex-1" />
-      {counts.removed ? row(['removed', Trash2, 'Recently removed', counts.removed]) : null}
+      {counts.removed ? row(['removed', 'delete', 'Recently removed', counts.removed]) : null}
       <div className="p-3">
-        <IconButton label="Settings" icon={Settings} onClick={actions.onSettings} />
+        <IconButton label="Settings" icon="settings" onClick={actions.onSettings} />
       </div>
     </nav>
   );

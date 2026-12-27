@@ -1,12 +1,11 @@
+import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { useId } from 'react';
-import { X } from 'lucide-react';
 import { fieldSetter } from '@/settings/fieldSetter';
 import { PAGE_MOVEMENT } from '@/settings/pageMovement';
 import { PageColourPicker } from '@/settings/PageColourPicker';
 import type { ReadingPreferences, SectionProps } from '@/settings/settings.types';
 import { ChipGroup } from '@/ui/ChipGroup';
 import { IconButton } from '@/ui/IconButton';
-import { SwitchLine } from './SwitchLine';
 
 export interface ReadingLookProps extends SectionProps<ReadingPreferences> {
   fade: boolean;
@@ -28,7 +27,7 @@ export const ReadingLook = (props: ReadingLookProps) => {
         <h2 id={id} className="font-serif text-[17px] text-ink">
           Reading look
         </h2>
-        <IconButton label="Close" icon={X} onClick={props.onClose} />
+        <IconButton label="Close" icon="close" onClick={props.onClose} />
       </div>
       <PageColourPicker value={value.pageColour} onChange={set('pageColour')} />
       <div>
@@ -40,18 +39,18 @@ export const ReadingLook = (props: ReadingLookProps) => {
           onChange={set('movement')}
         />
       </div>
-      <div>
-        <SwitchLine
+      <div className="text-[13px]">
+        <SwitchRow
           label="Trim wide margins"
           checked={value.trimMargins}
           onChange={set('trimMargins')}
         />
-        <SwitchLine
+        <SwitchRow
           label="Fade all but this paragraph"
           checked={props.fade}
           onChange={props.onFadeChange}
         />
-        <SwitchLine
+        <SwitchRow
           label="Show highlights"
           checked={value.showHighlights}
           onChange={set('showHighlights')}

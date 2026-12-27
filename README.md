@@ -48,7 +48,11 @@ host's content security policy.
 
 ## Run
 
-Use Node.js 24 and npm. Run `npm ci`, then choose a command.
+Use Node.js 24, npm and Git. Run `npm ci` with lifecycle scripts enabled, then choose a command.
+The standalone app and Storybook use [Writer UI](https://github.com/DopaMindLabs/writer-ui)
+for controls, icons and themes. The build reads the page mark from its web and desktop
+icon folders. Keep Writer UI pinned to a full commit in both npm manifests as a development
+dependency. Hosts that embed the viewer supply their own UI and styles.
 
 | Command | Result |
 | --- | --- |
@@ -85,7 +89,9 @@ The group **Guides** holds the [design guide](docs/design-guide.md), the
 [Zotero spec](docs/zotero-spec.md). Both specs open with the decisions still to be made.
 
 Parts live in `src/ui`, `src/shelf`, `src/reading` and `src/settings`, each with its story
-beside it. Colours come from `src/ui/tokens.css`. The group **Shared with Writer** shows the
+beside it. Vite compiles the reader’s [SCSS tokens](src/ui/tokens.scss) for both the app and Storybook.
+Fixed previews and colour swatches use Writer UI’s Sass maps. [Tailwind mappings](src/ui/tokens.css)
+stay in CSS. The group **Shared with Writer** shows the
 package components as they look today.
 
 ## Vercel

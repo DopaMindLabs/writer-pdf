@@ -8,7 +8,7 @@
   display: block;
   margin: 10px 0;
 }
-:is(.controls, .zotero) :is(input:not([type='checkbox']), textarea, select) {
+:is(.controls, .zotero) :is(input:not([type='checkbox'], [class]), textarea, select) {
   border: 1px solid var(--rule);
   padding: 6px;
   max-width: 100%;

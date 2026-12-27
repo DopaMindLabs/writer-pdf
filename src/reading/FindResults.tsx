@@ -1,5 +1,5 @@
-import { clsx } from 'clsx';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { IconButton } from '@/ui/IconButton';
 import { MatchedText } from './MatchedText';
 import type { FindResult } from './reading.types';
@@ -27,16 +27,15 @@ export const FindResults = ({ query, results, current, onCurrentChange }: FindRe
         <p role="status" className="flex-1 text-xs text-ink-3">
           {`${String(current + 1)} of ${String(total)}`}
         </p>
-        <IconButton label="Previous result" icon={ChevronUp} onClick={step(-1)} />
-        <IconButton label="Next result" icon={ChevronDown} onClick={step(1)} />
+        <IconButton label="Previous result" icon="previousResult" onClick={step(-1)} />
+        <IconButton label="Next result" icon="nextResult" onClick={step(1)} />
       </div>
       <ol>
         {results.map((result, index) => (
           <li key={result.id}>
-            <button
-              type="button"
+            <ButtonBase
               aria-current={index === current ? 'true' : undefined}
-              className={clsx(
+              className={cn(
                 ROW,
                 index === current && 'bg-paper-2 shadow-[inset_2px_0_var(--ink)]',
               )}
@@ -46,7 +45,7 @@ export const FindResults = ({ query, results, current, onCurrentChange }: FindRe
             >
               <span className="block text-xs text-ink-3">{`Page ${String(result.page)}`}</span>
               <MatchedText text={result.text} query={query} />
-            </button>
+            </ButtonBase>
           </li>
         ))}
       </ol>

@@ -1,4 +1,3 @@
-import { Copy, MessageSquarePlus, Quote, Strikethrough, Underline } from 'lucide-react';
 import type { HighlightColour, NamedColour } from '@/ui/highlightColour';
 import { IconButton } from '@/ui/IconButton';
 import { Swatch } from '@/ui/Swatch';
@@ -41,12 +40,12 @@ export const SelectionTools = ({
         />
       ))}
       <ToolbarDivider />
-      <IconButton label="Underline" icon={Underline} onClick={act('underline')} />
-      <IconButton label="Strike through" icon={Strikethrough} onClick={act('strike')} />
+      <IconButton label="Underline" icon="underline" onClick={act('underline')} />
+      <IconButton label="Strike through" icon="strikethrough" onClick={act('strike')} />
       <ToolbarDivider />
-      <IconButton label="Add note" icon={MessageSquarePlus} onClick={act('note')} />
-      <IconButton label="Copy" icon={Copy} onClick={act('copy')} />
-      <IconButton label="Copy with citation" icon={Quote} onClick={act('cite')} />
+      <IconButton label="Add note" icon="addNote" onClick={act('note')} />
+      <IconButton label="Copy" icon="copy" onClick={act('copy')} />
+      <IconButton label="Copy with citation" icon="cite" onClick={act('cite')} />
     </div>
   );
 };

@@ -1,12 +1,12 @@
-import type { LucideIcon } from 'lucide-react';
+import { Icon, type IconName } from '@dopamindlabs/writer-ui/icon';
 import { DragHandle } from '@/ui/DragHandle';
-import { Switch } from '@/ui/Switch';
+import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { moveItem } from './moveItem';
 
 export interface ButtonChoice {
   id: string;
   name: string;
-  icon: LucideIcon;
+  icon: IconName;
   shown: boolean;
 }
 
@@ -19,10 +19,10 @@ export interface ButtonListProps {
 /** Choose which buttons show, and in which order. */
 export const ButtonList = ({ label, buttons, onChange }: ButtonListProps) => (
   <ul aria-label={label}>
-    {buttons.map(({ id, name, icon: Icon, shown }, index) => (
+    {buttons.map(({ id, name, icon, shown }, index) => (
       <li
         key={id}
-        className="flex h-11 items-center gap-3.5 border-b border-rule-s last:border-b-0"
+        className="flex h-11 items-center gap-3.5 border-b border-rule-s text-sm last:border-b-0 [--control:2.75rem]"
       >
         <DragHandle
           name={name}
@@ -30,10 +30,10 @@ export const ButtonList = ({ label, buttons, onChange }: ButtonListProps) => (
             onChange(moveItem(buttons, index, step));
           }}
         />
-        <Icon aria-hidden="true" size={16} strokeWidth={1.5} className="shrink-0 text-ink-3" />
-        <span className="flex-1 text-sm text-ink">{name}</span>
-        <Switch
-          label={`Show ${name}`}
+        <Icon icon={icon} size={16} strokeWidth={1.5} className="shrink-0 text-ink-3" />
+        <SwitchRow
+          label={name}
+          aria-label={`Show ${name}`}
           checked={shown}
           onChange={(next) => {
             onChange(buttons.map((item) => (item.id === id ? { ...item, shown: next } : item)));

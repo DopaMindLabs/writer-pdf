@@ -1,4 +1,5 @@
-import { clsx } from 'clsx';
+import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { ContentsEntry } from './reading.types';
 
 export interface ContentsListProps {
@@ -17,10 +18,9 @@ export const ContentsList = ({ entries, page, onOpen }: ContentsListProps) => {
     <ol>
       {entries.map((entry) => (
         <li key={entry.title}>
-          <button
-            type="button"
+          <ButtonBase
             aria-current={entry === current ? 'location' : undefined}
-            className={clsx(
+            className={cn(
               ROW,
               entry.level ? 'pl-9' : 'pl-5',
               entry === current
@@ -35,7 +35,7 @@ export const ContentsList = ({ entries, page, onOpen }: ContentsListProps) => {
           >
             <span className="flex-1">{entry.title}</span>
             <span className="text-xs font-normal text-ink-3">{entry.page}</span>
-          </button>
+          </ButtonBase>
         </li>
       ))}
     </ol>

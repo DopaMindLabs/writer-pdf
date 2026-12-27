@@ -1,3 +1,5 @@
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { TextField as WriterTextField } from '@dopamindlabs/writer-ui/TextField';
 import { useId } from 'react';
 
 export interface TextFieldProps {
@@ -10,13 +12,13 @@ export const TextField = ({ label, value, onChange }: TextFieldProps) => {
   const id = useId();
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="block text-xs text-ink-3">
+      <Label htmlFor={id} tone="ink3" weight="regular" className="block text-xs">
         {label}
-      </label>
-      <input
+      </Label>
+      <WriterTextField
         id={id}
         value={value}
-        className="h-8 w-full border-b border-rule bg-transparent text-sm text-ink outline-none focus-visible:border-ink"
+        className="h-8"
         onChange={(event) => {
           onChange(event.target.value);
         }}

@@ -33,7 +33,7 @@ The page being read is the main thing on screen. The app around it is black, whi
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
 | Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
 
-- Values live in `src/ui/tokens.css`, with two high-contrast themes. Never write a colour in a component.
+- Writer UI supplies the base colours and four themes. `src/ui/tokens.scss` adds the desk, page colours and PDF overrides. Keep Tailwind mappings in `src/ui/tokens.css` and colours out of components.
 - `--ink-3` on `--desk` (4.3 to 1) and on `--rule-s` (4.2 to 1) falls short of the 4.5 to 1 that small text needs. Use `--ink-2` there. Some screens still show the lighter grey, such as the page number of the chosen row in [Contents](./screens/contents.html).
 - No brown. Cream exists only as a page colour people choose for reading.
 
@@ -55,7 +55,7 @@ The page being read is the main thing on screen. The app around it is black, whi
 
 ### Status
 
-Only the Zotero screens need these so far. The values are Writer's, and have no token in `src/ui/tokens.css` yet.
+The Zotero screens use these status colours. Writer UI provides the shared status tokens.
 
 | Use | Light | Dark | High contrast |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ The page colour and the app's theme are two separate choices. A dark app can hol
 
 ## 5. Icons
 
-[Lucide](https://lucide.dev/icons) icons, drawn as lines 1.5 px thick. These are the names to import.
+Pass an action name such as `bookmark` or `addNote` to `IconButton`. For standalone symbols use `Icon` from `@dopamindlabs/writer-ui/icon`. Writer UI maps these names to [Lucide](https://lucide.dev/icons) icons. The table lists the artwork for each action. PDF uses a stroke width of 1.5 px.
 
 | Where | Icons |
 | --- | --- |
@@ -150,7 +150,7 @@ The page colour and the app's theme are two separate choices. A dark app can hol
 - Give a new action a new icon. Don't borrow one from this table.
 - Common tools are icons only, each with a name for screen readers and a tooltip.
 - Actions that end something keep their words: Add and read, Save, Done, Cancel, Undo.
-- The app's own icon is a separate piece of work and isn't covered here.
+- The browser and desktop launchers use Writer UI’s page mark.
 
 ## 6. States
 
@@ -257,7 +257,7 @@ Each file in `docs/screens` is one screen. They share `screens.css`. The React p
 | `.pop` as a short message | `MessageCard` |
 | `aside` | `SidePanel` |
 | Colour squares | `Swatch` |
-| `role="switch"` | `Switch` |
+| `role="switch"` | `SwitchRow` |
 | `role="slider"` | `TaperSlider` |
 | `.ttl`, `.t`, `.cap` | Text styles in section 3 |
 | `.pg` | A stand-in for the real page. Use `PdfViewer` |

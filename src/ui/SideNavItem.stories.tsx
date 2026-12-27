@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Library } from 'lucide-react';
 import { SideNavItem } from './SideNavItem';
 
 const meta = {
   title: 'Parts/Side list item',
   component: SideNavItem,
-  args: { icon: Library, label: 'All PDFs', count: 12, current: false, onSelect: fn() },
+  args: { icon: 'library', label: 'All PDFs', count: 12, current: false, onSelect: fn() },
   decorators: [
     (Story) => (
       <div className="w-56 bg-paper-2 py-2">

@@ -1,4 +1,3 @@
-import { X } from 'lucide-react';
 import { IconButton } from '@/ui/IconButton';
 
 export interface FocusBarProps {
@@ -24,6 +23,6 @@ export const FocusBar = ({ question, minutesUsed, minutes, onLeave }: FocusBarPr
     <h1 className="min-w-0 flex-1 truncate pl-7 text-center font-serif text-[15px] text-ink">
       {question}
     </h1>
-    <IconButton label="Leave focus" icon={X} onClick={onLeave} />
+    <IconButton label="Leave focus" icon="close" onClick={onLeave} />
   </header>
 );

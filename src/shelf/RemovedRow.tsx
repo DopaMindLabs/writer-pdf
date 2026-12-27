@@ -1,4 +1,3 @@
-import { Trash2 } from 'lucide-react';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { Cover } from './Cover';
@@ -26,6 +25,6 @@ export const RemovedRow = ({ pdf, onPutBack, onDelete }: RemovedRowProps) => (
     <Button aria-label={`Put back “${pdf.title}”`} onClick={onPutBack}>
       Put back
     </Button>
-    <IconButton label={`Delete “${pdf.title}” for good`} icon={Trash2} onClick={onDelete} />
+    <IconButton label={`Delete “${pdf.title}” for good`} icon="delete" onClick={onDelete} />
   </li>
 );

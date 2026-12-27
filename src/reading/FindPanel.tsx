@@ -1,6 +1,7 @@
 import type { Reading } from './reader.types';
 import { useState } from 'react';
 import { search } from '@dopamindlabs/writer-pdf/search';
+import { SearchField } from '@/ui/SearchField';
 import { FindResults } from '@/reading/FindResults';
 
 export const FindPanel = ({ view, opened }: Reading) => {
@@ -9,12 +10,11 @@ export const FindPanel = ({ view, opened }: Reading) => {
   const results = search(opened.scan.index, query).map((r, i) => ({ text: r.excerpt, id: String(i), page: r.page }));
   return (
     <>
-      <input
-        type="search"
-        aria-label="Find text"
+      <SearchField
+        label="Find text"
         value={query}
-        onChange={(e) => {
-          searchFor(e.target.value);
+        onChange={(text) => {
+          searchFor(text);
           select(0);
         }}
       />

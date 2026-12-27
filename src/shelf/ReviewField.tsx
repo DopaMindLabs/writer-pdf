@@ -1,3 +1,6 @@
+import { Label } from '@dopamindlabs/writer-ui/Label';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+
 export const ReviewField = ({
   label,
   value,
@@ -7,13 +10,13 @@ export const ReviewField = ({
   readonly value: string;
   readonly change: (s: string) => void;
 }) => (
-  <label>
+  <Label weight="regular">
     {label}
-    <input
+    <TextField
       value={value}
       onChange={(e) => {
         change(e.target.value);
       }}
     />
-  </label>
+  </Label>
 );

@@ -6,6 +6,7 @@ import '@fontsource/source-serif-4/400-italic.css';
 import '@fontsource/source-serif-4/500.css';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import './preview.css';
+import '@/ui/tokens.scss';
 import './docs.css';
 
 const themes = [
