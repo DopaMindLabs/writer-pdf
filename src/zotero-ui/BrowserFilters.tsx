@@ -1,14 +1,13 @@
 import { SearchField } from '@dopamindlabs/writer-ui/SearchField';
 import { Select } from '@dopamindlabs/writer-ui/Select';
-import { Toggle } from './Toggle.js';
+import { ToggleChip } from './ToggleChip.js';
 import type { useFilters } from './useFilters.js';
 
 interface Props extends ReturnType<typeof useFilters> {
-  /** Leave out where papers are only picked, not added. */
-  readonly fresh?: { readonly on: boolean; readonly set: (on: boolean) => void };
+  readonly onlyNew?: { readonly on: boolean; readonly onChange: (on: boolean) => void };
 }
 
-export const BrowserFilters = ({ change, term, type, params, collections, fresh }: Props) => (
+export const BrowserFilters = ({ change, term, type, params, collections, onlyNew }: Props) => (
   <form
     className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-2"
     onSubmit={(e) => {
@@ -42,20 +41,20 @@ export const BrowserFilters = ({ change, term, type, params, collections, fresh 
         change({ collection: e.target.value });
       }}
     />
-    {fresh && (
+    {onlyNew && (
       <div role="group" aria-label="Show" className="ml-auto flex gap-1.5">
-        <Toggle
-          on={!fresh.on}
+        <ToggleChip
+          on={!onlyNew.on}
           label="All"
           onPress={() => {
-            fresh.set(false);
+            onlyNew.onChange(false);
           }}
         />
-        <Toggle
-          on={fresh.on}
+        <ToggleChip
+          on={onlyNew.on}
           label="Not added yet"
           onPress={() => {
-            fresh.set(true);
+            onlyNew.onChange(true);
           }}
         />
       </div>

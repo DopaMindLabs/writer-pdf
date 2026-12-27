@@ -21,7 +21,6 @@ export interface NoteCardProps {
   onNoteChange: (note: string) => void;
   onTag: () => void;
   onDelete: () => void;
-  /** For a Zotero paper: a comment goes to Zotero, a private note stays here. */
   kind?: NoteKind;
   onKindChange?: (kind: NoteKind) => void;
   onCancel: () => void;

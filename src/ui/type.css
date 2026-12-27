@@ -1,4 +1,4 @@
-/* Line heights of the shared text styles on the PDF app's screens. A `leading-` class still wins. */
+/* In a layer, so that `leading-` classes win. */
 @layer components {
   .text-caption {
     line-height: 16px;
@@ -11,8 +11,7 @@
   }
 }
 
-/* Titles, and words taken from a PDF. The names don't start with `text-`,
-   because `cn` takes a `text-` name it doesn't know for a colour. */
+/* Not named `text-`: `cn` treats an unknown `text-` class as a colour. */
 @utility title-empty {
   font-family: --theme(--font-serif);
   font-size: 26px;

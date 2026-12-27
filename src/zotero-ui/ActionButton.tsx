@@ -1,9 +1,9 @@
 import { Button, type ButtonProps } from '@dopamindlabs/writer-ui/Button';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
-export type ActionProps = Omit<ButtonProps, 'size'>;
+type Props = Omit<ButtonProps, 'size'>;
 
-export const Action = ({ kind = 'secondary', className, ...rest }: ActionProps) => (
+export const ActionButton = ({ kind = 'secondary', className, ...rest }: Props) => (
   <Button
     kind={kind}
     className={cn(

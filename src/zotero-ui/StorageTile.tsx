@@ -10,7 +10,7 @@ interface Props {
   readonly onChoose: () => void;
 }
 
-export const PlaceTile = ({ icon, title, note, chosen, onChoose }: Props) => (
+export const StorageTile = ({ icon, title, note, chosen, onChoose }: Props) => (
   <ButtonBase
     aria-pressed={chosen}
     className={cn(

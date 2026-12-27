@@ -16,7 +16,10 @@ export interface PdfTileProps {
 
 export const PdfTile = ({ pdf, onOpen, onMenu, menu }: PdfTileProps) => (
   <div className="group relative min-w-0">
-    <ButtonBase className={`block w-full cursor-pointer text-left ${FOCUS_RING}`} onClick={onOpen}>
+    <ButtonBase
+      className={`block w-full cursor-pointer text-left ${FOCUS_RING}`}
+      onClick={onOpen}
+    >
       <Cover picture={pdf.picture} percent={readingPercent(pdf)} />
       <span className="mt-2.5 block title-pdf text-balance text-ink">{pdf.title}</span>
       <span className="block text-caption text-ink-3">{readingStatus(pdf)}</span>

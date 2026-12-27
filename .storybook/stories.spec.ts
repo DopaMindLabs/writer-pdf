@@ -35,7 +35,7 @@ for (const { id, title, name } of stories) {
     expect(capitals, 'text is in sentence case').toEqual([]);
 
     for (const theme of THEMES) {
-      // Colours fade over to the new theme. Halfway through, they belong to neither.
+      // Colours fade between themes, so contrast is only right once they settle.
       await story.evaluate(async (element, value) => {
         element.setAttribute('data-theme', value);
         await Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished));

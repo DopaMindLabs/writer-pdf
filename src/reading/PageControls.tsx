@@ -35,12 +35,7 @@ export const PageControls = (props: PageControlsProps) => {
       aria-label="Page and zoom"
       className="inline-flex items-center gap-0.5 border border-rule bg-paper p-1"
     >
-      <IconButton
-        label="Previous page"
-        icon="previousPage"
-        disabled={page <= 1}
-        onClick={turn(-1)}
-      />
+      <IconButton label="Previous page" icon="previousPage" disabled={page <= 1} onClick={turn(-1)} />
       <ButtonBase
         aria-label={`Page ${place}, go to page`}
         className={NUMBER}

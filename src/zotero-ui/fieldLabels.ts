@@ -1,6 +1,5 @@
 import type { Fields, Item } from '@dopamindlabs/writer-pdf/library';
 
-/** The words people see for the details of a reference. */
 export const FIELD_LABELS = {
   title: 'Title',
   date: 'Date',
@@ -23,7 +22,8 @@ export type TextField = keyof typeof FIELD_LABELS;
 
 export const isTextField = (key: string): key is TextField => key in FIELD_LABELS;
 
-const OTHER_LABELS: Partial<Record<keyof Fields, string>> = {
+const LABELS: Partial<Record<keyof Fields, string>> = {
+  ...FIELD_LABELS,
   creators: 'People',
   tags: 'Tags',
   collections: 'Collections',
@@ -33,10 +33,12 @@ const OTHER_LABELS: Partial<Record<keyof Fields, string>> = {
   annotationColor: 'Colour',
 };
 
-export const labelOf = (key: string) =>
-  isTextField(key) ? FIELD_LABELS[key] : OTHER_LABELS[key as keyof Fields];
+export const labelOf = (key: keyof Fields) => LABELS[key];
 
-const KINDS: Record<string, string> = { note: 'note', annotation: 'highlight', attachment: 'file' };
+const KINDS: Partial<Record<string, string>> = {
+  note: 'note',
+  annotation: 'highlight',
+  attachment: 'file',
+};
 
-/** "note" or "highlight" for the parts of a paper, "reference" for the paper itself. */
 export const kindOf = ({ itemType }: Item) => KINDS[itemType] ?? 'reference';

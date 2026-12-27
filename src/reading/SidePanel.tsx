@@ -5,7 +5,7 @@ import { IconButton } from '@/ui/IconButton';
 export interface SidePanelProps {
   title: string;
   side: 'left' | 'right';
-  /** Shown in place of the title, which then only names the panel. */
+  /** Replaces the visible title. */
   tabs?: ReactNode;
   /** At most two buttons, shown before Close. */
   actions?: ReactNode;

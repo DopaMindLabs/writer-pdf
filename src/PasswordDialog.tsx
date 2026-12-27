@@ -3,7 +3,11 @@ import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { Button } from '@/ui/Button';
 import { LabelledField } from '@/ui/LabelledField';
 
-export const PasswordDialog = ({ onAnswer }: { readonly onAnswer: (password?: string) => void }) => {
+export const PasswordDialog = ({
+  onAnswer,
+}: {
+  readonly onAnswer: (password?: string) => void;
+}) => {
   const id = useId();
   return (
     <dialog
@@ -26,9 +30,18 @@ export const PasswordDialog = ({ onAnswer }: { readonly onAnswer: (password?: st
         <h2 id={id} className="title-message">
           This PDF needs a password
         </h2>
-        <p className="mt-2.5 text-control leading-5 text-ink-2">The password stays on this device.</p>
+        <p className="mt-2.5 text-control leading-5 text-ink-2">
+          The password stays on this device.
+        </p>
         <LabelledField label="Password">
-          <TextField name="password" type="password" autoComplete="off" required autoFocus className="h-8" />
+          <TextField
+            name="password"
+            type="password"
+            autoComplete="off"
+            required
+            autoFocus
+            className="h-8"
+          />
         </LabelledField>
         <div className="flex justify-end gap-2.5 pt-2.5">
           <Button

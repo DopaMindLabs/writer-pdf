@@ -101,8 +101,7 @@ test('bookmarking keeps the active reader panel open', async ({ page }) => {
   await bookmark.click();
   await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Highlights and notes' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
+    'aria-pressed', 'true',
   );
   await bookmark.click();
   await expect(bookmark).toHaveAttribute('aria-pressed', 'false');
@@ -232,9 +231,7 @@ test('keeping a local title returns the conflict to the queue', async ({ page })
   await expect(page.getByRole('heading', { name: 'Patterns of motion in water' })).toBeVisible();
 });
 
-test('the viewer opens a new file after a parse error and bounds keyboard requests', async ({
-  page,
-}) => {
+test('the viewer opens a new file after a parse error and bounds keyboard requests', async ({ page }) => {
   await open(page, 'shared-with-writer-pdf-viewer--choose-file');
   const input = page.getByLabel('Choose a PDF');
   await input.setInputFiles('tests/fixtures/corrupt.pdf');

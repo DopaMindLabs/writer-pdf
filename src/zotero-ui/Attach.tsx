@@ -1,5 +1,5 @@
 import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 
 export const Attach = ({ set }: { readonly set: (file?: File) => void }) => (
   <FileInputTrigger
@@ -9,9 +9,9 @@ export const Attach = ({ set }: { readonly set: (file?: File) => void }) => (
     }}
   >
     {(open) => (
-      <Action kind="primary" onClick={open}>
+      <ActionButton kind="primary" onClick={open}>
         Attach a PDF
-      </Action>
+      </ActionButton>
     )}
   </FileInputTrigger>
 );

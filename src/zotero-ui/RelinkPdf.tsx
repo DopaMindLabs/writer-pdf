@@ -1,22 +1,21 @@
 import { useState } from 'react';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { Group } from './Group.js';
 import { ZoteroBrowser } from './ZoteroBrowser.js';
 import type { Props } from './browser.types.js';
 
-/** The file has gone from Zotero. Point the paper at the same file again. */
-export const Relink = (props: Omit<Props, 'onParent' | 'papers'>) => {
-  const [pick, show] = useState(false);
+export const RelinkPdf = (props: Omit<Props, 'onParent' | 'papers'>) => {
+  const [picking, setPicking] = useState(false);
   return (
     <div className="zotero mt-4">
-      <Action
+      <ActionButton
         onClick={() => {
-          show(!pick);
+          setPicking(!picking);
         }}
       >
         Find the PDF again
-      </Action>
-      {pick && (
+      </ActionButton>
+      {picking && (
         <div className="mt-4">
           <Group title="Choose the same PDF">
             <p className="pb-3 text-control text-ink-2">

@@ -3,24 +3,23 @@ import type { Props } from './connection.types.js';
 import { useTask } from './useTask.js';
 import { useConnection } from './useConnection.js';
 import { Access } from './Access.js';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { DesktopAccess } from './DesktopAccess.js';
 import { DesktopHelp } from './DesktopHelp.js';
 import { Group } from './Group.js';
-import { Problem } from './Problem.js';
+import { ErrorMessage } from './ErrorMessage.js';
 import { Row } from './Row.js';
 import { SignIn } from './SignIn.js';
-import { lastSync } from './lastSync.js';
+import { formatLastSync } from './formatLastSync.js';
 
-const showDisconnect = ({ client, error, busy }: ConnectionState) =>
-  Boolean(client) || Boolean(error) || busy;
+const showDisconnect = ({ client, error, busy }: ConnectionState) => Boolean(client) || Boolean(error) || busy;
 
 const progressMessage = ({ client, disconnecting }: ConnectionState) => {
   if (disconnecting) return 'Disconnecting from Zotero…';
   return client ? 'Syncing…' : 'Connecting to Zotero…';
 };
 
-const waiting = (pending: number) => {
+const pendingLabel = (pending: number) => {
   if (!pending) return 'None';
   return pending === 1 ? '1 change' : `${String(pending)} changes`;
 };
@@ -39,16 +38,16 @@ export const ZoteroSettings = (props: Props) => {
             {client.server !== 'cloud' && <DesktopAccess controller={controller} run={run} />}
           </Access>
           <Group title="Changes">
-            <Row label="Waiting to send" value={waiting(pending)} />
-            <Row label="Last sync" value={lastSync(last)}>
-              <Action
+            <Row label="Waiting to send" value={pendingLabel(pending)} />
+            <Row label="Last sync" value={formatLastSync(last)}>
+              <ActionButton
                 disabled={busy}
                 onClick={() => {
                   run(() => controller.sync());
                 }}
               >
                 Sync now
-              </Action>
+              </ActionButton>
             </Row>
           </Group>
         </>
@@ -58,8 +57,8 @@ export const ZoteroSettings = (props: Props) => {
           {progressMessage(connection)}
         </p>
       )}
-      <Problem message={taskError} />
-      <Problem message={error} />
+      <ErrorMessage message={taskError} />
+      <ErrorMessage message={error} />
       {error && !client && canUseDesktop() && <DesktopHelp />}
       {!disconnecting && showDisconnect(connection) && (
         <Group title="Leave">
@@ -67,13 +66,13 @@ export const ZoteroSettings = (props: Props) => {
             label="Papers and highlights you have added stay here"
             note={client && 'Download any PDFs you need first.'}
           >
-            <Action
+            <ActionButton
               onClick={() => {
                 run(() => controller.disconnect());
               }}
             >
               Disconnect
-            </Action>
+            </ActionButton>
           </Row>
         </Group>
       )}

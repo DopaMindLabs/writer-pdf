@@ -1,29 +1,28 @@
 import { useState } from 'react';
 import type { Fields, Item } from '@dopamindlabs/writer-pdf/library';
 import type { Client } from '@dopamindlabs/writer-pdf/zotero';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { ReferenceForm } from './ReferenceForm.js';
 
 interface Props {
   readonly item: Item;
   readonly client?: Client;
   readonly save: (patch: Fields) => void;
-  /** The details can still be read. */
   readonly disabled: boolean;
 }
 
 export const EditReference = ({ disabled, ...form }: Props) => {
-  const [open, show] = useState(false);
+  const [open, setOpen] = useState(false);
   return (
     <div>
-      <Action
+      <ActionButton
         aria-expanded={open}
         onClick={() => {
-          show(!open);
+          setOpen(!open);
         }}
       >
         Edit reference
-      </Action>
+      </ActionButton>
       {open && (
         <fieldset disabled={disabled}>
           <ReferenceForm {...form} />

@@ -2,15 +2,15 @@ import type { Paper } from '@dopamindlabs/writer-pdf/library';
 import type { Props, Change } from './paperDetails.types.js';
 import { useQueue } from './useQueue.js';
 import { useTask } from './useTask.js';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { ChangeList } from './ChangeList.js';
 import { EditReference } from './EditReference.js';
-import { Facts } from './Facts.js';
-import { Problem } from './Problem.js';
+import { ReferenceFacts } from './ReferenceFacts.js';
+import { ErrorMessage } from './ErrorMessage.js';
 import { queueEdit, type Client } from '@dopamindlabs/writer-pdf/zotero';
 import { Recovery } from './Recovery.js';
 import { Notes } from './Notes.js';
-import { Standing } from './Standing.js';
+import { PaperStatus } from './PaperStatus.js';
 
 const accountClient = (client: Client | undefined, account: string) =>
   client?.account === account ? client : undefined;
@@ -36,20 +36,20 @@ export const PaperDetails = ({ paper, controller, download }: Props) => {
   return (
     <section className="zotero flex flex-col gap-4" aria-label="Saved research">
       <h3 className="text-heading break-words text-ink">{paper.title}</h3>
-      {reference && <Facts item={reference} />}
-      <Standing paper={paper} client={active} />
+      {reference && <ReferenceFacts item={reference} />}
+      <PaperStatus paper={paper} client={active} />
       {download && canDownload(!!active, source.referenceOnly) && (
-        <Action
+        <ActionButton
           className="self-start"
           onClick={() => {
             run(download);
           }}
         >
           Download PDF
-        </Action>
+        </ActionButton>
       )}
-      <Problem message={queueError && `Could not read what is waiting for Zotero. ${queueError}`} />
-      <Problem message={error} />
+      <ErrorMessage message={queueError && `Could not read what is waiting for Zotero. ${queueError}`} />
+      <ErrorMessage message={error} />
       {ops && ops.length > 0 && (
         <fieldset disabled={disabled}>
           <ChangeList ops={ops} change={change} />

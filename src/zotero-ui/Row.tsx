@@ -5,7 +5,6 @@ interface Props {
   readonly label: string;
   readonly note?: string;
   readonly value?: string;
-  /** A button at the end of the row. */
   readonly children?: ReactNode;
 }
 

@@ -26,10 +26,7 @@ const useEditor = (mark: Mark, book: Book) => {
       }),
     );
   const remove = () => {
-    if (
-      mark.remoteKey &&
-      !window.confirm('Delete this annotation from Zotero? You can recover it for 30 days.')
-    )
+    if (mark.remoteKey && !window.confirm('Delete this annotation from Zotero? You can recover it for 30 days.'))
       return;
     run(() => controller.change(book.paper.id, (s) => deleteMark(s, mark, true)));
   };

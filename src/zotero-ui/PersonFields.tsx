@@ -5,11 +5,11 @@ import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 export type Creator = NonNullable<Item['creators']>[number];
 
-const KINDS = ['author', 'editor', 'translator', 'contributor'];
+const CREATOR_TYPES = ['author', 'editor', 'translator', 'contributor'];
 
-// Zotero writes its kinds as one word, such as "seriesEditor".
-const spoken = (kind: string) => {
-  const words = kind.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
+// Zotero names its types in camel case, such as seriesEditor.
+const creatorTypeLabel = (type: string) => {
+  const words = type.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`);
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
@@ -21,8 +21,10 @@ interface Props {
   readonly onRemove: () => void;
 }
 
-export const Person = ({ person, onChange, onRemove }: Props) => {
-  const kinds = KINDS.includes(person.creatorType) ? KINDS : [...KINDS, person.creatorType];
+export const PersonFields = ({ person, onChange, onRemove }: Props) => {
+  const types = CREATOR_TYPES.includes(person.creatorType)
+    ? CREATOR_TYPES
+    : [...CREATOR_TYPES, person.creatorType];
   const parts =
     person.name === undefined ? (['firstName', 'lastName'] as const) : (['name'] as const);
   return (
@@ -30,7 +32,7 @@ export const Person = ({ person, onChange, onRemove }: Props) => {
       <Select
         aria-label="Kind of person"
         value={person.creatorType}
-        options={kinds.map((value) => ({ value, label: spoken(value) }))}
+        options={types.map((value) => ({ value, label: creatorTypeLabel(value) }))}
         className="h-8 w-26 shrink-0 pointer-coarse:h-11 [&_select]:cursor-pointer [&_select]:text-control"
         onChange={(event) => {
           onChange({ ...person, creatorType: event.target.value });

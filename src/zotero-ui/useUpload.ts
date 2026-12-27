@@ -12,9 +12,9 @@ import type { AddPdfProps } from './addPdf.types.js';
 
 export const useUpload = ({ client, file, scope, papers, onLink, ...props }: AddPdfProps) => {
   const [key] = useState(newItemKey);
-  const [parent, choose] = useState<Item | undefined>(props.parent);
-  const [title, name] = useState(file.name.replace(/\.pdf$/i, ''));
-  const [plan, remember] = useState<UploadPlan>();
+  const [parent, setParent] = useState<Item | undefined>(props.parent);
+  const [title, setTitle] = useState(file.name.replace(/\.pdf$/i, ''));
+  const [plan, setPlan] = useState<UploadPlan>();
   const upload = async () => {
     let draft = plan ?? (await uploadPlan(file, parent?.key));
     const duplicate = papers.find(
@@ -28,11 +28,11 @@ export const useUpload = ({ client, file, scope, papers, onLink, ...props }: Add
     if (!draft.parentItem) {
       const ref = await createReference(client, { type: 'journalArticle', fields: { title }, key });
       draft = { ...draft, parentItem: ref.key };
-      choose(ref);
+      setParent(ref);
     }
-    remember(draft);
+    setPlan(draft);
     const item = await uploadPdf(client, file, draft);
     await onLink(await openAttachment(client, item, scope));
   };
-  return { parent, choose, title, name, started: Boolean(plan), upload };
+  return { parent, setParent, title, setTitle, started: Boolean(plan), upload };
 };

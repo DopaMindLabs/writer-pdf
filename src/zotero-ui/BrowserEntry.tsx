@@ -5,10 +5,10 @@ import { openAttachment, openReference, children } from '@dopamindlabs/writer-pd
 import { useState } from 'react';
 import { EntryAction } from './EntryAction.js';
 import { FileChoice } from './FileChoice.js';
-import { InLibrary } from './InLibrary.js';
-import { Problem } from './Problem.js';
-import { shortNames } from './people.js';
-import { inLibrary, isLinked, isPdf } from './linked.js';
+import { InLibraryBadge } from './InLibraryBadge.js';
+import { ErrorMessage } from './ErrorMessage.js';
+import { shortNames } from './creatorNames.js';
+import { isInLibrary, isLinked, isPdf } from './linkedItems.js';
 
 export const BrowserEntry = ({ entry, props }: { readonly entry: Item; readonly props: Props }) => {
   const { client, scope, onLink, onParent } = props;
@@ -37,7 +37,7 @@ export const BrowserEntry = ({ entry, props }: { readonly entry: Item; readonly 
           <p className="text-caption text-ink-3">{shortNames(entry.creators)}</p>
         </div>
         <span className="text-control text-ink-2">{entry.date}</span>
-        {!onParent && !isPdf(entry) && inLibrary(entry, props) && <InLibrary />}
+        {!onParent && !isPdf(entry) && isInLibrary(entry, props) && <InLibraryBadge />}
         <EntryAction {...{ entry, props, busy }} onAdd={add} onFiles={load} />
       </div>
       {files?.length === 0 && (
@@ -48,7 +48,7 @@ export const BrowserEntry = ({ entry, props }: { readonly entry: Item; readonly 
           <FileChoice choices={choices} onAdd={add} />
         </fieldset>
       )}
-      <Problem message={error} />
+      <ErrorMessage message={error} />
     </li>
   );
 };

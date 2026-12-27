@@ -4,7 +4,6 @@ import { FOCUS_RING } from './focusRing';
 import type { HighlightColour } from './highlightColour';
 import type { ControlSize } from './ui.types';
 
-/** `small` sits beside icons, `medium` in a row of colours, `large` in a filter. */
 type SquareSize = 'small' | 'medium' | 'large';
 
 export interface SwatchProps {
@@ -16,7 +15,7 @@ export interface SwatchProps {
   onClick: () => void;
 }
 
-/* The space around each square makes up the size of an icon button, and it can be pressed too. */
+/* The margin and the ::after area make each square as large to press as an icon button. */
 const SQUARE: Record<ControlSize, Record<SquareSize, string>> = {
   compact: {
     small: 'm-1.5 size-4 after:-inset-1.75',

@@ -1,13 +1,13 @@
 import type { Collection } from '@dopamindlabs/writer-pdf/zotero';
-import { Toggle } from './Toggle.js';
+import { ToggleChip } from './ToggleChip.js';
 
 interface Props {
   readonly collections: readonly Collection[];
   readonly chosen: readonly string[];
-  readonly change: (chosen: string[]) => void;
+  readonly onChange: (chosen: string[]) => void;
 }
 
-export const CollectionChoice = ({ collections, chosen, change }: Props) =>
+export const CollectionChoice = ({ collections, chosen, onChange }: Props) =>
   collections.length === 0 ? null : (
     <fieldset>
       <legend className="pb-1.5 text-caption text-ink-3">Zotero collections</legend>
@@ -15,12 +15,12 @@ export const CollectionChoice = ({ collections, chosen, change }: Props) =>
         {collections.map(({ key, name }) => {
           const on = chosen.includes(key);
           return (
-            <Toggle
+            <ToggleChip
               key={key}
               label={name}
               on={on}
               onPress={() => {
-                change(on ? chosen.filter((k) => k !== key) : [...chosen, key]);
+                onChange(on ? chosen.filter((k) => k !== key) : [...chosen, key]);
               }}
             />
           );

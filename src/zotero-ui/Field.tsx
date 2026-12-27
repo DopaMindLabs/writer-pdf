@@ -8,19 +8,18 @@ interface Props {
   readonly label: string;
   readonly value: string;
   readonly onChange: (value: string) => void;
-  /** Room for more than one line. */
-  readonly long?: boolean;
+  readonly multiline?: boolean;
   readonly className?: string;
 }
 
-export const Field = ({ label, value, onChange, long, className }: Props) => {
+export const Field = ({ label, value, onChange, multiline, className }: Props) => {
   const id = useId();
   return (
     <div className={cn('min-w-0', className)}>
       <Label htmlFor={id} tone="ink3" weight="regular" className="block text-caption">
         {label}
       </Label>
-      {long ? (
+      {multiline ? (
         <TextArea
           id={id}
           rows={3}

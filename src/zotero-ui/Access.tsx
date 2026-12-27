@@ -5,7 +5,6 @@ import { Row } from './Row.js';
 
 interface Props {
   readonly client: Client;
-  /** Shown while this app may only read. */
   readonly children?: ReactNode;
 }
 

@@ -1,27 +1,27 @@
 import { useState } from 'react';
 import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { NoteEditor } from './NoteEditor.js';
 
 export const NewNote = ({ onAdd }: { readonly onAdd: (note: string) => void }) => {
-  const [writing, write] = useState(false);
+  const [writing, setWriting] = useState(false);
   return writing ? (
     <NoteEditor
       note=""
       onSave={onAdd}
       onCancel={() => {
-        write(false);
+        setWriting(false);
       }}
     />
   ) : (
-    <Action
+    <ActionButton
       className="mt-3"
       onClick={() => {
-        write(true);
+        setWriting(true);
       }}
     >
       <Icon icon="addNote" size={14} strokeWidth={1.5} />
       Add Zotero note
-    </Action>
+    </ActionButton>
   );
 };

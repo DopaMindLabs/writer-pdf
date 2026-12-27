@@ -37,8 +37,7 @@ These change what gets built. Each has a proposal, so work can start.
 | 8 | PDF with marks. Marks must be written into a copy so that other apps show them | Try the save function in PDF.js first, with highlights, notes and pen marks. Ship only what opens correctly elsewhere |
 | 9 | Highlights that run over two pages. Today such a choice of text is ignored | Save one part for each page and treat them as one highlight |
 | 10 | Text only on two-column papers. A PDF often stores its words in a muddled order | Rebuild the order from where words sit. If the result is poor, offer Whole page |
-| 11 | PDFs people already have in today's app | Bring them over with their yellow highlights as Key idea. This is support for an old format, so it needs a clear yes |
-| 12 | The name. The library says PDF, the app says Writer PDF | Keep PDF as the heading, and the full name for the app itself |
+| 11 | The name. The library says PDF, the app says Writer PDF | Keep PDF as the heading, and the full name for the app itself |
 
 ### Needs drawing first
 

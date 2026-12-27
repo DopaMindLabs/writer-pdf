@@ -2,8 +2,7 @@ import type { Paper } from '@dopamindlabs/writer-pdf/library';
 import type { Client } from '@dopamindlabs/writer-pdf/zotero';
 import { Notice } from './Notice.js';
 
-/** Why a paper can't be opened or changed right now. Nothing to say when it can. */
-export const Standing = ({
+export const PaperStatus = ({
   paper,
   client,
 }: {

@@ -1,31 +1,31 @@
 import { Group } from './Group.js';
-import { PlaceTile } from './PlaceTile.js';
+import { StorageTile } from './StorageTile.js';
 
 interface Props {
   readonly account: string;
   readonly local: boolean;
-  readonly onLocal: (local: boolean) => void;
+  readonly onLocalChange: (local: boolean) => void;
 }
 
-export const KeepWhere = ({ account, local, onLocal }: Props) => (
+export const StorageChoice = ({ account, local, onLocalChange }: Props) => (
   <Group title="Where to keep it">
     <div className="flex flex-wrap gap-2.5">
-      <PlaceTile
+      <StorageTile
         icon="thisComputer"
         title="Keep local"
         note="Stays in this app"
         chosen={local}
         onChoose={() => {
-          onLocal(true);
+          onLocalChange(true);
         }}
       />
-      <PlaceTile
+      <StorageTile
         icon="zotero"
         title="Save to Zotero"
         note={`My Library, ${account}`}
         chosen={!local}
         onChoose={() => {
-          onLocal(false);
+          onLocalChange(false);
         }}
       />
     </div>

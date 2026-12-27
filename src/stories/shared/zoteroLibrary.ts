@@ -1,7 +1,6 @@
 import { createPaper, type Item, type Paper } from '@dopamindlabs/writer-pdf/library';
 import type { Client } from '@dopamindlabs/writer-pdf/zotero';
 
-/** Invented papers, the same ones the screens show. */
 const paper = (
   key: string,
   { title, date, people }: { title: string; date: string; people: string[] },
@@ -85,7 +84,6 @@ export const sampleClient = (permissions: Partial<Client['permissions']> = {}): 
   },
 });
 
-/** "Dynamic systems theory" is in the library here already. */
 export const linkedPapers: Paper[] = [
   createPaper({
     title: 'Dynamic systems theory',

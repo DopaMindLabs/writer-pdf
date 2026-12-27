@@ -1,7 +1,7 @@
 import type { Operation } from '@dopamindlabs/writer-pdf/zotero';
 import { Icon } from '@dopamindlabs/writer-ui/icon';
 import type { Change } from './paperDetails.types.js';
-import { Conflict } from './Conflict.js';
+import { ConflictChoice } from './ConflictChoice.js';
 import { changeName } from './changeText.js';
 
 export const ChangeList = ({
@@ -23,7 +23,7 @@ export const ChangeList = ({
             </div>
           </div>
         ) : (
-          <Conflict op={op} change={change} />
+          <ConflictChoice op={op} change={change} />
         )}
       </li>
     ))}

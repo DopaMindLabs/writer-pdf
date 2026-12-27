@@ -2,8 +2,7 @@ const DAY = 86_400_000;
 
 const startOfDay = (time: number) => new Date(time).setHours(0, 0, 0, 0);
 
-/** "Today, 14:32", "Yesterday, 18:20" or "22 December, 09:05". */
-export const lastSync = (time?: number, now = Date.now()) => {
+export const formatLastSync = (time?: number, now = Date.now()) => {
   if (!time) return 'Not yet';
   const date = new Date(time);
   const clock = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });

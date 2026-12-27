@@ -3,7 +3,6 @@ import { Label } from '@dopamindlabs/writer-ui/Label';
 
 export interface LabelledFieldProps {
   label: string;
-  /** The one field that the label names. */
   children: ReactNode;
 }
 

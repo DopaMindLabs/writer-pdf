@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { Field } from './Field.js';
 import { noteHtml } from './noteHtml.js';
 
@@ -10,13 +10,13 @@ interface Props {
 }
 
 export const NoteEditor = ({ note, onSave, onCancel }: Props) => {
-  const [text, set] = useState(note);
+  const [text, setText] = useState(note);
   return (
     <div className="py-2">
-      <Field long label="Note (HTML)" value={text} onChange={set} />
+      <Field multiline label="Note (HTML)" value={text} onChange={setText} />
       <div className="flex justify-end gap-2.5 pt-2.5">
-        <Action onClick={onCancel}>Cancel</Action>
-        <Action
+        <ActionButton onClick={onCancel}>Cancel</ActionButton>
+        <ActionButton
           kind="primary"
           disabled={!text.trim()}
           onClick={() => {
@@ -24,7 +24,7 @@ export const NoteEditor = ({ note, onSave, onCancel }: Props) => {
           }}
         >
           Save note
-        </Action>
+        </ActionButton>
       </div>
     </div>
   );

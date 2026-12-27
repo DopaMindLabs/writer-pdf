@@ -24,7 +24,7 @@ export const Notes = ({ paper, change, enabled }: Props) => {
         <fieldset disabled={!enabled}>
           {notes.map((item) => (
             <ChildNote
-              // A saved note closes its editor. One that couldn't be saved stays open.
+              // Saving changes the key, which closes the editor. A failed save leaves it open.
               key={item.key + String(item.version) + (item.note ?? '')}
               item={item}
               change={(note) => {

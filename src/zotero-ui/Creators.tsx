@@ -1,6 +1,6 @@
 import { Icon } from '@dopamindlabs/writer-ui/icon';
-import { Action } from './Action.js';
-import { Person, type Creator } from './Person.js';
+import { ActionButton } from './ActionButton.js';
+import { PersonFields, type Creator } from './PersonFields.js';
 
 interface Props {
   readonly items: Creator[];
@@ -11,7 +11,7 @@ export const Creators = ({ items, change }: Props) => (
   <fieldset>
     <legend className="pb-1 text-caption text-ink-3">People</legend>
     {items.map((person, i) => (
-      <Person
+      <PersonFields
         key={i}
         person={person}
         onChange={(next) => {
@@ -22,7 +22,7 @@ export const Creators = ({ items, change }: Props) => (
         }}
       />
     ))}
-    <Action
+    <ActionButton
       kind="bare"
       className="px-0"
       onClick={() => {
@@ -31,6 +31,6 @@ export const Creators = ({ items, change }: Props) => (
     >
       <Icon icon="add" size={14} strokeWidth={1.5} />
       Add a person
-    </Action>
+    </ActionButton>
   </fieldset>
 );

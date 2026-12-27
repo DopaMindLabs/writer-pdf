@@ -26,6 +26,5 @@ export const noteHtml = (text: string) =>
     ALLOW_DATA_ATTR: false,
   });
 
-/** The words of a note, without its layout. */
-export const plain = (text: string) =>
+export const plainNote = (text: string) =>
   new DOMParser().parseFromString(noteHtml(text), 'text/html').body.textContent.trim();

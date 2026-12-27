@@ -1,11 +1,11 @@
 import { Icon, type IconName } from '@dopamindlabs/writer-ui/icon';
 
-export interface IconLine {
+export interface IconListEntry {
   readonly icon: IconName;
   readonly text: string;
 }
 
-export const IconLines = ({ lines }: { readonly lines: readonly IconLine[] }) => (
+export const IconList = ({ lines }: { readonly lines: readonly IconListEntry[] }) => (
   <ul>
     {lines.map(({ icon, text }) => (
       <li key={text} className="flex items-center gap-3 py-1.5 text-field text-ink">

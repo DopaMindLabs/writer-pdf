@@ -8,7 +8,6 @@ export interface ColourSelectProps {
   onChange: (value: HighlightColour) => void;
 }
 
-/** The colour of one highlight, by the name the reader gave it. */
 export const ColourSelect = ({ colours, value, onChange }: ColourSelectProps) => (
   <span className="flex items-center gap-2.5">
     <span

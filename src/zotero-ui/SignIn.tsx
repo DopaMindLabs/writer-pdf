@@ -1,31 +1,31 @@
 import type { Props } from './connection.types.js';
 import { canUseDesktop } from '@dopamindlabs/writer-pdf/zotero';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { CodeCard } from './CodeCard.js';
 import { DesktopOptions } from './DesktopOptions.js';
 import { Group } from './Group.js';
-import { Problem } from './Problem.js';
+import { ErrorMessage } from './ErrorMessage.js';
 import { Row } from './Row.js';
 import { SharingList } from './SharingList.js';
 import { useSignIn } from './useSignIn.js';
 
 export const SignIn = (props: Props) => {
-  const { run, error, busy, begin, finish, paste, session, code, enter, cancel } = useSignIn(props);
+  const { run, error, busy, begin, finish, paste, session, code, setCode, cancel } = useSignIn(props);
   if (session)
     return (
       <fieldset disabled={busy}>
         <CodeCard
-          page={session.url}
+          signInUrl={session.url}
           checking={busy}
           code={code}
-          onCode={enter}
+          onCode={setCode}
           onCancel={cancel}
           onPaste={paste}
           onFinish={() => {
             run(finish);
           }}
         />
-        <Problem message={error} />
+        <ErrorMessage message={error} />
       </fieldset>
     );
   return (
@@ -39,17 +39,17 @@ export const SignIn = (props: Props) => {
           label="Zotero account"
           note="For every device. You sign in on zotero.org, in your browser."
         >
-          <Action
+          <ActionButton
             kind="primary"
             onClick={() => {
               run(begin);
             }}
           >
             Connect with Zotero
-          </Action>
+          </ActionButton>
         </Row>
         {canUseDesktop() && <DesktopOptions controller={props.controller} run={run} />}
-        <Problem message={error} />
+        <ErrorMessage message={error} />
       </Group>
       <SharingList />
     </fieldset>

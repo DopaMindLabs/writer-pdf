@@ -1,13 +1,13 @@
 import { Group } from './Group.js';
-import { IconLines, type IconLine } from './IconLines.js';
+import { IconList, type IconListEntry } from './IconList.js';
 
-const READS: readonly IconLine[] = [
+const READS: readonly IconListEntry[] = [
   { icon: 'uploadDocument', text: 'Your papers and their details' },
   { icon: 'collection', text: 'Collections and tags' },
   { icon: 'highlight', text: 'Highlights and notes' },
   { icon: 'read', text: 'A PDF, when you open it' },
 ];
-const SHARES: readonly IconLine[] = [
+const SHARES: readonly IconListEntry[] = [
   {
     icon: 'zotero',
     text: 'Highlights, notes and details you edit on a Zotero paper change in Zotero too, everywhere that paper is used.',
@@ -19,10 +19,10 @@ const SHARES: readonly IconLine[] = [
 export const SharingList = () => (
   <>
     <Group title="What this app reads">
-      <IconLines lines={READS} />
+      <IconList lines={READS} />
     </Group>
     <Group title="What it shares">
-      <IconLines lines={SHARES} />
+      <IconList lines={SHARES} />
     </Group>
   </>
 );

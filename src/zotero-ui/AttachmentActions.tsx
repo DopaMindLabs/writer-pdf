@@ -4,7 +4,7 @@ import { useConnection } from './useConnection.js';
 import { useState } from 'react';
 import { AddPdf } from './AddPdf.js';
 import { Attach } from './Attach.js';
-import { Relink } from './Relink.js';
+import { RelinkPdf } from './RelinkPdf.js';
 
 interface Props {
   readonly controller: ResearchController;
@@ -26,13 +26,12 @@ export const AttachmentActions = ({ controller, paper }: Props) => {
   const parent = paper.records.find((i) => i.key === source.itemKey);
   const onLink = async (next: Paper) => {
     const target = next.source;
-    if (target.kind !== 'zotero' || target.referenceOnly)
-      throw new Error('Select a PDF attachment');
+    if (target.kind !== 'zotero' || target.referenceOnly) throw new Error('Select a PDF attachment');
     await controller.relink(paper.id, next);
     set(undefined);
   };
   if (paper.state === 'missing')
-    return <Relink client={client} scope={paper.scope} onLink={onLink} />;
+    return <RelinkPdf client={client} scope={paper.scope} onLink={onLink} />;
   if (!parent || !canAttach(paper, client)) return null;
   return file ? (
     <AddPdf

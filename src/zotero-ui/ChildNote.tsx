@@ -6,19 +6,19 @@ import { NoteText } from './NoteText.js';
 
 interface Props {
   readonly item: Item;
-  /** The new words, or null to delete the note. */
+  /** Null deletes the note. */
   readonly change: (note: string | null) => void;
 }
 
 export const ChildNote = ({ item, change }: Props) => {
-  const [editing, edit] = useState(false);
+  const [editing, setEditing] = useState(false);
   if (editing)
     return (
       <NoteEditor
         note={item.note ?? ''}
         onSave={change}
         onCancel={() => {
-          edit(false);
+          setEditing(false);
         }}
       />
     );
@@ -36,7 +36,7 @@ export const ChildNote = ({ item, change }: Props) => {
             label="Edit note"
             className="disabled:opacity-50"
             onClick={() => {
-              edit(true);
+              setEditing(true);
             }}
           />
           <IconButton

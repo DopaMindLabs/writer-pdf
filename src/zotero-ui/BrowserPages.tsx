@@ -12,7 +12,7 @@ export const BrowserPages = ({ start, count, onStart }: Props) => (
   <div className="flex items-center justify-end gap-2 pt-3 text-caption text-ink-2">
     {start + 1} to {start + count}
     <IconButton
-      icon="returnToLibrary"
+      icon="back"
       label="Previous results"
       disabled={start === 0}
       onClick={() => {
@@ -20,7 +20,7 @@ export const BrowserPages = ({ start, count, onStart }: Props) => (
       }}
     />
     <IconButton
-      icon="collapse"
+      icon="forward"
       label="Next results"
       disabled={count < PAGE_SIZE}
       onClick={() => {

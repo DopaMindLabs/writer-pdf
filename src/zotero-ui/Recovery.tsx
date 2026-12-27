@@ -1,9 +1,9 @@
 import type { Item, Paper } from '@dopamindlabs/writer-pdf/library';
 import type { Change } from './paperDetails.types.js';
 import { restoreChild } from '@dopamindlabs/writer-pdf/zotero';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { Group } from './Group.js';
-import { plain } from './noteHtml.js';
+import { plainNote } from './noteHtml.js';
 
 const DAY = 86_400_000;
 const KEPT_DAYS = 30;
@@ -13,10 +13,9 @@ const daysLeft = (removedAt: number) => {
   return days === 1 ? '1 day left' : `${String(days)} days left`;
 };
 
-const wordsOf = ({ annotationText, note, annotationComment }: Item) =>
-  annotationText ?? (note === undefined ? annotationComment : plain(note));
+const recordText = ({ annotationText, note, annotationComment }: Item) =>
+  annotationText ?? (note === undefined ? annotationComment : plainNote(note));
 
-/** Notes and highlights deleted in the last 30 days. */
 export const Recovery = ({ paper, change }: { readonly paper: Paper; readonly change: Change }) => (
   <Group title="Deleted highlights and notes">
     <ul>
@@ -27,17 +26,17 @@ export const Recovery = ({ paper, change }: { readonly paper: Paper; readonly ch
         >
           <div className="min-w-40 flex-1">
             <p className="line-clamp-2 text-field text-ink">
-              {wordsOf(record) ?? 'A mark without words'}
+              {recordText(record) ?? 'A mark without words'}
             </p>
             <p className="text-caption text-ink-3">{daysLeft(removedAt)}</p>
           </div>
-          <Action
+          <ActionButton
             onClick={() => {
               change((s) => restoreChild(s, record));
             }}
           >
             Bring back
-          </Action>
+          </ActionButton>
         </li>
       ))}
     </ul>

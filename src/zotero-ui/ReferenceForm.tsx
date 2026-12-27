@@ -2,10 +2,10 @@ import type { Item, Fields } from '@dopamindlabs/writer-pdf/library';
 import type { Client } from '@dopamindlabs/writer-pdf/zotero';
 import { useState } from 'react';
 import { useCollections } from './useCollections.js';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { CollectionChoice } from './CollectionChoice.js';
 import { Creators } from './Creators.js';
-import { Problem } from './Problem.js';
+import { ErrorMessage } from './ErrorMessage.js';
 import { ReferenceFields } from './ReferenceFields.js';
 import { TagField } from './TagField.js';
 
@@ -35,15 +35,15 @@ export const ReferenceForm = ({ item, client, save }: Props) => {
       />
       <TagField
         tags={patch.tags ?? item.tags ?? []}
-        change={(tags) => {
+        onChange={(tags) => {
           set({ ...patch, tags });
         }}
       />
-      <Problem message={collectionError} />
+      <ErrorMessage message={collectionError} />
       <CollectionChoice
         collections={collections}
         chosen={patch.collections ?? item.collections ?? []}
-        change={(chosen) => {
+        onChange={(chosen) => {
           set({ ...patch, collections: chosen });
         }}
       />
@@ -53,9 +53,9 @@ export const ReferenceForm = ({ item, client, save }: Props) => {
             Changes show everywhere this paper is used in Zotero.
           </p>
         )}
-        <Action kind="primary" type="submit" disabled={!Object.keys(patch).length}>
+        <ActionButton kind="primary" type="submit" disabled={!Object.keys(patch).length}>
           Save reference
-        </Action>
+        </ActionButton>
       </div>
     </form>
   );

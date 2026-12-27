@@ -1,21 +1,21 @@
 import { useState } from 'react';
 import type { AddPdfProps } from './addPdf.types.js';
-import { Action } from './Action.js';
-import { KeepWhere } from './KeepWhere.js';
-import { Problem } from './Problem.js';
-import { ZoteroPlace } from './ZoteroPlace.js';
+import { ActionButton } from './ActionButton.js';
+import { StorageChoice } from './StorageChoice.js';
+import { ErrorMessage } from './ErrorMessage.js';
+import { ZoteroDestination } from './ZoteroDestination.js';
 import { useTask } from './useTask.js';
 import { useUpload } from './useUpload.js';
 
 export const AddPdf = (props: AddPdfProps) => {
   const { client, file, onLocal, cancel } = props;
-  const [chosen, keep] = useState(false);
+  const [keepLocal, setKeepLocal] = useState(false);
   const { run, error, busy } = useTask();
   const draft = useUpload(props);
-  const local = onLocal !== undefined && chosen;
+  const local = onLocal !== undefined && keepLocal;
   const allowed = client.permissions.write && client.permissions.files;
   const ready = local || (allowed && Boolean(draft.parent ?? draft.title.trim()));
-  const save = draft.started ? 'Try again' : 'Save to Zotero';
+  const saveLabel = draft.started ? 'Try again' : 'Save to Zotero';
   return (
     <section className="zotero mb-6 border border-rule bg-paper" aria-label="Add a PDF">
       <h2 className="border-b border-rule px-5 py-3 text-heading break-words text-ink">
@@ -23,11 +23,18 @@ export const AddPdf = (props: AddPdfProps) => {
       </h2>
       <fieldset disabled={busy}>
         <div className="p-5">
-          {onLocal && <KeepWhere account={client.account} local={local} onLocal={keep} />}
-          {!local && (
-            <ZoteroPlace {...props} draft={draft} allowed={allowed} fixed={Boolean(props.parent)} />
+          {onLocal && (
+            <StorageChoice account={client.account} local={local} onLocalChange={setKeepLocal} />
           )}
-          <Problem message={error} />
+          {!local && (
+            <ZoteroDestination
+              {...props}
+              draft={draft}
+              allowed={allowed}
+              parentLocked={Boolean(props.parent)}
+            />
+          )}
+          <ErrorMessage message={error} />
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-rule px-5 py-3">
           {busy && (
@@ -35,16 +42,16 @@ export const AddPdf = (props: AddPdfProps) => {
               Saving…
             </p>
           )}
-          <Action onClick={cancel}>Cancel</Action>
-          <Action
+          <ActionButton onClick={cancel}>Cancel</ActionButton>
+          <ActionButton
             kind="primary"
             disabled={!ready}
             onClick={() => {
               run(local ? onLocal : draft.upload);
             }}
           >
-            {local ? 'Keep local' : save}
-          </Action>
+            {local ? 'Keep local' : saveLabel}
+          </ActionButton>
         </div>
       </fieldset>
     </section>

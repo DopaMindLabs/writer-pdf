@@ -1,11 +1,10 @@
 import { useId } from 'react';
 import { IconButton } from '@dopamindlabs/writer-ui/icon';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 import { Field } from './Field.js';
 
 interface Props {
-  /** The page on zotero.org that shows the code. */
-  readonly page: string;
+  readonly signInUrl: string;
   readonly code: string;
   readonly checking: boolean;
   readonly onCode: (code: string) => void;
@@ -14,8 +13,7 @@ interface Props {
   readonly onCancel: () => void;
 }
 
-/** The step between zotero.org and this app: bring back the code. */
-export const CodeCard = ({ page, code, checking, onCode, onPaste, onFinish, onCancel }: Props) => {
+export const CodeCard = ({ signInUrl, code, checking, onCode, onPaste, onFinish, onCancel }: Props) => {
   const id = useId();
   return (
     <form
@@ -39,17 +37,17 @@ export const CodeCard = ({ page, code, checking, onCode, onPaste, onFinish, onCa
         {!checking && <IconButton icon="paste" label="Paste the code" onClick={onPaste} />}
       </div>
       <div className="flex flex-wrap justify-end gap-2.5 pt-2.5">
-        <Action onClick={onCancel}>Cancel</Action>
+        <ActionButton onClick={onCancel}>Cancel</ActionButton>
         {!checking && (
-          <Action asChild>
-            <a target="_blank" rel="noreferrer" href={page}>
+          <ActionButton asChild>
+            <a target="_blank" rel="noreferrer" href={signInUrl}>
               Open the page again
             </a>
-          </Action>
+          </ActionButton>
         )}
-        <Action kind="primary" type="submit" disabled={!code.trim()}>
+        <ActionButton kind="primary" type="submit" disabled={!code.trim()}>
           {checking ? 'Checking…' : 'Finish'}
-        </Action>
+        </ActionButton>
       </div>
     </form>
   );

@@ -1,16 +1,15 @@
 import type { Version } from './changeText.js';
-import { Action } from './Action.js';
+import { ActionButton } from './ActionButton.js';
 
 interface Props {
   readonly title: string;
   readonly details: readonly Version[];
-  /** Shown when this side has no details, because it was deleted. */
-  readonly empty: string;
+  readonly emptyText: string;
   readonly action: string;
   readonly onChoose: () => void;
 }
 
-export const VersionCard = ({ title, details, empty, action, onChoose }: Props) => (
+export const VersionCard = ({ title, details, emptyText, action, onChoose }: Props) => (
   <div className="flex min-w-52 flex-1 flex-col gap-2 border border-rule p-4">
     <h5 className="text-field font-medium text-ink">{title}</h5>
     {details.length ? (
@@ -23,10 +22,10 @@ export const VersionCard = ({ title, details, empty, action, onChoose }: Props) 
         ))}
       </dl>
     ) : (
-      <p className="text-control text-ink-2">{empty}</p>
+      <p className="text-control text-ink-2">{emptyText}</p>
     )}
-    <Action kind="primary" className="mt-auto w-full" onClick={onChoose}>
+    <ActionButton kind="primary" className="mt-auto w-full" onClick={onChoose}>
       {action}
-    </Action>
+    </ActionButton>
   </div>
 );

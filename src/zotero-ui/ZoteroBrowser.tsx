@@ -5,27 +5,27 @@ import { useFilters } from './useFilters.js';
 import { BrowserFilters } from './BrowserFilters.js';
 import { BrowserEntry } from './BrowserEntry.js';
 import { BrowserPages, PAGE_SIZE } from './BrowserPages.js';
-import { Problem } from './Problem.js';
-import { inLibrary, isPdf } from './linked.js';
+import { ErrorMessage } from './ErrorMessage.js';
+import { isInLibrary, isPdf } from './linkedItems.js';
 
-const isShown = (entry: Item, props: Props, fresh: boolean) =>
-  // A file can't hold another file, so it is no choice for a paper to attach to.
-  props.onParent ? !isPdf(entry) : !fresh || !inLibrary(entry, props);
+const isShown = (entry: Item, props: Props, onlyNew: boolean) =>
+  // Zotero can't attach a file to another file.
+  props.onParent ? !isPdf(entry) : !onlyNew || !isInLibrary(entry, props);
 
 export const ZoteroBrowser = (props: Props) => {
   const filters = useFilters(props.client);
   const { error, entries, params, change } = filters;
-  const [fresh, setFresh] = useState(false);
-  const shown = entries?.filter((entry) => isShown(entry, props, fresh));
+  const [onlyNew, setOnlyNew] = useState(false);
+  const shown = entries?.filter((entry) => isShown(entry, props, onlyNew));
   return (
     <section className="zotero" aria-label="Choose from Zotero">
-      <Problem message={filters.collectionError} />
+      <ErrorMessage message={filters.collectionError} />
       <BrowserFilters
         {...filters}
-        fresh={props.onParent ? undefined : { on: fresh, set: setFresh }}
+        onlyNew={props.onParent ? undefined : { on: onlyNew, onChange: setOnlyNew }}
       />
       {error ? (
-        <Problem message="Could not read the library. Check your connection and permissions." />
+        <ErrorMessage message="Could not read the library. Check your connection and permissions." />
       ) : (
         !entries && (
           <p role="status" className="py-3 text-control text-ink-2">

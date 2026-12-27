@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
 
-/** The colour someone sees at one point of the screen. */
 const colourAt = async (page: Page, x: number, y: number) => {
   const shot = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
   return page.evaluate(

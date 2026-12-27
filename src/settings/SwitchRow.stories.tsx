@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { Held } from '@/stories/Held';
-import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
+import { SwitchRow } from './SwitchRow';
 
 const meta = {
   title: 'Parts/Switch',

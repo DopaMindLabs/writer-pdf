@@ -7,7 +7,7 @@ const meta = {
   title: 'Shared with Writer/Zotero code',
   component: CodeCard,
   args: {
-    page: 'https://www.zotero.org',
+    signInUrl: 'https://www.zotero.org',
     code: '',
     checking: false,
     onCode: fn(),

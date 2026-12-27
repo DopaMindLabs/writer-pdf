@@ -4,17 +4,17 @@ import type { Props } from './connection.types.js';
 import { useTask } from './useTask.js';
 
 export const useSignIn = ({ endpoint, controller }: Props) => {
-  const [session, set] = useState<Awaited<ReturnType<typeof startSignIn>>>();
-  const [code, enter] = useState('');
+  const [session, setSession] = useState<Awaited<ReturnType<typeof startSignIn>>>();
+  const [code, setCode] = useState('');
   const { run, error, busy } = useTask();
   const begin = async () => {
     const reply = await startSignIn(endpoint);
-    set(reply);
+    setSession(reply);
     await launchSignIn(reply.url);
   };
   const cancel = () => {
-    set(undefined);
-    enter('');
+    setSession(undefined);
+    setCode('');
   };
   const finish = async () => {
     if (!session) return;
@@ -25,11 +25,11 @@ export const useSignIn = ({ endpoint, controller }: Props) => {
   const paste = () => {
     navigator.clipboard.readText().then(
       (text) => {
-        enter(text.trim());
+        setCode(text.trim());
       },
-      // The person said no to reading the clipboard. The field is still there to type in.
+      // The browser refused clipboard access. The code can still be typed.
       () => undefined,
     );
   };
-  return { run, error, busy, begin, finish, paste, session, code, enter, cancel };
+  return { run, error, busy, begin, finish, paste, session, code, setCode, cancel };
 };

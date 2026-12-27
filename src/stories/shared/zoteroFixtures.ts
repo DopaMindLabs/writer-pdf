@@ -62,7 +62,6 @@ export const conflicting: Research = {
   })),
 };
 
-/** The note was deleted in Zotero after it changed here. */
 const changedNote = queueEdit(original, note.key, {
   note: '<p>Definition on page 12, then a pendulum of my own.</p>',
 });

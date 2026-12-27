@@ -1,7 +1,7 @@
 import type { Item } from '@dopamindlabs/writer-pdf/library';
-import { fullNames } from './people.js';
+import { fullNames } from './creatorNames.js';
 
-const SOURCE = ['publicationTitle', 'volume', 'issue', 'pages'] as const;
+const PUBLICATION_FIELDS = ['publicationTitle', 'volume', 'issue', 'pages'] as const;
 
 const factsOf = (item: Item) =>
   [
@@ -10,15 +10,14 @@ const factsOf = (item: Item) =>
     [
       'Journal',
       item.publicationTitle &&
-        SOURCE.map((key) => item[key])
+        PUBLICATION_FIELDS.map((key) => item[key])
           .filter(Boolean)
           .join(', '),
     ],
     ['Tags', item.tags?.map(({ tag }) => tag).join(', ')],
   ].flatMap(([label, value]) => (label && value ? [{ label, value }] : []));
 
-/** The details of a reference that help to recognise it. */
-export const Facts = ({ item }: { readonly item: Item }) => {
+export const ReferenceFacts = ({ item }: { readonly item: Item }) => {
   const facts = factsOf(item);
   return facts.length === 0 ? null : (
     <dl className="grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2 text-control">
