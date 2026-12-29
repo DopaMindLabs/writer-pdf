@@ -1,5 +1,5 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { CheckIcon, Icon } from '@dopamindlabs/writer-ui';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from '@/ui/focusRing';
 import { Cover } from './Cover';
@@ -27,7 +27,7 @@ export const SelectTile = ({ pdf, selected, onToggle }: SelectTileProps) => (
           selected ? 'border-ink bg-ink text-paper' : 'border-ink-3 bg-paper',
         )}
       >
-        {selected ? <Icon icon="complete" size={16} strokeWidth={1.5} /> : null}
+        {selected ? <Icon icon={CheckIcon} size={16} strokeWidth={1.5} /> : null}
       </span>
     </span>
     <span className="mt-2.5 block title-pdf text-balance text-ink">{pdf.title}</span>

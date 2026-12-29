@@ -1,3 +1,4 @@
+import { MonitorIcon, SquareLibraryIcon } from '@dopamindlabs/writer-ui';
 import { Group } from './Group.js';
 import { StorageTile } from './StorageTile.js';
 
@@ -11,7 +12,7 @@ export const StorageChoice = ({ account, local, onLocalChange }: Props) => (
   <Group title="Where to keep it">
     <div className="flex flex-wrap gap-2.5">
       <StorageTile
-        icon="thisComputer"
+        icon={MonitorIcon}
         title="Keep local"
         note="Stays in this app"
         chosen={local}
@@ -20,7 +21,7 @@ export const StorageChoice = ({ account, local, onLocalChange }: Props) => (
         }}
       />
       <StorageTile
-        icon="zotero"
+        icon={SquareLibraryIcon}
         title="Save to Zotero"
         note={`My Library, ${account}`}
         chosen={!local}

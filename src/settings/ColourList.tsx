@@ -1,5 +1,5 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { Icon, PlusIcon } from '@dopamindlabs/writer-ui';
 import { FOCUS_RING } from '@/ui/focusRing';
 import { HIGHLIGHT_COLOURS, type HighlightColour, type NamedColour } from '@/ui/highlightColour';
 import { ColourRow } from './ColourRow';
@@ -61,7 +61,7 @@ export const ColourList = ({ colours, onChange }: ColourListProps) => {
             onChange([...colours, { id: crypto.randomUUID(), colour: free, name: 'New colour' }]);
           }}
         >
-          <Icon icon="add" size={14} strokeWidth={1.5} />
+          <Icon icon={PlusIcon} size={14} strokeWidth={1.5} />
           Add a colour
         </ButtonBase>
       ) : null}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { Icon, MessageSquarePlusIcon } from '@dopamindlabs/writer-ui';
 import { ActionButton } from './ActionButton.js';
 import { NoteEditor } from './NoteEditor.js';
 
@@ -20,7 +20,7 @@ export const NewNote = ({ onAdd }: { readonly onAdd: (note: string) => void }) =
         setWriting(true);
       }}
     >
-      <Icon icon="addNote" size={14} strokeWidth={1.5} />
+      <Icon icon={MessageSquarePlusIcon} size={14} strokeWidth={1.5} />
       Add Zotero note
     </ActionButton>
   );

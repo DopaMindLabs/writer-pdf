@@ -54,7 +54,7 @@
     "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#14e7adb6eca28ff4c91876b9f0fe1b8bad153212",
+    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#bec753a84f762d16e1b8537862e01dfabe6bc143",
     "@eslint/js": "10.0.1",
     "@fontsource/caveat": "5.3.1",
     "@fontsource/geist": "5.3.1",

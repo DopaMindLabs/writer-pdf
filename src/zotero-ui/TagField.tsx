@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Item } from '@dopamindlabs/writer-pdf/library';
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { CloseIcon, Icon } from '@dopamindlabs/writer-ui';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
 type Tag = NonNullable<Item['tags']>[number];
@@ -35,7 +35,7 @@ export const TagField = ({ tags, onChange }: Props) => {
             }}
           >
             <span className="truncate">{tag}</span>
-            <Icon icon="remove" size={12} strokeWidth={1.5} className="shrink-0 text-ink-3" />
+            <Icon icon={CloseIcon} size={12} strokeWidth={1.5} className="shrink-0 text-ink-3" />
           </ButtonBase>
         ))}
         <TextField

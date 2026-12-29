@@ -1,4 +1,5 @@
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { DeleteIcon, TagIcon } from '@dopamindlabs/writer-ui';
 import { Button } from '@/ui/Button';
 import { ChipGroup } from '@/ui/ChipGroup';
 import { ColourSelect } from '@/ui/ColourSelect';
@@ -36,8 +37,8 @@ export const NoteCard = (props: NoteCardProps) => (
     <div className="flex items-center gap-0.5">
       <ColourSelect colours={props.colours} value={props.colour} onChange={props.onColourChange} />
       <span className="flex-1" />
-      <IconButton label="Tag" icon="tag" onClick={props.onTag} />
-      <IconButton label="Delete" icon="delete" onClick={props.onDelete} />
+      <IconButton label="Tag" icon={TagIcon} onClick={props.onTag} />
+      <IconButton label="Delete" icon={DeleteIcon} onClick={props.onDelete} />
     </div>
     {props.kind && props.onKindChange ? (
       <div className="mt-2">

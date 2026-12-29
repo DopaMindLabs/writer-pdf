@@ -1,5 +1,6 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import type { ReactNode } from 'react';
+import { EllipsisIcon } from '@dopamindlabs/writer-ui';
 import { FOCUS_RING } from '@/ui/focusRing';
 import { IconButton } from '@/ui/IconButton';
 import { Cover } from './Cover';
@@ -29,7 +30,7 @@ export const PdfTile = ({ pdf, onOpen, onMenu, menu }: PdfTileProps) => (
     >
       <IconButton
         label={`More for ${pdf.title}`}
-        icon="more"
+        icon={EllipsisIcon}
         aria-expanded={Boolean(menu)}
         className={menu ? 'bg-ink text-paper enabled:hover:text-paper' : undefined}
         onClick={onMenu}

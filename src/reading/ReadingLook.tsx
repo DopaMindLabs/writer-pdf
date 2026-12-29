@@ -1,5 +1,6 @@
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { useId } from 'react';
+import { CloseIcon } from '@dopamindlabs/writer-ui';
 import { fieldSetter } from '@/settings/fieldSetter';
 import { PAGE_MOVEMENT } from '@/settings/pageMovement';
 import { PageColourPicker } from '@/settings/PageColourPicker';
@@ -27,7 +28,7 @@ export const ReadingLook = (props: ReadingLookProps) => {
         <h2 id={id} className="title-window text-ink">
           Reading look
         </h2>
-        <IconButton label="Close" icon="close" onClick={props.onClose} />
+        <IconButton label="Close" icon={CloseIcon} onClick={props.onClose} />
       </div>
       <div>
         <p className="mb-2 text-caption text-ink-3">Page colour</p>

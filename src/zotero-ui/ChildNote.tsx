@@ -1,6 +1,12 @@
 import type { Item } from '@dopamindlabs/writer-pdf/library';
 import { useState } from 'react';
-import { Icon, IconButton } from '@dopamindlabs/writer-ui/icon';
+import {
+  DeleteIcon,
+  Icon,
+  IconButton,
+  PencilIcon,
+  SquareLibraryIcon,
+} from '@dopamindlabs/writer-ui';
 import { NoteEditor } from './NoteEditor.js';
 import { NoteText } from './NoteText.js';
 
@@ -27,12 +33,12 @@ export const ChildNote = ({ item, change }: Props) => {
       <NoteText note={item.note} />
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 text-caption text-ink-2">
-          <Icon icon="zotero" size={14} strokeWidth={1.5} className="text-ink-3" />
+          <Icon icon={SquareLibraryIcon} size={14} strokeWidth={1.5} className="text-ink-3" />
           Zotero note
         </span>
         <span className="flex">
           <IconButton
-            icon="write"
+            icon={PencilIcon}
             label="Edit note"
             className="disabled:opacity-50"
             onClick={() => {
@@ -40,7 +46,7 @@ export const ChildNote = ({ item, change }: Props) => {
             }}
           />
           <IconButton
-            icon="delete"
+            icon={DeleteIcon}
             label="Delete note"
             className="disabled:opacity-50"
             onClick={() => {

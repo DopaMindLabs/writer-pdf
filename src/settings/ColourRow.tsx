@@ -1,5 +1,6 @@
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
+import { MinusIcon } from '@dopamindlabs/writer-ui';
 import { DragHandle } from '@/ui/DragHandle';
 import type { NamedColour } from '@/ui/highlightColour';
 import { IconButton } from '@/ui/IconButton';
@@ -39,7 +40,7 @@ export const ColourRow = (props: ColourRowProps) => {
         className="size-6 border border-rule text-center leading-[22px]"
         keys={String(shortcut)}
       />
-      <IconButton label={`Take ${item.name} off`} icon="decrease" disabled={props.last} onClick={onRemove} />
+      <IconButton label={`Take ${item.name} off`} icon={MinusIcon} disabled={props.last} onClick={onRemove} />
     </li>
   );
 };

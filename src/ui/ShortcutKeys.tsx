@@ -1,5 +1,5 @@
 import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { FOCUS_RING } from './focusRing';
 
 export interface ShortcutKeysProps {

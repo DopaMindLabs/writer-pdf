@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { CoffeeIcon } from '@dopamindlabs/writer-ui';
 import { Button } from '@/ui/Button';
 import { TextField } from '@/ui/TextField';
 
@@ -38,7 +39,7 @@ export const FocusEnd = (props: FocusEndProps) => {
         <Button onClick={props.onMoreTime}>10 more min</Button>
         <Button onClick={props.onStop}>Stop here</Button>
         <span className="flex-1" />
-        <Button kind="primary" icon="takeBreak" onClick={props.onBreak}>
+        <Button kind="primary" icon={CoffeeIcon} onClick={props.onBreak}>
           Take a break
         </Button>
       </div>

@@ -1,5 +1,5 @@
 import { LabelledField } from '@/ui/LabelledField';
-import { NativeSelect } from '@dopamindlabs/writer-ui/Select';
+import { NativeSelect } from '@dopamindlabs/writer-ui/NativeSelect';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { type Book, editBook } from '@/library';

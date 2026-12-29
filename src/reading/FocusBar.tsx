@@ -1,3 +1,4 @@
+import { CloseIcon } from '@dopamindlabs/writer-ui';
 import { IconButton } from '@/ui/IconButton';
 
 export interface FocusBarProps {
@@ -21,6 +22,6 @@ export const FocusBar = ({ question, minutesUsed, minutes, onLeave }: FocusBarPr
       />
     ) : null}
     <h1 className="min-w-0 flex-1 truncate pl-7 text-center title-pdf text-ink">{question}</h1>
-    <IconButton label="Leave focus" icon="close" onClick={onLeave} />
+    <IconButton label="Leave focus" icon={CloseIcon} onClick={onLeave} />
   </header>
 );

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { CloseIcon } from '@dopamindlabs/writer-ui';
 import { Button } from '@/ui/Button';
 import { ChipGroup } from '@/ui/ChipGroup';
 import { IconButton } from '@/ui/IconButton';
@@ -34,7 +35,7 @@ export const AddSeveral = (props: AddSeveralProps) => {
         <h2 id={id} className="title-window text-ink">
           Add PDFs
         </h2>
-        <IconButton label="Close" icon="close" onClick={props.onCancel} />
+        <IconButton label="Close" icon={CloseIcon} onClick={props.onCancel} />
       </div>
       <ul className="px-5 pt-2">
         {props.files.map((file) => (

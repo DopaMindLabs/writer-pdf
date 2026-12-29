@@ -1,4 +1,4 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 export interface UndoNoticeProps {
   message: string;
   onUndo: () => void;

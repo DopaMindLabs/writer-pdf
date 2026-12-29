@@ -1,4 +1,4 @@
-import { Icon, type IconName } from '@dopamindlabs/writer-ui/icon';
+import { Icon, type IconSource } from '@dopamindlabs/writer-ui';
 import { DragHandle } from '@/ui/DragHandle';
 import { SwitchRow } from '@dopamindlabs/writer-ui/SwitchRow';
 import { moveItem } from './moveItem';
@@ -6,7 +6,7 @@ import { moveItem } from './moveItem';
 export interface ButtonChoice {
   id: string;
   name: string;
-  icon: IconName;
+  icon: IconSource;
   shown: boolean;
 }
 

@@ -1,9 +1,9 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon, type IconName } from '@dopamindlabs/writer-ui/icon';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { Icon, type IconSource } from '@dopamindlabs/writer-ui';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 
 export interface SideNavItemProps {
-  icon: IconName;
+  icon: IconSource;
   label: string;
   count?: number;
   current: boolean;

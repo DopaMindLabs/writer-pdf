@@ -1,4 +1,4 @@
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { Icon, PlusIcon } from '@dopamindlabs/writer-ui';
 import { ActionButton } from './ActionButton.js';
 import { PersonFields, type Creator } from './PersonFields.js';
 
@@ -29,7 +29,7 @@ export const Creators = ({ items, change }: Props) => (
         change([...items, { creatorType: 'author', firstName: '', lastName: '' }]);
       }}
     >
-      <Icon icon="add" size={14} strokeWidth={1.5} />
+      <Icon icon={PlusIcon} size={14} strokeWidth={1.5} />
       Add a person
     </ActionButton>
   </fieldset>

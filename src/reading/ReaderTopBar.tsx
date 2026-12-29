@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { ChevronLeftIcon, PanelLeftIcon } from '@dopamindlabs/writer-ui';
 import { IconButton } from '@/ui/IconButton';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
 import {
@@ -35,10 +36,10 @@ export const ReaderTopBar = ({
   };
   return (
     <header className="flex h-11 items-center gap-0.5 border-b border-rule bg-paper px-3">
-      <IconButton label="Library" icon="returnToLibrary" onClick={onBack} />
+      <IconButton label="Library" icon={ChevronLeftIcon} onClick={onBack} />
       <IconButton
         label="Contents and pages"
-        icon="contents"
+        icon={PanelLeftIcon}
         pressed={pressed('contents')}
         onClick={() => {
           onAction('contents');

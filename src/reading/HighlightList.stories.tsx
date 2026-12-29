@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
+import { ArrowUpDownIcon, ShareIcon } from '@dopamindlabs/writer-ui';
 import { Held } from '@/stories/Held';
 import { SAMPLE_HIGHLIGHTS } from '@/stories/samples/sampleReading';
 import { DEFAULT_COLOUR_NAMES, type HighlightColour } from '@/ui/highlightColour';
@@ -26,8 +27,8 @@ export const Panel: Story = {
         onClose={fn()}
         actions={
           <>
-            <IconButton label="Sort" icon="sortOrder" />
-            <IconButton label="Export highlights" icon="share" />
+            <IconButton label="Sort" icon={ArrowUpDownIcon} />
+            <IconButton label="Export highlights" icon={ShareIcon} />
           </>
         }
       >

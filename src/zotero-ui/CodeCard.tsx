@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { ClipboardPasteIcon, IconButton } from '@dopamindlabs/writer-ui';
 import { ActionButton } from './ActionButton.js';
 import { Field } from './Field.js';
 
@@ -34,7 +34,7 @@ export const CodeCard = ({ signInUrl, code, checking, onCode, onPaste, onFinish,
       </p>
       <div className="flex items-end gap-1">
         <Field label="Code from Zotero" className="flex-1" value={code} onChange={onCode} />
-        {!checking && <IconButton icon="paste" label="Paste the code" onClick={onPaste} />}
+        {!checking && <IconButton icon={ClipboardPasteIcon} label="Paste the code" onClick={onPaste} />}
       </div>
       <div className="flex flex-wrap justify-end gap-2.5 pt-2.5">
         <ActionButton onClick={onCancel}>Cancel</ActionButton>

@@ -1,5 +1,5 @@
 import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import type { CellProps } from './screen.types';
 import { MenuList } from '@/ui/MenuList';
 import { PDF_MENU } from '@/shelf/pdfMenu';

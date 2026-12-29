@@ -136,7 +136,7 @@ Highlights lie on the page colour and under the PDF's own words, so each keeps i
 
 ## 5. Icons
 
-Pass an action name such as `bookmark` or `addNote` to `IconButton`. For standalone symbols use `Icon` from `@dopamindlabs/writer-ui/icon`. Writer UI maps these names to [Lucide](https://lucide.dev/icons) icons. The table lists the artwork for each action. PDF uses a stroke width of 1.5 px.
+Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them to `IconButton`, or to `Icon` for a symbol on its own. The table gives the [Lucide](https://lucide.dev/icons) name of each drawing. PDF uses a stroke width of 1.5 px.
 
 | Where | Icons |
 | --- | --- |
@@ -144,16 +144,16 @@ Pass an action name such as `bookmark` or `addNote` to `IconButton`. For standal
 | Top bar | Library `chevron-left`, Contents and pages `panel-left`, Find `search`, Bookmark `bookmark`, Highlights and notes `panel-right`, Reading look `a-large-small`, Full screen `expand`, Leave full screen `shrink`, Export `share`, More `ellipsis` |
 | Page and zoom | Previous `chevron-up`, Next `chevron-down`, Zoom out `minus`, Zoom in `plus`, Fit width `move-horizontal`, Back to page `corner-up-left` |
 | Chosen text | Copy `copy`, Copy with citation `quote` |
-| Library | All PDFs `library`, Reading `book-open`, To read `book`, Finished `book-check`, Collection `folder`, New collection `folder-plus`, Tag `tag`, Sort `arrow-up-down`, Show as a list `list`, Select several `circle-check`, Select all `list-checks`, Recently removed `trash-2` |
+| Library | All PDFs `library`, Reading `book-open`, To read `book`, Finished `book-check`, Collection `folder`, New collection `folder-plus`, Tag `tag`, Sort `arrow-up-down`, Show as a list `list`, Select several `circle-check`, Select all `list-checks`, Recently removed `trash` |
 | Search | Everything `search`, Titles `library`, Inside PDFs `text-search`, Highlights `highlighter`, Notes `message-square`, Save this search `bookmark-plus` |
-| More menu | Edit details `pencil`, Cite `quote`, Print `printer`, Turn page `rotate-cw`, Focus `focus`, Open beside another PDF `columns-2`, Settings `settings`, Remove `trash-2` |
+| More menu | Edit details `pencil`, Cite `quote`, Print `printer`, Turn page `rotate-cw`, Focus `focus`, Open beside another PDF `columns-2`, Settings `settings`, Remove `trash` |
 | Settings | Appearance `sun-moon`, Pen and touch `pen-line`, Buttons `panel-bottom`, Shortcuts `keyboard`, Move `grip-vertical`, Take off `minus` |
 | Zotero | Zotero `square-library`, Keep local and Zotero Desktop `monitor`, Get the latest `refresh-cw`, Paste the code `clipboard-paste`, Show in Zotero `external-link`, PDF file `file-text` |
-| Status | Done `check`, Waiting `clock`, Sending `cloud-upload`, Offline `cloud-off`, Read only `lock`, Needs attention `triangle-alert`, Failed `circle-alert`, Still to do `circle` |
+| Status | Done `check`, Waiting `clock`, Sending `cloud-upload`, Offline `cloud-off`, Read only `lock`, Needs attention `triangle-exclamation-point`, Failed `circle-exclamation-point`, Still to do `circle` |
 | Elsewhere | Continue reading `arrow-right`, Chosen `check`, Show password `eye`, Save picture `download`, Swap sides `arrow-left-right`, Take a break `coffee`, Next page of settings on a phone `chevron-right` |
 
 - `highlighter` is the tool and the pile of highlights in the library. `panel-right` opens the list beside a PDF.
-- `trash-2` removes or deletes. `x` only closes or clears.
+- `trash` removes or deletes. `x` only closes or clears.
 - Give a new action a new icon. Don't borrow one from this table.
 - Common tools are icons only, each with a name for screen readers and a tooltip.
 - Actions that end something keep their words: Add and read, Save, Done, Cancel, Undo.

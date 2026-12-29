@@ -1,9 +1,9 @@
-import type { IconName } from '@dopamindlabs/writer-ui/icon';
+import type { IconSource } from '@dopamindlabs/writer-ui';
 import { MenuItem as WriterMenuItem } from '@dopamindlabs/writer-ui/MenuItem';
 
 export interface MenuItem {
   id: string;
-  icon: IconName;
+  icon: IconSource;
   label: string;
 }
 
@@ -30,7 +30,7 @@ export const MenuList = ({ label, groups, onSelect }: MenuListProps) => (
             key={id}
             label={text}
             icon={icon}
-            className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink [&_svg]:size-3.5 [&_svg]:stroke-[1.5]"
+            className="text-control focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink [&_svg]:size-3.5 [&_svg]:stroke-[1.5]"
             onClick={() => {
               onSelect(id);
             }}

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@dopamindlabs/writer-ui/cn';
+import { CloseIcon } from '@dopamindlabs/writer-ui';
 import { IconButton } from '@/ui/IconButton';
 
 export interface SidePanelProps {
@@ -29,7 +30,7 @@ export const SidePanel = ({ title, tabs, side, actions, onClose, children }: Sid
     >
       {tabs ?? <h2 className="flex-1 title-window text-ink">{title}</h2>}
       {actions}
-      <IconButton label="Close" icon="close" onClick={onClose} />
+      <IconButton label="Close" icon={CloseIcon} onClick={onClose} />
     </div>
     <div className="min-h-0 flex-1 overflow-y-auto pb-4">{children}</div>
   </aside>

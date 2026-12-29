@@ -1,4 +1,4 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from '@/ui/focusRing';
 import type { Choice } from '@/ui/ui.types';

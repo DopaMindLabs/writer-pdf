@@ -1,4 +1,11 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  MinusIcon,
+  MoveHorizontalIcon,
+  PlusIcon,
+} from '@dopamindlabs/writer-ui';
 import { FOCUS_RING } from '@/ui/focusRing';
 import { IconButton } from '@/ui/IconButton';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
@@ -35,7 +42,7 @@ export const PageControls = (props: PageControlsProps) => {
       aria-label="Page and zoom"
       className="inline-flex items-center gap-0.5 border border-rule bg-paper p-1"
     >
-      <IconButton label="Previous page" icon="previousPage" disabled={page <= 1} onClick={turn(-1)} />
+      <IconButton label="Previous page" icon={ChevronUpIcon} disabled={page <= 1} onClick={turn(-1)} />
       <ButtonBase
         aria-label={`Page ${place}, go to page`}
         className={NUMBER}
@@ -43,11 +50,11 @@ export const PageControls = (props: PageControlsProps) => {
       >
         {place}
       </ButtonBase>
-      <IconButton label="Next page" icon="nextPage" disabled={page >= pages} onClick={turn(1)} />
+      <IconButton label="Next page" icon={ChevronDownIcon} disabled={page >= pages} onClick={turn(1)} />
       <ToolbarDivider />
       <IconButton
         label="Zoom out"
-        icon="zoomOut"
+        icon={MinusIcon}
         disabled={zoom <= ZOOM_MIN}
         onClick={zoomBy(-ZOOM_STEP)}
       />
@@ -62,11 +69,11 @@ export const PageControls = (props: PageControlsProps) => {
       </ButtonBase>
       <IconButton
         label="Zoom in"
-        icon="zoomIn"
+        icon={PlusIcon}
         disabled={zoom >= ZOOM_MAX}
         onClick={zoomBy(ZOOM_STEP)}
       />
-      <IconButton label="Fit width" icon="fitWidth" onClick={props.onFitWidth} />
+      <IconButton label="Fit width" icon={MoveHorizontalIcon} onClick={props.onFitWidth} />
     </div>
   );
 };

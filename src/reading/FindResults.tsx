@@ -1,5 +1,6 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import { cn } from '@dopamindlabs/writer-ui/cn';
+import { ChevronDownIcon, ChevronUpIcon } from '@dopamindlabs/writer-ui';
 import { IconButton } from '@/ui/IconButton';
 import { MatchedText } from './MatchedText';
 import type { FindResult } from './reading.types';
@@ -27,8 +28,8 @@ export const FindResults = ({ query, results, current, onCurrentChange }: FindRe
         <p role="status" className="flex-1 text-caption text-ink-3">
           {`${String(current + 1)} of ${String(total)}`}
         </p>
-        <IconButton label="Previous result" icon="previousResult" onClick={step(-1)} />
-        <IconButton label="Next result" icon="nextResult" onClick={step(1)} />
+        <IconButton label="Previous result" icon={ChevronUpIcon} onClick={step(-1)} />
+        <IconButton label="Next result" icon={ChevronDownIcon} onClick={step(1)} />
       </div>
       <ol>
         {results.map((result, index) => (

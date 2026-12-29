@@ -1,7 +1,7 @@
-import { Icon, type IconName } from '@dopamindlabs/writer-ui/icon';
+import { Icon, type IconSource } from '@dopamindlabs/writer-ui';
 
 interface Props {
-  readonly icon: IconName;
+  readonly icon: IconSource;
   readonly title: string;
   readonly text: string;
 }

@@ -1,5 +1,5 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
-import { Icon } from '@dopamindlabs/writer-ui/icon';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { ArrowRightIcon, Icon } from '@dopamindlabs/writer-ui';
 import { FOCUS_RING } from '@/ui/focusRing';
 
 export interface ContinueCardProps {
@@ -21,6 +21,6 @@ export const ContinueCard = ({ title, place, disabled, onContinue }: ContinueCar
       <span className="mt-0.5 mb-1 block truncate title-page">{title}</span>
       <span className="block truncate text-control">{place}</span>
     </span>
-    <Icon icon="forward" size={20} strokeWidth={1.5} className="shrink-0" />
+    <Icon icon={ArrowRightIcon} size={20} strokeWidth={1.5} className="shrink-0" />
   </ButtonBase>
 );

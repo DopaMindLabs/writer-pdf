@@ -1,3 +1,10 @@
+import {
+  CopyIcon,
+  MessageSquarePlusIcon,
+  QuoteIcon,
+  StrikethroughIcon,
+  UnderlineIcon,
+} from '@dopamindlabs/writer-ui';
 import type { HighlightColour, NamedColour } from '@/ui/highlightColour';
 import { IconButton } from '@/ui/IconButton';
 import { Swatch } from '@/ui/Swatch';
@@ -40,12 +47,12 @@ export const SelectionTools = ({
         />
       ))}
       <ToolbarDivider />
-      <IconButton label="Underline" icon="underline" onClick={act('underline')} />
-      <IconButton label="Strike through" icon="strikethrough" onClick={act('strike')} />
+      <IconButton label="Underline" icon={UnderlineIcon} onClick={act('underline')} />
+      <IconButton label="Strike through" icon={StrikethroughIcon} onClick={act('strike')} />
       <ToolbarDivider />
-      <IconButton label="Add note" icon="addNote" onClick={act('note')} />
-      <IconButton label="Copy" icon="copy" onClick={act('copy')} />
-      <IconButton label="Copy with citation" icon="cite" onClick={act('cite')} />
+      <IconButton label="Add note" icon={MessageSquarePlusIcon} onClick={act('note')} />
+      <IconButton label="Copy" icon={CopyIcon} onClick={act('copy')} />
+      <IconButton label="Copy with citation" icon={QuoteIcon} onClick={act('cite')} />
     </div>
   );
 };

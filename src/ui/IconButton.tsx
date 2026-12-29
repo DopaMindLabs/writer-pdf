@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
-import { IconButton as WriterIconButton, type IconName } from '@dopamindlabs/writer-ui/icon';
+import { IconButton as WriterIconButton, type IconSource } from '@dopamindlabs/writer-ui';
 import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from './focusRing';
 import type { ControlSize } from './ui.types';
@@ -9,7 +9,7 @@ export interface IconButtonProps extends Omit<
   'children' | 'aria-label' | 'title'
 > {
   label: string;
-  icon: IconName;
+  icon: IconSource;
   /** Set for a button that stays on or off. Leave out for a plain action. */
   pressed?: boolean;
   size?: ControlSize;

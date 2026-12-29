@@ -1,5 +1,5 @@
 import type { Item } from '@dopamindlabs/writer-pdf/library';
-import { IconButton } from '@dopamindlabs/writer-ui/icon';
+import { IconButton, MinusIcon } from '@dopamindlabs/writer-ui';
 import { Select } from '@dopamindlabs/writer-ui/Select';
 import { TextField } from '@dopamindlabs/writer-ui/TextField';
 
@@ -50,7 +50,7 @@ export const PersonFields = ({ person, onChange, onRemove }: Props) => {
           }}
         />
       ))}
-      <IconButton icon="decrease" label="Remove this person" onClick={onRemove} />
+      <IconButton icon={MinusIcon} label="Remove this person" onClick={onRemove} />
     </div>
   );
 };

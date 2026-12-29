@@ -1,5 +1,5 @@
 import { LabelledField } from '@/ui/LabelledField';
-import { NativeSelect } from '@dopamindlabs/writer-ui/Select';
+import { NativeSelect } from '@dopamindlabs/writer-ui/NativeSelect';
 import type { Review } from './review.types';
 import { SHELVES } from './shelves';
 

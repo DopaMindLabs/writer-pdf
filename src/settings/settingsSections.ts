@@ -1,4 +1,16 @@
-import type { IconName } from '@dopamindlabs/writer-ui/icon';
+import {
+  ALargeSmallIcon,
+  FocusIcon,
+  HighlighterIcon,
+  KeyboardIcon,
+  LibraryIcon,
+  PanelBottomIcon,
+  PenLineIcon,
+  QuoteIcon,
+  SquareLibraryIcon,
+  SunMoonIcon,
+  type IconSource,
+} from '@dopamindlabs/writer-ui';
 
 export type SettingsSection =
   | 'reading'
@@ -15,25 +27,25 @@ export type SettingsSection =
 export interface SettingsEntry {
   id: SettingsSection;
   name: string;
-  icon: IconName;
+  icon: IconSource;
 }
 
 /** A gap separates one group from the next. */
 export const SETTINGS_SECTIONS: readonly (readonly SettingsEntry[])[] = [
   [
-    { id: 'reading', name: 'Reading', icon: 'readingLook' },
-    { id: 'highlights', name: 'Highlights', icon: 'highlight' },
-    { id: 'focus', name: 'Focus', icon: 'focus' },
-    { id: 'citations', name: 'Citations', icon: 'cite' },
+    { id: 'reading', name: 'Reading', icon: ALargeSmallIcon },
+    { id: 'highlights', name: 'Highlights', icon: HighlighterIcon },
+    { id: 'focus', name: 'Focus', icon: FocusIcon },
+    { id: 'citations', name: 'Citations', icon: QuoteIcon },
   ],
   [
-    { id: 'appearance', name: 'Appearance', icon: 'appearance' },
-    { id: 'pen', name: 'Pen and touch', icon: 'pen' },
-    { id: 'buttons', name: 'Buttons', icon: 'toolbar' },
-    { id: 'shortcuts', name: 'Shortcuts', icon: 'shortcuts' },
+    { id: 'appearance', name: 'Appearance', icon: SunMoonIcon },
+    { id: 'pen', name: 'Pen and touch', icon: PenLineIcon },
+    { id: 'buttons', name: 'Buttons', icon: PanelBottomIcon },
+    { id: 'shortcuts', name: 'Shortcuts', icon: KeyboardIcon },
   ],
   [
-    { id: 'zotero', name: 'Zotero', icon: 'zotero' },
-    { id: 'library', name: 'Library and backup', icon: 'library' },
+    { id: 'zotero', name: 'Zotero', icon: SquareLibraryIcon },
+    { id: 'library', name: 'Library and backup', icon: LibraryIcon },
   ],
 ];

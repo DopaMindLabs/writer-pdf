@@ -1,7 +1,7 @@
-import { Icon, type IconName } from '@dopamindlabs/writer-ui/icon';
+import { Icon, type IconSource } from '@dopamindlabs/writer-ui';
 
 export interface IconListEntry {
-  readonly icon: IconName;
+  readonly icon: IconSource;
   readonly text: string;
 }
 

@@ -1,4 +1,5 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
+import { RedoIcon, UndoIcon } from '@dopamindlabs/writer-ui';
 import type { NamedColour } from '@/ui/highlightColour';
 import { IconButton } from '@/ui/IconButton';
 import { Swatch } from '@/ui/Swatch';
@@ -55,8 +56,8 @@ export const MarkingTools = (props: MarkingToolsProps) => {
         onClick={props.onColour}
       />
       <ToolbarDivider upright={row} />
-      <IconButton label="Undo" icon="undo" size={size} onClick={props.onUndo} />
-      <IconButton label="Redo" icon="redo" size={size} onClick={props.onRedo} />
+      <IconButton label="Undo" icon={UndoIcon} size={size} onClick={props.onUndo} />
+      <IconButton label="Redo" icon={RedoIcon} size={size} onClick={props.onRedo} />
     </div>
   );
 };

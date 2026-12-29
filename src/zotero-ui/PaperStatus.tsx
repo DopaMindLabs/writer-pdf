@@ -1,5 +1,6 @@
 import type { Paper } from '@dopamindlabs/writer-pdf/library';
 import type { Client } from '@dopamindlabs/writer-pdf/zotero';
+import { CloudOffIcon, LockIcon, WarningIcon } from '@dopamindlabs/writer-ui';
 import { Notice } from './Notice.js';
 
 export const PaperStatus = ({
@@ -12,7 +13,7 @@ export const PaperStatus = ({
   if (paper.state === 'missing')
     return (
       <Notice
-        icon="warning"
+        icon={WarningIcon}
         title="The PDF is gone from Zotero"
         text="Your saved highlights and notes are here."
       />
@@ -20,7 +21,7 @@ export const PaperStatus = ({
   if (!client)
     return (
       <Notice
-        icon="offline"
+        icon={CloudOffIcon}
         title="Its Zotero account isn’t connected"
         text="Connect that account again to send changes."
       />
@@ -28,7 +29,7 @@ export const PaperStatus = ({
   if (!client.permissions.write)
     return (
       <Notice
-        icon="readOnly"
+        icon={LockIcon}
         title="This app may only read"
         text="Details and notes can’t be changed from here."
       />

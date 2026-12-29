@@ -1,4 +1,4 @@
-import { ButtonBase } from '@dopamindlabs/writer-ui/Button';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import type { Book } from '@/library';
 import type { CellProps } from './screen.types';
 import { Button } from '@/ui/Button';

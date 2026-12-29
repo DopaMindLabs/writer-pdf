@@ -1,10 +1,10 @@
-import type { IconName } from '@dopamindlabs/writer-ui/icon';
+import type { IconSource } from '@dopamindlabs/writer-ui';
 import { IconButton } from '@/ui/IconButton';
 
 export interface SideHeadingProps {
   title: string;
   actionLabel: string;
-  actionIcon: IconName;
+  actionIcon: IconSource;
   onAction: () => void;
 }
 

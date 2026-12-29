@@ -1,4 +1,5 @@
 import { cn } from '@dopamindlabs/writer-ui/cn';
+import { CloseIcon } from '@dopamindlabs/writer-ui';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { Cover } from './Cover';
@@ -37,7 +38,7 @@ export const AddFileRow = ({ file, onFix, onLeaveOut }: AddFileRowProps) => {
           {problem.fix}
         </Button>
       ) : null}
-      <IconButton label={`Leave out ${file.title}`} icon="close" onClick={onLeaveOut} />
+      <IconButton label={`Leave out ${file.title}`} icon={CloseIcon} onClick={onLeaveOut} />
     </li>
   );
 };
