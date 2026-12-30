@@ -1244,24 +1244,50 @@
         </main>
         <div
           role="status"
-          class="r"
           style="
+            --success-bg: #e8efe6;
             position: absolute;
-            left: 832px;
-            transform: translateX(-50%);
-            bottom: 14px;
-            white-space: nowrap;
-            min-height: 44px;
+            z-index: 5;
+            right: 136px;
+            top: 8px;
+            min-width: 264px;
+            max-width: 384px;
+            box-shadow:
+              0 8px 28px rgb(17 17 17/0.09),
+              0 1px 3px rgb(17 17 17/0.05);
             box-sizing: border-box;
-            padding: 0 18px 0 18px;
-            gap: 14px;
-            background: var(--ink);
-            color: var(--paper);
-            font-size: 14px;
-            line-height: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            border-left: 3px solid var(--success);
+            background: var(--success-bg);
+            color: var(--ink);
           "
         >
-          <span style="flex: 1">“Small samples, large claims” is saved in Zotero</span>
+          <span style="display: flex; margin-top: 2px; flex-shrink: 0; color: var(--success)">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-check"></use></svg>
+          </span>
+          <div style="flex: 1; min-width: 0">
+            <p style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600">
+              “Small samples, large claims” is in Zotero
+            </p>
+            <a
+              href="reading-a-zotero-paper.html"
+              style="
+                display: inline-block;
+                margin-top: 4px;
+                font-size: 12px;
+                line-height: 16px;
+                font-weight: 500;
+                color: var(--ink);
+                text-decoration: underline;
+                text-underline-offset: 2px;
+              "
+            >
+              Open
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1273,6 +1299,7 @@
         <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></symbol>
         <symbol id="i-book-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path> <path d="m9 9.5 2 2 4-4"></path></symbol>
         <symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"></path> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></symbol>
         <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle> <path d="m16 9-5.5 5.5L8 12"></path></symbol>
         <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>
         <symbol id="i-folder-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10v6"></path> <path d="M9 13h6"></path> <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>

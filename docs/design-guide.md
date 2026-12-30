@@ -173,7 +173,7 @@ Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them
 | Chosen text | Grey `#d2d2d2` behind the words, until a colour is picked |
 | Search match on a page | Yellow. The current match is black with white text |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
-| Undo notice | Black bar with white text, at the bottom in the middle |
+| Notice | The same in every Lorem ipsum app: pale tint, 3 px coloured left edge, icon, and at most one underlined action. Blue `info` for Undo and tips, green `success` for finished work that can be opened. In the library it sits at the top right, left of the heading buttons. While reading it sits 8 px under the top bar, 16 px from the right. On a phone it goes above the bottom bar, 12 px from each side |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Adding… |
 | Failed | A short message beside the thing that failed, with a way on |

@@ -1054,37 +1054,51 @@
         </main>
         <div
           role="status"
-          class="r"
           style="
+            --info-base: #1f86d6;
+            --info-bg: #e7ecf4;
             position: absolute;
-            left: 832px;
-            transform: translateX(-50%);
-            bottom: 14px;
-            height: 44px;
+            z-index: 5;
+            right: 136px;
+            top: 8px;
+            min-width: 264px;
+            max-width: 384px;
+            box-shadow:
+              0 8px 28px rgb(17 17 17/0.09),
+              0 1px 3px rgb(17 17 17/0.05);
             box-sizing: border-box;
-            padding: 0 6px 0 18px;
-            gap: 14px;
-            background: var(--ink);
-            color: var(--paper);
-            font-size: 14px;
-            white-space: nowrap;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            border-left: 3px solid var(--info-base);
+            background: var(--info-bg);
+            color: var(--ink);
           "
         >
-          <span style="flex: 1">“Timing and touch” removed</span>
-          <a
-            href="library.html"
-            class="r"
-            style="
-              height: 44px;
-              padding: 0 12px;
-              font-weight: 500;
-              text-decoration: underline;
-              text-underline-offset: 3px;
-              color: var(--paper);
-            "
-          >
-            Undo
-          </a>
+          <span style="display: flex; margin-top: 2px; flex-shrink: 0; color: var(--info-base)">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-info"></use></svg>
+          </span>
+          <div style="flex: 1; min-width: 0">
+            <p style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600">
+              “Timing and touch” removed
+            </p>
+            <a
+              href="library.html"
+              style="
+                display: inline-block;
+                margin-top: 4px;
+                font-size: 12px;
+                line-height: 16px;
+                font-weight: 500;
+                color: var(--ink);
+                text-decoration: underline;
+                text-underline-offset: 2px;
+              "
+            >
+              Undo
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1100,6 +1114,7 @@
         <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>
         <symbol id="i-folder-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10v6"></path> <path d="M9 13h6"></path> <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>
         <symbol id="i-highlighter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"></path> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle> <path d="M12 16v-4"></path> <path d="M12 8h.01"></path></symbol>
         <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"></path> <path d="M12 6v14"></path> <path d="M8 8v12"></path> <path d="M4 4v16"></path></symbol>
         <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"></path> <path d="M3 12h.01"></path> <path d="M3 19h.01"></path> <path d="M8 5h13"></path> <path d="M8 12h13"></path> <path d="M8 19h13"></path></symbol>
         <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path> <path d="M12 5v14"></path></symbol>
