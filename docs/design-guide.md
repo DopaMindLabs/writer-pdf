@@ -131,7 +131,7 @@ Highlights lie on the page colour and under the PDF's own words, so each keeps i
 - Windows on a computer: Add PDF 720 wide, Export 800, Cite 560, Focus 520, a short message 400.
 - Space goes in steps of 4: 4, 8, 12, 16, 24.
 - Corners are square. Only switches are round, and the top of a phone sheet has a 16 px corner.
-- Lines are 1 px in `--rule`. Bars have a line and no shadow. Panels that float, menus and windows have the same line and one soft shadow, `--shadow-popover`.
+- Lines are 1 px in `--rule`. Bars have a line and no shadow. Panels that float, menus and windows have the same line and no shadow.
 - A PDF page has a 1 px line around it and no shadow.
 
 ## 5. Icons

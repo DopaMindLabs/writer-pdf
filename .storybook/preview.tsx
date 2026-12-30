@@ -1,9 +1,7 @@
 import '@fontsource/geist/400.css';
 import '@fontsource/geist/500.css';
-import '@fontsource/geist/600.css';
 import '@fontsource/source-serif-4/400.css';
 import '@fontsource/source-serif-4/400-italic.css';
-import '@fontsource/source-serif-4/500.css';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import './preview.css';
 import '@/ui/tokens.scss';
