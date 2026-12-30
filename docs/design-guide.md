@@ -165,7 +165,8 @@ Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them
 | --- | --- |
 | Normal | Grey icon, no box |
 | Pointer over | Icon turns black |
-| Chosen tool or choice | Black fill, white icon or text |
+| Chosen tool, or an icon button that is on | Black icon, no fill. In high contrast: black fill, white icon, as every icon is black there |
+| Chosen chip, tick box | Black fill, white text or tick |
 | Main button | Black fill, white words |
 | Other button with words | White fill, 1 px outline in `--ink` |
 | Switch, on | Black fill, white knob |
