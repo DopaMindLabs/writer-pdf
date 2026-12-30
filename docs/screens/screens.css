@@ -205,7 +205,7 @@ a:hover {
   color: var(--paper) !important;
 }
 .sec {
-  border-color: var(--rule) !important;
+  background: var(--paper);
 }
 .hand {
   font-family: "Caveat", cursive;

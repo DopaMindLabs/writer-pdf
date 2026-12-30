@@ -166,10 +166,14 @@ Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them
 | Normal | Grey icon, no box |
 | Pointer over | Icon turns black |
 | Chosen tool or choice | Black fill, white icon or text |
-| Current row in the side list | White fill, main text at weight 500, a 2 px black line at the left |
+| Main button | Black fill, white words |
+| Other button with words | White fill, 1 px outline in `--ink` |
+| Switch, on | Black fill, white knob |
+| Switch, off | `--rule` fill, white knob, no outline |
+| Current row in the side list | White fill, main text at weight 500, a 1 px black line at the left |
 | Current row in a panel | `--rule-s` fill and the same black line |
-| Chosen cover | 2 px black outline and a black tick box |
-| Current page picture | 2 px black outline |
+| Chosen cover | 1 px black outline and a black tick box |
+| Current page picture | 1 px black outline |
 | Chosen text | Grey `#d2d2d2` behind the words, until a colour is picked |
 | Search match on a page | Yellow. The current match is black with white text |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
