@@ -2,7 +2,7 @@ import { invoke, isTauri } from '@tauri-apps/api/core';
 import { z } from 'zod';
 import { connectDesktop, desktop } from './connection.js';
 import type { Transport } from './api.types.js';
-import type { Vault } from './vault.js';
+import type { Vault } from './deviceVault.js';
 
 export const canUseDesktop = () => isTauri() && !/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
 const reply = z.object({

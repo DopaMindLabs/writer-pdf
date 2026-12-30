@@ -18,10 +18,16 @@ type Story = StoryObj<typeof meta>;
 export const Panel: Story = {
   render: (args) => (
     <div className="h-130">
-      <SidePanel title="Contents and pages" side="left" onClose={fn()}>
-        <Held<ContentsTab> initial="contents">
-          {(tab, setTab) => <PanelTabs value={tab} onChange={setTab} />}
-        </Held>
+      <SidePanel
+        title="Contents and pages"
+        side="left"
+        onClose={fn()}
+        tabs={
+          <Held<ContentsTab> initial="contents">
+            {(tab, setTab) => <PanelTabs value={tab} onChange={setTab} />}
+          </Held>
+        }
+      >
         <Held initial={args.page}>
           {(page, setPage) => (
             <div className="pt-2.5">

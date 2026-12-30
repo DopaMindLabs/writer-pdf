@@ -29,7 +29,7 @@ export const BackupSettings = ({ facts, value, onChange }: BackupSettingsProps) 
   return (
     <SettingGroup title="Backup">
       <SettingRow label="Save to">
-        <span className="flex items-center gap-4 text-sm text-ink-2">
+        <span className="flex items-center gap-4 text-field text-ink-2">
           {facts.folder}
           <Button aria-label="Change backup folder" onClick={facts.onChangeFolder}>
             Change
@@ -38,7 +38,7 @@ export const BackupSettings = ({ facts, value, onChange }: BackupSettingsProps) 
       </SettingRow>
       <ChipRow label="How often" choices={OFTEN} value={value.backup} onChange={set('backup')} />
       <SettingRow label="Last backup">
-        <span className="flex items-center gap-4 text-sm text-ink-2">
+        <span className="flex items-center gap-4 text-field text-ink-2">
           {facts.lastBackup}
           <Button onClick={facts.onBackUp}>Back up now</Button>
         </span>

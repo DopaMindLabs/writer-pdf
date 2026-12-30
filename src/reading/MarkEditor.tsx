@@ -1,3 +1,7 @@
+import { LabelledField } from '@/ui/LabelledField';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
+import { Button } from '@/ui/Button';
 import type { Mark } from '@dopamindlabs/writer-pdf/library';
 import { type Book, controller } from '@/library';
 import { useState } from 'react';
@@ -32,45 +36,46 @@ const useEditor = (mark: Mark, book: Book) => {
 export const MarkEditor = ({ mark, book }: { readonly mark: Mark; readonly book: Book }) => {
   const { note, set, tags, tag, color, tint, save, remove, error, run } = useEditor(mark, book);
   return (
-    <section className="controls">
-      <label>
-        Comment
-        <textarea
+    <section>
+      <LabelledField label="Comment">
+        <TextArea
+          rows={2}
+          className="mt-1 text-field leading-6"
           value={note}
           onChange={(e) => {
             set(e.target.value);
           }}
         />
-      </label>
-      <label>
-        Tags
-        <input
+      </LabelledField>
+      <LabelledField label="Tags">
+        <TextField
           value={tags}
           onChange={(e) => {
             tag(e.target.value);
           }}
         />
-      </label>
-      <label>
-        Colour
+      </LabelledField>
+      <LabelledField label="Colour">
         <input
           type="color"
+          className="mt-1 h-8 w-full border border-rule bg-paper p-1"
           value={color}
           onChange={(e) => {
             tint(e.target.value);
           }}
         />
-      </label>
-      <button
+      </LabelledField>
+      <Button
+        className="my-1 mr-1.5"
         onClick={() => {
           run(save);
         }}
       >
         Save comment
-      </button>
-      <button onClick={remove} aria-label="Remove highlight">
+      </Button>
+      <Button className="my-1 mr-1.5" onClick={remove} aria-label="Remove highlight">
         Remove highlight
-      </button>
+      </Button>
       {error && <p role="alert">{error}</p>}
     </section>
   );

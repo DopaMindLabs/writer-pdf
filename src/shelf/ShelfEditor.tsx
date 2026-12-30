@@ -1,3 +1,7 @@
+import { LabelledField } from '@/ui/LabelledField';
+import { NativeSelect } from '@dopamindlabs/writer-ui/NativeSelect';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { TextArea } from '@dopamindlabs/writer-ui/TextArea';
 import { type Book, editBook } from '@/library';
 import { useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
 import { SHELVES } from '@/shelf/shelves';
@@ -9,34 +13,26 @@ export const ShelfEditor = ({ book }: { readonly book: Book }) => {
   };
   return (
     <>
-      <label>
-        Status
-        <select
+      <LabelledField label="Status">
+        <NativeSelect
+          options={SHELVES}
           value={book.shelf}
           onChange={(e) => {
             const shelf = SHELVES.find((s) => s.value === e.target.value);
             if (shelf) save({ shelf: shelf.value });
           }}
-        >
-          {SHELVES.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Local collection
-        <input
+        />
+      </LabelledField>
+      <LabelledField label="Local collection">
+        <TextField
           defaultValue={book.collection}
           onBlur={(e) => {
             save({ collection: e.target.value.trim() });
           }}
         />
-      </label>
-      <label>
-        Local tags
-        <input
+      </LabelledField>
+      <LabelledField label="Local tags">
+        <TextField
           defaultValue={book.tags.join(', ')}
           onBlur={(e) => {
             save({
@@ -47,16 +43,17 @@ export const ShelfEditor = ({ book }: { readonly book: Book }) => {
             });
           }}
         />
-      </label>
-      <label>
-        Private notes
-        <textarea
+      </LabelledField>
+      <LabelledField label="Private notes">
+        <TextArea
+          rows={2}
+          className="mt-1 text-field leading-6"
           defaultValue={book.privateNote}
           onBlur={(e) => {
             save({ privateNote: e.target.value });
           }}
         />
-      </label>
+      </LabelledField>
       {error && <p role="alert">{error}</p>}
     </>
   );

@@ -1,4 +1,5 @@
-import { clsx } from 'clsx';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from '@/ui/focusRing';
 import type { Choice } from '@/ui/ui.types';
 
@@ -16,18 +17,13 @@ const TABS: readonly Choice<ContentsTab>[] = [
 ];
 
 export const PanelTabs = ({ value, onChange }: PanelTabsProps) => (
-  <div
-    role="group"
-    aria-label="Contents and pages"
-    className="flex gap-5 border-b border-rule px-5 pt-1"
-  >
+  <div role="group" aria-label="Contents and pages" className="flex flex-1 gap-5">
     {TABS.map((tab) => (
-      <button
+      <ButtonBase
         key={tab.value}
-        type="button"
         aria-pressed={tab.value === value}
-        className={clsx(
-          'cursor-pointer pt-2 pb-2.5 text-[13px]',
+        className={cn(
+          'cursor-pointer pt-2.25 pb-2.75 text-control',
           tab.value === value
             ? 'font-medium text-ink shadow-[inset_0_-1px_var(--ink)]'
             : 'text-ink-2 hover:text-ink',
@@ -38,7 +34,7 @@ export const PanelTabs = ({ value, onChange }: PanelTabsProps) => (
         }}
       >
         {tab.label}
-      </button>
+      </ButtonBase>
     ))}
   </div>
 );

@@ -1,6 +1,5 @@
-import { clsx } from 'clsx';
-import { Search, X } from 'lucide-react';
-import { IconButton } from './IconButton';
+import { SearchField as WriterSearchField } from '@dopamindlabs/writer-ui/SearchField';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import type { ControlSize } from './ui.types';
 
 export interface SearchFieldProps {
@@ -11,33 +10,21 @@ export interface SearchFieldProps {
 }
 
 export const SearchField = ({ label, value, onChange, size = 'compact' }: SearchFieldProps) => (
-  <div
-    className={clsx(
-      'flex items-center gap-2 border bg-paper pl-2.5 focus-within:border-ink',
-      size === 'touch' ? 'h-11' : 'h-8',
-      value ? 'border-ink' : 'border-rule',
+  <WriterSearchField
+    aria-label={label}
+    placeholder="Search"
+    clearLabel="Clear search"
+    value={value}
+    className={cn(
+      'border bg-paper pl-2.5 [&_input]:min-w-0 [&_input]:text-control [&_input]:placeholder:text-ink-3 [&_svg]:stroke-[1.5]',
+      size === 'touch' ? 'h-11 [&_button]:size-11' : 'h-8 [&_button]:size-7',
+      value && 'border-ink',
     )}
-  >
-    <Search aria-hidden="true" size={14} strokeWidth={1.5} className="shrink-0 text-ink-3" />
-    <input
-      type="text"
-      role="searchbox"
-      aria-label={label}
-      placeholder="Search"
-      value={value}
-      className="min-w-0 flex-1 bg-transparent text-[13px] text-ink outline-none placeholder:text-ink-3"
-      onChange={(event) => {
-        onChange(event.target.value);
-      }}
-    />
-    {value ? (
-      <IconButton
-        label="Clear search"
-        icon={X}
-        onClick={() => {
-          onChange('');
-        }}
-      />
-    ) : null}
-  </div>
+    onChange={(event) => {
+      onChange(event.target.value);
+    }}
+    onClear={() => {
+      onChange('');
+    }}
+  />
 );

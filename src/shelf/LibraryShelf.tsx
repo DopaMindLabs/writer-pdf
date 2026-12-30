@@ -1,6 +1,6 @@
 import { type Book, changePaper, purge } from '@/library';
-import { RemovedRow } from '@/shelf/RemovedRow';
-import { tile } from './bookTile';
+import { RemovedRow } from './RemovedRow';
+import { bookTile } from './bookTile';
 import { restorePaper } from '@dopamindlabs/writer-pdf/library';
 import type { GridProps } from './screen.types';
 import { LibraryGrid } from './LibraryGrid';
@@ -10,7 +10,7 @@ const removed = (b: Book, days: number, run: GridProps['state']['run']) => {
   return (
     <RemovedRow
       key={b.paper.id}
-      pdf={{ ...tile(b), daysLeft: Math.max(0, Math.ceil(left)) }}
+      pdf={{ ...bookTile(b), daysLeft: Math.max(0, Math.ceil(left)) }}
       onPutBack={() => {
         run(() => changePaper(b.paper.id, restorePaper));
       }}

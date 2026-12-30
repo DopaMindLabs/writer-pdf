@@ -1,52 +1,52 @@
-import { clsx } from 'clsx';
+import { Swatch as WriterSwatch } from '@dopamindlabs/writer-ui/Swatch';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from './focusRing';
-import { HIGHLIGHT_FILL, type HighlightColour } from './highlightColour';
+import type { HighlightColour } from './highlightColour';
 import type { ControlSize } from './ui.types';
+
+type SquareSize = 'small' | 'medium' | 'large';
 
 export interface SwatchProps {
   label: string;
   colour: HighlightColour;
   pressed?: boolean;
   size?: ControlSize;
-  /** A smaller square, to sit beside icons in a toolbar. */
-  small?: boolean;
+  square?: SquareSize;
   onClick: () => void;
 }
 
-const squareSize = (size: ControlSize, small?: boolean) => {
-  if (size === 'touch') return small ? 'size-[22px]' : 'size-7';
-  return small ? 'size-4' : 'size-5';
+/* The margin and the ::after area make each square as large to press as an icon button. */
+const SQUARE: Record<ControlSize, Record<SquareSize, string>> = {
+  compact: {
+    small: 'm-1.5 size-4 after:-inset-1.75',
+    medium: 'm-1 size-5 after:-inset-1.25',
+    large: 'm-0.5 size-6 after:-inset-0.75',
+  },
+  touch: {
+    small: 'm-2.75 size-5.5 after:-inset-3',
+    medium: 'm-1.75 size-7.5 after:-inset-2',
+    large: 'm-1 size-9 after:-inset-1.25',
+  },
 };
 
-/** The square is small, the button around it is not. */
 export const Swatch = ({
   label,
   colour,
   pressed,
   size = 'compact',
-  small,
+  square = 'medium',
   onClick,
 }: SwatchProps) => (
-  <button
-    type="button"
-    aria-label={label}
-    title={label}
-    aria-pressed={pressed}
-    className={clsx(
-      'inline-flex shrink-0 cursor-pointer items-center justify-center',
-      size === 'touch' ? 'size-11' : 'size-7',
+  <WriterSwatch
+    label={label}
+    colour={`var(--swatch-${colour})`}
+    selected={pressed}
+    onSelect={onClick}
+    className={cn(
+      "relative cursor-pointer after:absolute after:content-['']",
+      SQUARE[size][square],
       FOCUS_RING,
+      'focus-visible:outline-offset-4',
     )}
-    onClick={onClick}
-  >
-    <span
-      aria-hidden="true"
-      className={clsx(
-        'border border-ink/20',
-        squareSize(size, small),
-        HIGHLIGHT_FILL[colour],
-        pressed && 'ring-1 ring-ink ring-offset-2 ring-offset-paper',
-      )}
-    />
-  </button>
+  />
 );

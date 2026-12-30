@@ -1,4 +1,5 @@
-import { clsx } from 'clsx';
+import { Chip } from '@dopamindlabs/writer-ui/Chip';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from './focusRing';
 import type { Choice, ControlSize } from './ui.types';
 
@@ -20,14 +21,12 @@ export const ChipGroup = <Value extends string>({
 }: ChipGroupProps<Value>) => (
   <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
     {choices.map((choice) => (
-      <button
+      <Chip
         key={choice.value}
-        type="button"
-        aria-pressed={choice.value === value}
-        className={clsx(
-          'cursor-pointer border px-3 text-xs whitespace-nowrap',
+        active={choice.value === value}
+        className={cn(
+          'cursor-pointer px-3 tracking-normal whitespace-nowrap',
           size === 'touch' ? 'h-11 flex-1' : 'h-7',
-          choice.value === value ? 'border-ink bg-ink text-paper' : 'border-rule bg-paper text-ink',
           FOCUS_RING,
         )}
         onClick={() => {
@@ -35,7 +34,7 @@ export const ChipGroup = <Value extends string>({
         }}
       >
         {choice.label}
-      </button>
+      </Chip>
     ))}
   </div>
 );

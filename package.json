@@ -54,6 +54,7 @@
     "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
+    "@dopamindlabs/writer-ui": "git+https://github.com/DopaMindLabs/writer-ui.git#bec753a84f762d16e1b8537862e01dfabe6bc143",
     "@eslint/js": "10.0.1",
     "@fontsource/caveat": "5.3.1",
     "@fontsource/geist": "5.3.1",
@@ -75,10 +76,10 @@
     "globals": "17.15.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
-    "lucide-react": "1.94.0",
     "prettier": "3.10.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "sass": "1.109.0",
     "smol-toml": "1.9.1",
     "storybook": "11.1.0",
     "tailwindcss": "4.3.5",
@@ -148,14 +149,20 @@
       "default": "./lib/zotero-ui/index.js"
     },
     "./inspection": {
-      "types": "./lib/search/inspect.d.ts",
-      "default": "./lib/search/inspect.js"
+      "types": "./lib/search/inspectPdf.d.ts",
+      "default": "./lib/search/inspectPdf.js"
     },
     "./broker": "./lib/zotero-broker.mjs"
   },
   "peerDependencies": {
+    "@dopamindlabs/writer-ui": "*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@dopamindlabs/writer-ui": {
+      "optional": true
+    }
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {

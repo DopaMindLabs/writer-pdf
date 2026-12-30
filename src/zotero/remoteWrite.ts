@@ -4,7 +4,7 @@ import { readItem, writeJson } from './api.js';
 import type { Client } from './api.types.js';
 import { ZoteroError } from './connection.js';
 import { child, editable } from './drafts.js';
-import type { Operation } from './sync.types.js';
+import type { Operation } from './syncPaper.types.js';
 
 const equal = (a: Item[keyof Item], b: Item[keyof Item]) => JSON.stringify(a) === JSON.stringify(b);
 const itemFields = recordSchema.keyof().options;

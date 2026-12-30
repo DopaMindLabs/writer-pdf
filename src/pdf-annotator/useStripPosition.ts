@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
-import { computeStripPosition, type StripPosition } from './stripPosition.js';
+import { computeStripPosition, type StripPosition } from './computeStripPosition.js';
 import type { SelectionCapture } from './core/types.js';
 
 /**

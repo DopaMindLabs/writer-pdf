@@ -100,13 +100,13 @@ test('opt-in linking, opening on demand, two-way edits, removal and disconnectio
   const popup = page.waitForEvent('popup');
   await click('Connect with Zotero');
   await (await popup).close();
-  await page.getByLabel('Temporary code').fill('mock');
-  await click('Finish connecting');
-  await expect(page.getByText('Personal library', { exact: false }).first()).toBeVisible();
+  await page.getByLabel('Code from Zotero').fill('mock');
+  await click('Finish');
+  await expect(page.getByText('My Library', { exact: false }).first()).toBeVisible();
   await click('Back to library');
   await click('Zotero');
-  await click('Show attachments');
-  await click('Link paper.pdf');
+  await click('Choose PDF');
+  await click('Add paper.pdf');
   await expect(page.getByRole('button', { name: 'More for Field notes' })).toBeVisible();
   expect(downloads).toBe(0);
   await page.getByRole('button', { name: /^Field notes/ }).click();

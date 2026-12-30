@@ -25,7 +25,7 @@ export const LibraryHeader = ({
   multiple,
 }: ReturnType<typeof useShelfScreen>) => (
   <div className="mb-6 flex flex-wrap items-center gap-2">
-    <h1 className="mr-auto font-serif text-3xl">{labels[current] ?? current.split('/')[1]}</h1>
+    <h1 className="title-page mr-auto text-ink">{labels[current] ?? current.split('/')[1]}</h1>
     {client && (
       <Button
         onClick={() => {

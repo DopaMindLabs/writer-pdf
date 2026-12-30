@@ -1,3 +1,5 @@
+import { Checkbox } from '@dopamindlabs/writer-ui/Checkbox';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import type { CellProps } from './screen.types';
 import { MenuList } from '@/ui/MenuList';
 import { PDF_MENU } from '@/shelf/pdfMenu';
@@ -34,8 +36,7 @@ export const BookCell = ({
   return (
     <article key={id} className="relative min-w-0">
       {multiple && (
-        <input
-          type="checkbox"
+        <Checkbox
           aria-label={'Select ' + b.paper.title}
           checked={selected.includes(id)}
           onChange={(e) => {
@@ -46,14 +47,14 @@ export const BookCell = ({
       <BookPreview book={b} simple={rows || highlights} show={show} open={open} />
       {tools && <div className="absolute top-11 right-0 z-10">{tools}</div>}
       {b.paper.source.kind === 'zotero' && (
-        <button
-          className="text-xs underline"
+        <ButtonBase
+          className="text-caption underline"
           onClick={() => {
             state.inspect(id);
           }}
         >
           Zotero · {b.paper.state}
-        </button>
+        </ButtonBase>
       )}
       {highlights &&
         marksFor(b).map((m) => (

@@ -5,20 +5,25 @@ interface StoryIndex {
   entries: Record<string, unknown>;
 }
 
-const GUIDES = ['design-guide', 'functional-spec', 'zotero-spec'];
+const GUIDES = [
+  ['README', 'start-here'],
+  ['functional-spec', 'functional-spec'],
+  ['design-guide', 'design-guide'],
+  ['zotero-spec', 'zotero-spec'],
+] as const;
 const { entries } = JSON.parse(readFileSync('storybook-static/index.json', 'utf8')) as StoryIndex;
 
-for (const guide of GUIDES) {
-  const text = readFileSync(`docs/${guide}.md`, 'utf8');
+for (const [file, slug] of GUIDES) {
+  const text = readFileSync(`docs/${file}.md`, 'utf8');
 
-  test(`${guide}: links lead to files on GitHub`, () => {
+  test(`${slug}: links lead to files on GitHub`, () => {
     const files = [...text.matchAll(/\]\(\.\/([^)]+)\)/g)].map(([, file]) => file ?? '');
     expect(files.length).toBeGreaterThan(0);
     expect(files.filter((file) => !existsSync(`docs/${file}`))).toEqual([]);
   });
 
-  test(`${guide}: links lead to stories in Storybook`, async ({ page }) => {
-    await page.goto(`/iframe.html?id=guides-${guide}--docs&viewMode=docs`);
+  test(`${slug}: links lead to stories in Storybook`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=guides-${slug}--docs&viewMode=docs`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const links = await page
       .locator('.sbdocs-content a[href]')

@@ -1,0 +1,55 @@
+/* In a layer, so that `leading-` classes win. */
+@layer components {
+  .text-caption {
+    line-height: 16px;
+  }
+  .text-control {
+    line-height: 18px;
+  }
+  .text-field {
+    line-height: 20px;
+  }
+}
+
+/* Not named `text-`: `cn` treats an unknown `text-` class as a colour. */
+@utility title-empty {
+  font-family: --theme(--font-serif);
+  font-size: 26px;
+  line-height: 34px;
+  letter-spacing: -0.2px;
+}
+@utility title-page {
+  font-family: --theme(--font-serif);
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.2px;
+}
+@utility title-dialog {
+  font-family: --theme(--font-serif);
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+}
+@utility title-message {
+  font-family: --theme(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+@utility title-window {
+  font-family: --theme(--font-serif);
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+@utility title-pdf {
+  font-family: --theme(--font-serif);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.2px;
+}
+@utility quote {
+  font-family: --theme(--font-serif);
+  font-size: 14px;
+  line-height: 20px;
+}

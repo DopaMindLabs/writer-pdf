@@ -32,7 +32,7 @@ const notifications = () => {
     channel?.postMessage('change');
   };
   const subscribe = (listener: () => void) => {
-    if (!channel && typeof BroadcastChannel !== 'undefined') {
+    if (!channel) {
       channel = new BroadcastChannel('writer-pdf-library');
       channel.onmessage = notify;
     }

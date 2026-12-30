@@ -1,10 +1,10 @@
 import type { Reading } from './reader.types';
-import { useMeasure } from '@/reading/useLayout';
-import { useGestures } from '@/reading/useGestures';
+import { useMeasure } from './useMeasure';
+import { useGestures } from './useGestures';
 import { marksFor } from '@/library';
 import { PdfViewer } from '@dopamindlabs/writer-pdf';
 import { Status } from '@/Status';
-import { Ink } from '@/reading/Ink';
+import { Ink } from './Ink';
 
 export const ReadingArea = ({ prefs, tools: t, book, view: v, opened, focus }: Reading) => {
   useMeasure(t.containerRef, v.measure);

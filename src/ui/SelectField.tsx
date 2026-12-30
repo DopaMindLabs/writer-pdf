@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { Select } from '@dopamindlabs/writer-ui/Select';
 import type { Choice } from './ui.types';
 
 export interface SelectFieldProps<Value extends string> {
@@ -14,27 +14,14 @@ export const SelectField = <Value extends string>({
   value,
   onChange,
 }: SelectFieldProps<Value>) => (
-  <span className="relative inline-flex w-50 items-center">
-    <select
-      aria-label={label}
-      value={value}
-      className="h-8 w-full cursor-pointer appearance-none bg-paper pr-6 text-[13px] text-ink focus-visible:outline-2 focus-visible:outline-ink"
-      onChange={(event) => {
-        const next = choices.find((choice) => choice.value === event.target.value);
-        if (next) onChange(next.value);
-      }}
-    >
-      {choices.map((choice) => (
-        <option key={choice.value} value={choice.value}>
-          {choice.label}
-        </option>
-      ))}
-    </select>
-    <ChevronDown
-      aria-hidden="true"
-      size={14}
-      strokeWidth={1.5}
-      className="pointer-events-none absolute right-0 text-ink-3"
-    />
-  </span>
+  <Select
+    aria-label={label}
+    value={value}
+    options={choices}
+    className="h-8 w-50 border-0 bg-paper focus-within:outline-2 focus-within:outline-ink [&_select]:cursor-pointer [&_select]:text-control [&_svg]:stroke-[1.5]"
+    onChange={(event) => {
+      const next = choices.find((choice) => choice.value === event.target.value);
+      if (next) onChange(next.value);
+    }}
+  />
 );

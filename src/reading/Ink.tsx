@@ -5,7 +5,7 @@ import { type AnnotatorAnnotation, AnnotationLayer } from '@dopamindlabs/writer-
 import { tone } from './colours';
 import { ImageMarks } from './ImageMarks';
 import { InkLines } from './InkLines';
-import { points } from './inkPoints';
+import { inkPoints } from './inkPoints';
 
 interface Props {
   readonly page: number;
@@ -84,7 +84,7 @@ export const Ink = (props: Props) => {
       >
         <ImageMarks marks={marks} />
         <InkLines marks={marks} remove={remove} enabled={tool === 'eraser'} />
-        {path.length > 1 && <polyline points={points(path)} stroke={color} fill="none" strokeWidth="2" />}
+        {path.length > 1 && <polyline points={inkPoints(path)} stroke={color} fill="none" strokeWidth="2" />}
         {tool === 'eraser' &&
           marks.map((m) =>
             m.rects.map((r, i) => (

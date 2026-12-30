@@ -1,4 +1,10 @@
-import { Folder, ListChecks, Share, Tag, Trash2 } from 'lucide-react';
+import {
+  DeleteIcon,
+  FolderIcon,
+  ListChecksIcon,
+  ShareIcon,
+  TagIcon,
+} from '@dopamindlabs/writer-ui';
 import { Button } from '@/ui/Button';
 import { IconButton } from '@/ui/IconButton';
 import { ToolbarDivider } from '@/ui/ToolbarDivider';
@@ -18,17 +24,17 @@ export const SelectionActions = (props: SelectionActionsProps) => {
   const none = props.count === 0;
   return (
     <>
-      <IconButton label="Select all" icon={ListChecks} onClick={props.onSelectAll} />
+      <IconButton label="Select all" icon={ListChecksIcon} onClick={props.onSelectAll} />
       <ToolbarDivider />
       <IconButton
         label="Move to a collection"
-        icon={Folder}
+        icon={FolderIcon}
         disabled={none}
         onClick={props.onMove}
       />
-      <IconButton label="Tags" icon={Tag} disabled={none} onClick={props.onTag} />
-      <IconButton label="Export highlights" icon={Share} disabled={none} onClick={props.onExport} />
-      <IconButton label="Remove" icon={Trash2} disabled={none} onClick={props.onRemove} />
+      <IconButton label="Tags" icon={TagIcon} disabled={none} onClick={props.onTag} />
+      <IconButton label="Export highlights" icon={ShareIcon} disabled={none} onClick={props.onExport} />
+      <IconButton label="Remove" icon={DeleteIcon} disabled={none} onClick={props.onRemove} />
       <Button className="ml-3" onClick={props.onDone}>
         Done
       </Button>

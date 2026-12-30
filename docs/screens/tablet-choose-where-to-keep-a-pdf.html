@@ -8,15 +8,15 @@
     <style>
       .tk {
         --warn: #e65c00;
-        --err: #a11808;
+        --err: #e11d2e;
+        --errt: #a60321;
         --ok: #1b9a52;
         --okt: #17695a;
       }
       .tk.dark {
         --warn: #f4b41a;
-        --err: #ff9c8c;
-        --ok: #4cc27f;
-        --okt: #7fd6a6;
+        --errt: #f5f5f5;
+        --okt: #f5f5f5;
       }
       .tk.hcl {
         --paper-2: #fff;
@@ -26,9 +26,7 @@
         --rule: #000;
         --rule-s: #1a1a1a;
         --desk: #fff;
-        --warn: #000;
-        --err: #000;
-        --ok: #000;
+        --errt: #000;
         --okt: #000;
       }
       .tk.hcd {
@@ -40,10 +38,21 @@
         --rule: #fff;
         --rule-s: #e5e5e5;
         --desk: #000;
-        --warn: #fff;
-        --err: #fff;
-        --ok: #fff;
+        --errt: #fff;
         --okt: #fff;
+      }
+      .tk.hcl .g.on,
+      .tk.hcd .g.on {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .tk.hcl .pg {
+        --y: #f4b41a;
+        --p: #ff8fab;
+        --b: #7db8f5;
+        --g: #8fd07a;
+        --v: #c29fe6;
+        --pi: #000;
       }
       .st {
         display: inline-flex;
@@ -67,6 +76,9 @@
         color: var(--warn);
       }
       .st.err {
+        color: var(--errt);
+      }
+      .st.err svg {
         color: var(--err);
       }
       .st.ok {
@@ -79,10 +91,10 @@
         opacity: 0.45;
       }
       .pg mark.o {
-        background: #ffe0c2;
+        background: #ffebd6;
       }
       .foc {
-        outline: 2px solid var(--ink);
+        outline: 1px solid var(--ink);
         outline-offset: 2px;
       }
       article {
@@ -307,7 +319,7 @@
                       x="12"
                       y="30.0"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -318,7 +330,7 @@
                       x="12"
                       y="42.8"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -390,7 +402,7 @@
                       x="12"
                       y="22.0"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -401,7 +413,7 @@
                       x="12"
                       y="32.4"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -510,7 +522,7 @@
                       x="60"
                       y="138.0"
                       font-size="9.5"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="middle"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -642,7 +654,7 @@
                       x="12"
                       y="22.0"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -653,7 +665,7 @@
                       x="12"
                       y="32.4"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -751,7 +763,7 @@
                       x="60"
                       y="138.0"
                       font-size="9.5"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="middle"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -786,7 +798,7 @@
                     position: relative;
                     width: 100%;
                     aspect-ratio: 120/164;
-                    background: #27405c;
+                    background: #14568f;
                     outline: 1px solid var(--rule);
                     overflow: hidden;
                   "
@@ -858,7 +870,7 @@
                       x="12"
                       y="28.0"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -869,7 +881,7 @@
                       x="12"
                       y="40.8"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -960,7 +972,7 @@
                       x="12"
                       y="22.0"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -971,7 +983,7 @@
                       x="12"
                       y="32.4"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -1149,7 +1161,7 @@
                       x="12"
                       y="30.0"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -1160,7 +1172,7 @@
                       x="12"
                       y="42.8"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -1204,7 +1216,7 @@
                     position: relative;
                     width: 100%;
                     aspect-ratio: 120/164;
-                    background: #2f5d50;
+                    background: #17695a;
                     outline: 1px solid var(--rule);
                     overflow: hidden;
                   "
@@ -1299,7 +1311,7 @@
                   x="12"
                   y="22.0"
                   font-size="9"
-                  fill="#1c1c1c"
+                  fill="#111"
                   text-anchor="start"
                   font-weight="500"
                   font-family="'Source Serif 4',serif"
@@ -1310,7 +1322,7 @@
                   x="12"
                   y="32.4"
                   font-size="9"
-                  fill="#1c1c1c"
+                  fill="#111"
                   text-anchor="start"
                   font-weight="500"
                   font-family="'Source Serif 4',serif"
@@ -1402,7 +1414,7 @@
                     text-align: left;
                     padding: 14px 16px;
                     box-sizing: border-box;
-                    border: 2px solid var(--ink);
+                    border: 1px solid var(--ink);
                   "
                 >
                   <span style="display: flex; padding-top: 1px">

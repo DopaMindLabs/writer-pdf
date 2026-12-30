@@ -1,13 +1,13 @@
 import type { Props } from './screen.types';
 import { useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
-import { useRef, useState } from 'react';
+import { FileInputTrigger } from '@dopamindlabs/writer-ui/FileInputTrigger';
+import { useState } from 'react';
 import { saveBackup, restore } from '@/backup';
 import { marksFor, purge } from '@/library';
 import { LibrarySettings } from '@/settings/LibrarySettings';
 
 export const StorageSettings = ({ books, prefs, setPrefs }: Props) => {
   const { error, run } = useTask();
-  const input = useRef<HTMLInputElement>(null);
   const [last, save] = useState(localStorage.getItem('last-backup') ?? 'Never');
   const exportAll = async () => {
     save(await saveBackup());
@@ -23,9 +23,6 @@ export const StorageSettings = ({ books, prefs, setPrefs }: Props) => {
     onBackUp: () => {
       run(exportAll);
     },
-    onBringBack: () => {
-      input.current?.click();
-    },
   };
   const clear = async () => {
     if (!window.confirm('Delete local PDFs and their notes permanently? Zotero papers keep archived research.')) return;
@@ -33,27 +30,26 @@ export const StorageSettings = ({ books, prefs, setPrefs }: Props) => {
   };
   return (
     <>
-      <input
-        type="file"
-        hidden
-        ref={input}
+      <FileInputTrigger
         accept=".zip"
-        onChange={(e) => {
-          const file = e.target.files?.[0];
+        onPick={(files) => {
+          const file = files.at(0);
           if (file) run(() => restore(file));
-          e.target.value = '';
         }}
-      />
-      <LibrarySettings
-        value={prefs.library}
-        onChange={(library) => {
-          setPrefs({ ...prefs, library });
-        }}
-        facts={facts}
-        onDeleteAll={() => {
-          run(clear);
-        }}
-      />
+      >
+        {(onBringBack) => (
+          <LibrarySettings
+            value={prefs.library}
+            onChange={(library) => {
+              setPrefs({ ...prefs, library });
+            }}
+            facts={{ ...facts, onBringBack }}
+            onDeleteAll={() => {
+              run(clear);
+            }}
+          />
+        )}
+      </FileInputTrigger>
       {error && <p role="alert">{error}</p>}
     </>
   );

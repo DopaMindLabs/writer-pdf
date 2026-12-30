@@ -3,9 +3,8 @@
 How the standalone PDF app looks and behaves, in numbers you can build from. What each feature does is in the [functional spec](./functional-spec.md) and the [Zotero spec](./zotero-spec.md).
 
 - **Source:** the 146 screens in `docs/screens`. For looks, the screen wins over this guide. For accessibility, the React part wins over the screen, because parts are tested and screens are drawings.
-- **State:** first design, 22 December 2026. Zotero added on 23 December. Not reviewed yet.
+- **Design reference** from 22 December 2026, with Zotero added on 23 December.
 - **Base:** [Writer's design system](https://github.com/DopaMindLabs/writer/blob/develop/docs/design-system.md). This guide covers what the PDF app adds or narrows down.
-- The app people can open today keeps its older look until the new screens replace it.
 
 ## 1. The idea
 
@@ -27,44 +26,47 @@ The page being read is the main thing on screen. The app around it is black, whi
 | Page, bars, panels | `--paper` | `bg-paper` | `#ffffff` | `#111111` |
 | Side lists | `--paper-2` | `bg-paper-2` | `#fafafa` | `#1a1a1a` |
 | Behind the PDF | `--desk` | `bg-desk` | `#f4f4f4` | `#0a0a0a` |
-| Chosen row in a list | `--rule-s` | `bg-rule-s` | `#f0f0f0` | `#1f1f1f` |
+| Chosen row in a list | `--rule-s` | `bg-row-current` | `#f0f0f0` | `#1f1f1f` |
 | Lines | `--rule` | `border-rule` | `#e5e5e5` | `#2c2c2c` |
-| Icons, captions | `--ink-3` | `text-ink-3` | `#737373` | `#9a9a9a` |
+| Icons, captions | `--ink-3` | `text-ink-3` | `#737373` | `#8a8a8a` |
 | Body text | `--ink-2` | `text-ink-2` | `#404040` | `#c8c8c8` |
 | Main text, chosen button | `--ink` | `text-ink` | `#111111` | `#f5f5f5` |
 
-- Values live in `src/ui/tokens.css`, with two high-contrast themes. Never write a colour in a component.
-- `--ink-3` on `--desk` (4.3 to 1) and on `--rule-s` (4.2 to 1) falls short of the 4.5 to 1 that small text needs. Use `--ink-2` there. Some screens still show the lighter grey, such as the page number of the chosen row in [Contents](./screens/contents.html).
+- Writer UI supplies the base colours and four themes. `src/ui/tokens.scss` adds the desk, page colours and PDF overrides. Keep Tailwind mappings in `src/ui/tokens.css` and colours out of components.
+- `--ink-3` on `--desk` (4.3 to 1) and on `--rule-s` (4.2 to 1) falls short of the 4.5 to 1 that small text needs. Use `--ink-2` there. In the dark theme it reaches 4.5 to 1 on all of them.
 - No brown. Cream exists only as a page colour people choose for reading.
 
 ### Highlights
 
-| Name people see | Token | Light page | Dark page | Edge line, light |
-| --- | --- | --- | --- | --- |
-| Key idea | `hl-yellow` | `#fff3a8` | `#4a4318` | `#dcb93a` |
-| Method | `hl-blue` | `#cfe3fa` | `#1d3449` | `#6f9fd8` |
-| Evidence | `hl-green` | `#d6ebcf` | `#23381e` | `#7fb573` |
-| Question | `hl-pink` | `#ffd6e0` | `#4d2a34` | `#dd7d98` |
-| To cite | `hl-ash` | `#e0cff0` | `#3b2d4b` | `#a583cc` |
+| Name people see | Token | Colour, light and dark | Edge line |
+| --- | --- | --- | --- |
+| Key idea | `hl-yellow` | `#fff3a8` | `#f4b41a` |
+| Method | `hl-blue` | `#cfe3fa` | `#7db8f5` |
+| Evidence | `hl-green` | `#d6ebcf` | `#8fd07a` |
+| Question | `hl-pink` | `#ffd6e0` | `#ff8fab` |
+| To cite | `hl-ash` | `#e0cff0` | `#c29fe6` |
 
 - People can rename, reorder and remove colours. Always give the name with the colour: in a label where there is room, otherwise in a tooltip and read out.
 - The edge line marks a row in a list of highlights, and the small marks at the window's edge.
-- Text on a highlight keeps the page's own ink.
+- Words on a highlight are `#111111` on every page, dark pages included. That gives at least 12 to 1.
 - Colour squares (`--swatch-*`) look the same in every theme, so a colour is always recognisable.
 - Highlights that came from Zotero in red, orange or grey keep that colour, in a pale shade. The [Zotero spec](./zotero-spec.md) has the full list.
 
 ### Status
 
-Only the Zotero screens need these so far. The values are Writer's, and have no token in `src/ui/tokens.css` yet.
+The Zotero screens use these status colours. Writer UI provides the shared status tokens.
 
-| Use | Light | Dark | High contrast |
+| Use | Token | Light | Dark |
 | --- | --- | --- | --- |
-| Done, icon | `#1b9a52` | `#4cc27f` | Same as `--ink` |
-| Done, words | `#17695a` | `#7fd6a6` | Same as `--ink` |
-| Needs attention, icon | `#e65c00` | `#f4b41a` | Same as `--ink` |
-| Failed, icon and words | `#a11808` | `#ff9c8c` | Same as `--ink` |
+| Done, icon | `success-base` | `#1b9a52` | `#1b9a52` |
+| Done, words | `success` | `#17695a` | `#f5f5f5` |
+| Needs attention, icon | `warning-base` | `#e65c00` | `#f4b41a` |
+| Needs attention, words | `warning` | `#111111` | `#f5f5f5` |
+| Failed, icon | `danger-base` | `#e11d2e` | `#e11d2e` |
+| Failed, words | `danger` | `#a60321` | `#f5f5f5` |
 
 - Status colours sit on the small icon and its words, never on a bar, a box or a page.
+- Use `StatusGlyph` from Writer UI. It holds the icon and its words, and has the high-contrast colours.
 - Words beside an orange icon stay in `--ink`, because orange is too light for small text.
 - Waiting, offline and read only are grey. They aren't faults.
 
@@ -75,26 +77,31 @@ Only the Zotero screens need these so far. The values are Writer's, and have no 
 | White | `#ffffff` | `#737373` |
 | Cream | `#fbf6ea` | `#6b6558` |
 | Grey | `#ececec` | `#5f5f5f` |
-| Dark | `#1a1a1a` | `#a8a8a8` |
+| Dark | `#1a1a1a` | `#8a8a8a` |
 
 The page colour and the app's theme are two separate choices. A dark app can hold a white page.
 
+Highlights lie on the page colour and under the PDF's own words, so each keeps its colour from the table above on every page.
+
 ## 3. Type
 
-| Use | Font | Computer | Tablet | Phone |
-| --- | --- | --- | --- | --- |
-| Empty screen title | Source Serif 4 | 26 / 34 | 26 / 34 | 22 / 30 |
-| Page title, the word PDF | Source Serif 4 | 24 | 24 | 18 |
-| Continue reading title | Source Serif 4 | 24 / 30 | 24 / 30 | 20 / 30 |
-| Window or sheet title | Source Serif 4 | 17 | 17 | 18 |
-| Title in a short message | Source Serif 4 | 18 / 24 | 18 / 24 | 18 / 24 |
-| Title of the open PDF | Source Serif 4 | 15 | 17 | 17 |
-| Title under a cover | Source Serif 4 | 15 / 20 | 15 / 20 | 15 / 20 |
-| Body, buttons, menu rows | Geist | 13 / 18 | 13 / 18 | 15 |
-| Setting names | Geist | 14 / 20 | 14 / 20 | 14 or 15 |
-| Captions, chips, numbers | Geist | 12 / 16 | 12 / 16 | 12 / 16 |
+| Use | Text style | Font | Computer | Tablet | Phone |
+| --- | --- | --- | --- | --- | --- |
+| Empty screen title | `title-empty` | Source Serif 4 | 26 / 34 | 26 / 34 | 22 / 30 |
+| Page title, the word PDF, Continue reading title | `title-page` | Source Serif 4 | 24 / 30 | 24 / 30 | 18 or 20 |
+| Title of a full window, such as Focus end | `title-dialog` | Source Serif 4 | 22 / 28 | 22 / 28 | 20 |
+| Title in a short message | `title-message` | Source Serif 4 | 18 / 24 | 18 / 24 | 18 / 24 |
+| Window or sheet title | `title-window` | Source Serif 4 | 17 / 24 | 17 / 24 | 18 |
+| Title of the open PDF, title under a cover | `title-pdf` | Source Serif 4 | 15 / 20 | 17 or 15 | 17 or 15 |
+| Words from a PDF | `quote` | Source Serif 4 | 14 / 20 | 14 / 20 | 14 / 20 |
+| Setting names, fields | `text-field` | Geist | 14 / 20 | 14 / 20 | 14 or 15 |
+| Notes | `text-field` with `leading-6` | Geist | 14 / 24 | 14 / 24 | 14 / 24 |
+| Body, buttons, menu rows | `text-control` | Geist | 13 / 18 | 13 / 18 | 15 |
+| Captions, chips, numbers | `text-caption` | Geist | 12 / 16 | 12 / 16 | 12 / 16 |
 
 - Sizes are in px. A second number is the line height.
+- `text-` styles come from Writer UI, which also sets Geist for the whole page. `title-` styles and `quote` are in `src/ui/type.css`. Use the style, never a loose size or font in a part.
+- Parts in `src/zotero-ui` also run inside Writer, so they use Writer UI's own titles: `text-heading` and `text-card-title`.
 - Words from a PDF are set in Source Serif 4. Words from the app or the reader, notes included, are set in Geist. That is how people tell the author from themselves.
 - Titles have weight 400. Geist is 400, or 500 for the chosen or main item.
 - App text is never smaller than 12 px.
@@ -129,7 +136,7 @@ The page colour and the app's theme are two separate choices. A dark app can hol
 
 ## 5. Icons
 
-[Lucide](https://lucide.dev/icons) icons, drawn as lines 1.5 px thick. These are the names to import.
+Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them to `IconButton`, or to `Icon` for a symbol on its own. The table gives the [Lucide](https://lucide.dev/icons) name of each drawing. PDF uses a stroke width of 1.5 px.
 
 | Where | Icons |
 | --- | --- |
@@ -137,20 +144,20 @@ The page colour and the app's theme are two separate choices. A dark app can hol
 | Top bar | Library `chevron-left`, Contents and pages `panel-left`, Find `search`, Bookmark `bookmark`, Highlights and notes `panel-right`, Reading look `a-large-small`, Full screen `expand`, Leave full screen `shrink`, Export `share`, More `ellipsis` |
 | Page and zoom | Previous `chevron-up`, Next `chevron-down`, Zoom out `minus`, Zoom in `plus`, Fit width `move-horizontal`, Back to page `corner-up-left` |
 | Chosen text | Copy `copy`, Copy with citation `quote` |
-| Library | All PDFs `library`, Reading `book-open`, To read `book`, Finished `book-check`, Collection `folder`, New collection `folder-plus`, Tag `tag`, Sort `arrow-up-down`, Show as a list `list`, Select several `circle-check`, Select all `list-checks`, Recently removed `trash-2` |
+| Library | All PDFs `library`, Reading `book-open`, To read `book`, Finished `book-check`, Collection `folder`, New collection `folder-plus`, Tag `tag`, Sort `arrow-up-down`, Show as a list `list`, Select several `circle-check`, Select all `list-checks`, Recently removed `trash` |
 | Search | Everything `search`, Titles `library`, Inside PDFs `text-search`, Highlights `highlighter`, Notes `message-square`, Save this search `bookmark-plus` |
-| More menu | Edit details `pencil`, Cite `quote`, Print `printer`, Turn page `rotate-cw`, Focus `focus`, Open beside another PDF `columns-2`, Settings `settings`, Remove `trash-2` |
+| More menu | Edit details `pencil`, Cite `quote`, Print `printer`, Turn page `rotate-cw`, Focus `focus`, Open beside another PDF `columns-2`, Settings `settings`, Remove `trash` |
 | Settings | Appearance `sun-moon`, Pen and touch `pen-line`, Buttons `panel-bottom`, Shortcuts `keyboard`, Move `grip-vertical`, Take off `minus` |
 | Zotero | Zotero `square-library`, Keep local and Zotero Desktop `monitor`, Get the latest `refresh-cw`, Paste the code `clipboard-paste`, Show in Zotero `external-link`, PDF file `file-text` |
-| Status | Done `check`, Waiting `clock`, Sending `cloud-upload`, Offline `cloud-off`, Read only `lock`, Needs attention `triangle-alert`, Failed `circle-alert`, Still to do `circle` |
+| Status | Done `check`, Waiting `clock`, Sending `cloud-upload`, Offline `cloud-off`, Read only `lock`, Needs attention `triangle-exclamation-point`, Failed `circle-exclamation-point`, Still to do `circle` |
 | Elsewhere | Continue reading `arrow-right`, Chosen `check`, Show password `eye`, Save picture `download`, Swap sides `arrow-left-right`, Take a break `coffee`, Next page of settings on a phone `chevron-right` |
 
 - `highlighter` is the tool and the pile of highlights in the library. `panel-right` opens the list beside a PDF.
-- `trash-2` removes or deletes. `x` only closes or clears.
+- `trash` removes or deletes. `x` only closes or clears.
 - Give a new action a new icon. Don't borrow one from this table.
 - Common tools are icons only, each with a name for screen readers and a tooltip.
 - Actions that end something keep their words: Add and read, Save, Done, Cancel, Undo.
-- The app's own icon is a separate piece of work and isn't covered here.
+- The browser and desktop launchers use Writer UI’s page mark.
 
 ## 6. States
 
@@ -158,15 +165,20 @@ The page colour and the app's theme are two separate choices. A dark app can hol
 | --- | --- |
 | Normal | Grey icon, no box |
 | Pointer over | Icon turns black |
-| Chosen tool or choice | Black fill, white icon or text |
-| Current row in the side list | White fill, main text at weight 500, a 2 px black line at the left |
+| Chosen tool, or an icon button that is on | Black icon, no fill. In high contrast: black fill, white icon, as every icon is black there |
+| Chosen chip, tick box | Black fill, white text or tick |
+| Main button | Black fill, white words |
+| Other button with words | White fill, 1 px outline in `--ink` |
+| Switch, on | Black fill, white knob |
+| Switch, off | `--rule` fill, white knob, no outline |
+| Current row in the side list | White fill, main text at weight 500, a 1 px black line at the left |
 | Current row in a panel | `--rule-s` fill and the same black line |
-| Chosen cover | 2 px black outline and a black tick box |
-| Current page picture | 2 px black outline |
+| Chosen cover | 1 px black outline and a black tick box |
+| Current page picture | 1 px black outline |
 | Chosen text | Grey `#d2d2d2` behind the words, until a colour is picked |
 | Search match on a page | Yellow. The current match is black with white text |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
-| Undo notice | Black bar with white text, at the bottom in the middle |
+| Notice | The Toast from the Design System page, which looks like its inline banner: 320 px wide, tinted background and 3 px on the left in the status colour, with no other border and no shadow. Icon, title, words, then one underlined action under the words. Close at the top right. Always 16 px from the right and 60 px from the top. On a phone it goes above the bottom bar, 12 px from each side. Blue `info` for Undo and tips, green `success` for finished work that can be opened. Deleting for good never uses it: that asks first in a window, because it can’t be undone |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Adding… |
 | Failed | A short message beside the thing that failed, with a way on |
@@ -244,25 +256,25 @@ The aim is **WCAG** (Web Content Accessibility Guidelines) 2.2, level AA.
 
 ## 11. From HTML to React
 
-Each file in `docs/screens` is one screen. They share `screens.css`. The React parts are in `src/ui`, `src/shelf`, `src/reading` and `src/settings`.
+Each file in `docs/screens` is one screen. They share `screens.css`. The React parts are in `src/ui`, `src/shelf`, `src/reading`, `src/settings` and `src/zotero-ui`.
 
 | In the HTML | React part |
 | --- | --- |
 | `.tk`, `.tk.dark` | A wrapper with `data-theme` |
 | `.g`, chosen `.g.on` | `IconButton`, with `size="touch"` where the HTML has `.lg` |
 | `.pri`, `.sec` | `Button` |
-| `.chip` in a group | `ChipGroup` |
+| `.chip` in a group | `ChipGroup`, or `ColourSelect` for highlight colours |
 | `.bar` | `MarkingTools`, `SelectionTools`, `PageControls` |
 | `.pop` as a menu | `MenuList` |
 | `.pop` as a short message | `MessageCard` |
 | `aside` | `SidePanel` |
 | Colour squares | `Swatch` |
-| `role="switch"` | `Switch` |
+| `role="switch"` | `SwitchRow` |
 | `role="slider"` | `TaperSlider` |
 | `.ttl`, `.t`, `.cap` | Text styles in section 3 |
 | `.pg` | A stand-in for the real page. Use `PdfViewer` |
 
 1. Open the screen in Storybook, under Screens. The Controls panel names its HTML file.
-2. Look for the part under Library, Reading, Settings or Parts. If it is there, use it. The functional spec lists what is missing.
+2. Look for the part under Library, Reading, Settings, Parts or Shared with Writer. If it is there, use it. The functional spec lists what is missing.
 3. If it isn't there, build it from tokens and existing parts, and add a story.
 4. Leave the inline styles and fixed positions in the HTML behind.

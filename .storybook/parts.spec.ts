@@ -133,9 +133,9 @@ test('the last highlight colour remains available for marking', async ({ page })
 
 test('Zotero settings sync outstanding changes and disconnect', async ({ page }) => {
   await open(page, 'shared-with-writer-zotero-settings--pending');
-  await expect(page.getByText('2 pending')).toBeVisible();
+  await expect(page.getByText('2 changes')).toBeVisible();
   await page.getByRole('button', { name: 'Sync now' }).click();
-  await expect(page.getByText('0 pending')).toBeVisible();
+  await expect(page.getByText('None', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Disconnect' }).click();
   await expect(page.getByRole('button', { name: 'Connect with Zotero' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sync now' })).toHaveCount(0);
@@ -153,9 +153,66 @@ test('read-only Zotero references cannot be changed', async ({ page }) => {
   await expect(page.getByRole('textbox', { name: 'Title', exact: true })).toBeDisabled();
 });
 
+test('a paper from Zotero can be added with the file the person picks', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-papers--papers');
+  const paper = page.getByRole('listitem').filter({ hasText: 'Reaching in the dark' });
+  await paper.getByRole('button', { name: 'Choose PDF' }).click();
+  await paper.getByRole('button', { name: 'Add okoro-varga-2019.pdf' }).click();
+  await expect(paper.getByText('In your library').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Not added yet' }).click();
+  await expect(page.getByText('Reaching in the dark')).toHaveCount(0);
+  await expect(page.getByText('Walking with a treadmill')).toBeVisible();
+});
+
+test('searching Zotero says when nothing matches', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-papers--papers');
+  const search = page.getByRole('searchbox', { name: 'Search Zotero' });
+  await search.fill('ballance');
+  await search.press('Enter');
+  await expect(page.getByText('Nothing in Zotero for “ballance”')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page.getByText('Reaching in the dark')).toBeVisible();
+});
+
+test('a new PDF can stay here or go to a paper in Zotero', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-add-a-pdf--choose-where');
+  await page.getByRole('button', { name: 'Another paper in Zotero' }).click();
+  await page
+    .getByRole('listitem')
+    .filter({ hasText: 'Small samples' })
+    .getByRole('button', { name: 'Choose' })
+    .click();
+  await expect(page.getByText('Already in Zotero')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save to Zotero' }).last()).toBeEnabled();
+  await page.getByRole('button', { name: 'Keep local' }).click();
+  await expect(page.getByText('Belongs to')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Keep local' })).toHaveCount(2);
+});
+
+test('tags are added and taken off a reference one at a time', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-reference--in-zotero');
+  const save = page.getByRole('button', { name: 'Save reference' });
+  await expect(save).toBeDisabled();
+  await page.getByRole('textbox', { name: 'Add a tag' }).fill('balance');
+  await page.getByRole('textbox', { name: 'Add a tag' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Remove tag balance' })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove tag vision' }).click();
+  await expect(page.getByRole('button', { name: 'Remove tag vision' })).toHaveCount(0);
+  await expect(save).toBeEnabled();
+});
+
+test('a Zotero note is edited in place', async ({ page }) => {
+  await open(page, 'shared-with-writer-zotero-paper--editable');
+  await page.getByRole('button', { name: 'Edit note' }).click();
+  await page.getByRole('textbox', { name: 'Note (HTML)' }).fill('<p>Use the pendulum.</p>');
+  await page.getByRole('button', { name: 'Save note' }).click();
+  await expect(page.getByText('Use the pendulum.')).toBeVisible();
+  await expect(page.getByText('Note changed')).toBeVisible();
+});
+
 test('the reader surfaces a queue error and blocks edits', async ({ page }) => {
   await open(page, 'shared-with-writer-zotero-paper--queue-unavailable');
-  await expect(page.getByRole('alert')).toContainText('Could not read pending edits');
+  await expect(page.getByRole('alert')).toContainText('Could not read what is waiting for Zotero');
   await page.getByText('Edit reference').click();
   await expect(page.getByRole('textbox', { name: 'Title', exact: true })).toBeDisabled();
 });
@@ -164,13 +221,13 @@ test('resolving a conflict with the remote title updates the paper', async ({ pa
   await open(page, 'shared-with-writer-zotero-paper--conflict');
   await page.getByRole('button', { name: 'Use Zotero' }).click();
   await expect(page.getByRole('heading', { name: 'Patterns of motion in air' })).toBeVisible();
-  await expect(page.getByText('Conflicting book')).toHaveCount(0);
+  await expect(page.getByText('Which title is right?')).toHaveCount(0);
 });
 
 test('keeping a local title returns the conflict to the queue', async ({ page }) => {
   await open(page, 'shared-with-writer-zotero-paper--conflict');
   await page.getByRole('button', { name: 'Keep mine' }).click();
-  await expect(page.getByText('Pending edit')).toBeVisible();
+  await expect(page.getByText('Title changed')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Patterns of motion in water' })).toBeVisible();
 });
 
@@ -190,4 +247,34 @@ test('the viewer opens a new file after a parse error and bounds keyboard reques
   await expect(requested).toHaveText('Page 2');
   await viewer.press('ArrowRight');
   await expect(requested).toHaveText('Page 2');
+});
+
+test('marking tools keep keyboard selection separate from undo and redo', async ({ page }) => {
+  await open(page, 'reading-marking-tools--tablet');
+  const toolbar = page.getByRole('toolbar', { name: 'Marking tools' });
+  const button = (name: string) => toolbar.getByRole('button', { name, exact: true });
+  await expect(button('Select text')).toHaveAttribute('aria-pressed', 'true');
+  await button('Add note').press('Space');
+  await expect(button('Add note')).toBeFocused();
+  await expect(button('Add note')).toHaveAttribute('aria-pressed', 'true');
+  await expect(button('Select text')).toHaveAttribute('aria-pressed', 'false');
+  for (const name of ['Undo', 'Redo']) {
+    await expect(button(name)).not.toHaveAttribute('aria-pressed');
+  }
+});
+
+test('a hidden tool stays available for keyboard reordering', async ({ page }) => {
+  await open(page, 'settings-buttons--default');
+  const note = page.getByRole('switch', { name: 'Show Add note' });
+  await expect(note).toHaveText('Add note');
+  await expect(note).toBeChecked();
+  await note.press('Space');
+  await expect(note).not.toBeChecked();
+  await expect(note).toBeFocused();
+  const move = page.getByRole('button', { name: 'Move Add note' });
+  await move.press('ArrowUp');
+  await expect(move).toBeFocused();
+  await expect(note).not.toBeChecked();
+  const tools = page.getByRole('list', { name: 'Tools' });
+  await expect(tools.getByRole('switch').nth(2)).toHaveAccessibleName('Show Add note');
 });

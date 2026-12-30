@@ -32,7 +32,7 @@ export const SAMPLE_PDFS: readonly ShelfPdf[] = [
   {
     id: 'slopes',
     title: 'Walking on slopes',
-    picture: <SampleCover kind="plain" title={['Walking', 'on slopes']} colour="navy" />,
+    picture: <SampleCover kind="plain" title={['Walking', 'on slopes']} colour="blue" />,
     page: 0,
     pages: 312,
     highlights: 0,

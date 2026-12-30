@@ -35,6 +35,3 @@ export interface AnnotatorAnnotation {
   note?: string;
   createdAt: number;
 }
-
-/** Legacy alias; call sites migrate to {@link SelectionCapture} opportunistically. */
-export type PdfSelectionCapture = SelectionCapture;

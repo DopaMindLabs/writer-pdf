@@ -1,5 +1,5 @@
-import { clsx } from 'clsx';
-import { Redo2, Undo2 } from 'lucide-react';
+import { cn } from '@dopamindlabs/writer-ui/cn';
+import { RedoIcon, UndoIcon } from '@dopamindlabs/writer-ui';
 import type { NamedColour } from '@/ui/highlightColour';
 import { IconButton } from '@/ui/IconButton';
 import { Swatch } from '@/ui/Swatch';
@@ -30,7 +30,7 @@ export const MarkingTools = (props: MarkingToolsProps) => {
       role="toolbar"
       aria-label="Marking tools"
       aria-orientation={row ? 'horizontal' : 'vertical'}
-      className={clsx(
+      className={cn(
         'inline-flex items-center gap-0.5 border border-rule bg-paper p-1',
         !row && 'flex-col',
       )}
@@ -52,12 +52,12 @@ export const MarkingTools = (props: MarkingToolsProps) => {
         label={`Colour, ${colour.name}`}
         colour={colour.colour}
         size={size}
-        small
+        square="small"
         onClick={props.onColour}
       />
       <ToolbarDivider upright={row} />
-      <IconButton label="Undo" icon={Undo2} size={size} onClick={props.onUndo} />
-      <IconButton label="Redo" icon={Redo2} size={size} onClick={props.onRedo} />
+      <IconButton label="Undo" icon={UndoIcon} size={size} onClick={props.onUndo} />
+      <IconButton label="Redo" icon={RedoIcon} size={size} onClick={props.onRedo} />
     </div>
   );
 };

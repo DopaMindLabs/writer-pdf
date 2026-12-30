@@ -2,11 +2,15 @@ import type { Paper } from '@dopamindlabs/writer-pdf/library';
 import type { Props, Change } from './paperDetails.types.js';
 import { useQueue } from './useQueue.js';
 import { useTask } from './useTask.js';
+import { ActionButton } from './ActionButton.js';
 import { ChangeList } from './ChangeList.js';
-import { ReferenceForm } from './ReferenceForm.js';
+import { EditReference } from './EditReference.js';
+import { ReferenceFacts } from './ReferenceFacts.js';
+import { ErrorMessage } from './ErrorMessage.js';
 import { queueEdit, type Client } from '@dopamindlabs/writer-pdf/zotero';
 import { Recovery } from './Recovery.js';
 import { Notes } from './Notes.js';
+import { PaperStatus } from './PaperStatus.js';
 
 const accountClient = (client: Client | undefined, account: string) =>
   client?.account === account ? client : undefined;
@@ -30,40 +34,46 @@ export const PaperDetails = ({ paper, controller, download }: Props) => {
   const active = accountClient(client, source.account);
   const { disabled, notes } = accessFor(active, paper, busy || !ops);
   return (
-    <section className="zotero" aria-label="Saved research">
-      <h3>{paper.title}</h3>
-      {paper.state === 'missing' && <p>PDF unavailable. Your saved highlights and notes are here.</p>}
-      {!active && <p>Reconnect the original Zotero account to sync.</p>}
+    <section className="zotero flex flex-col gap-4" aria-label="Saved research">
+      <h3 className="text-heading break-words text-ink">{paper.title}</h3>
+      {reference && <ReferenceFacts item={reference} />}
+      <PaperStatus paper={paper} client={active} />
       {download && canDownload(!!active, source.referenceOnly) && (
-        <button
-          type="button"
+        <ActionButton
+          className="self-start"
           onClick={() => {
             run(download);
           }}
         >
           Download PDF
-        </button>
+        </ActionButton>
       )}
-      {queueError && <p role="alert">Could not read pending edits. {queueError}</p>}
-      <fieldset disabled={disabled}>
-        <ChangeList ops={ops ?? []} change={change} />
-        {reference && (
-          <details>
-            <summary>Edit reference</summary>
-            <ReferenceForm
-              key={reference.key + String(reference.version)}
-              item={reference}
-              client={active}
-              save={(patch) => {
-                change((s) => queueEdit(s, reference.key, patch));
-              }}
-            />
-          </details>
-        )}
-        <Recovery {...{ change, paper }} />
-      </fieldset>
-      <Notes {...{ paper, change }} enabled={notes} />
-      {error && <p role="alert">{error}</p>}
+      <ErrorMessage message={queueError && `Could not read what is waiting for Zotero. ${queueError}`} />
+      <ErrorMessage message={error} />
+      {ops && ops.length > 0 && (
+        <fieldset disabled={disabled}>
+          <ChangeList ops={ops} change={change} />
+        </fieldset>
+      )}
+      {reference && (
+        <EditReference
+          key={reference.key + String(reference.version)}
+          item={reference}
+          client={active}
+          disabled={disabled}
+          save={(patch) => {
+            change((s) => queueEdit(s, reference.key, patch));
+          }}
+        />
+      )}
+      <div className="mt-4">
+        <Notes {...{ paper, change }} enabled={notes} />
+      </div>
+      {paper.trash.length > 0 && (
+        <fieldset disabled={disabled} className="mt-4">
+          <Recovery {...{ change, paper }} />
+        </fieldset>
+      )}
     </section>
   );
 };

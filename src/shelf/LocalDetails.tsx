@@ -18,7 +18,7 @@ export const LocalDetails = ({ book }: { readonly book: Book }) => {
   };
   return (
     <details>
-      <summary>Edit reference</summary>
+      <summary className="py-1.5 text-control">Edit reference</summary>
       <ReferenceForm
         item={record}
         save={(patch) => {

@@ -50,9 +50,6 @@ export interface PdfViewerProps {
   page?: number;
   onPageChange?: (page: number) => void;
   scale?: number;
-  /** Reserved: the viewer has no in-view zoom gesture yet — the reader owns zoom
-   * via the overflow — so a controlled `scale` is display-only for now. */
-  onScaleChange?: (scale: number) => void;
   /** Reports the parsed page count so the reader can drive the pager and crumb. */
   onNumPagesChange?: (numPages: number) => void;
 }

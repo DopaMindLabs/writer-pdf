@@ -4,7 +4,7 @@ How the standalone PDF app works with [Zotero](https://www.zotero.org), flow by 
 
 - **Covers:** the PDF app on its own, on computers, tablets and phones.
 - **Leaves out:** Zotero inside Writer. Writer has spaces, this app has one library, so words such as "Removed from this space" become "Removed from this library".
-- **Design reference** from 23 December 2026. These screens provide visual guidance. The shared implementation and sign-in requirements are described in `docs/zotero-setup.md`.
+- **Design reference** from 23 December 2026. These screens provide visual guidance. The shared implementation and sign-in requirements are described in [Zotero setup](./zotero-setup.md).
 - **Screen names** are links. In Storybook they open the screen. On GitHub they open its HTML.
 - **Proposed** marks anything the screens don't settle.
 
@@ -23,11 +23,12 @@ Zotero is optional. With it off, the app is the same as before, and works offlin
 
 | # | Question | Proposal |
 | --- | --- | --- |
-| 1 | The code people bring back from the browser. [Zotero's guide](https://www.zotero.org/support/dev/web_api/v3/oauth) sends people back to a web address. It says nothing about a code to copy | Host one small page beside the web app that receives the answer and shows the code. A code works once and for 10 minutes, and the page keeps nothing after that. This would be the app's first server, so it needs a clear yes. Two ways without a server: people make a key on zotero.org and paste that, or the installed app listens for the answer on the computer itself. The second is untried |
+| 1 | The code people bring back from the browser. [Zotero's guide](https://www.zotero.org/support/dev/web_api/v3/oauth) sends people back to a web address and says nothing about a code to copy | Built as a small page of our own that shows the code. The sign-in runs out after 10 minutes. It needs a client registered with Zotero. Check it with a real account before release |
 | 2 | Zotero has eight highlight colours, this app has five names | Match five and keep the other three as they are. The table is in 6.2 |
 | 3 | Marks on a paper that Zotero only lets the app read | They stay in this app and are never sent later by surprise. If editing is allowed later, ask once whether to send them |
 | 4 | Group libraries, which Zotero users share with others | Leave out for now. My Library only |
-| 5 | Moving a PDF that is already here into Zotero | Not by itself, ever. Add Save to Zotero to the menu of one PDF. Not drawn yet |
+| 5 | Does a Zotero PDF stay on the device once it has been opened? The screens say yes. The app fetches it each time, so it can't be read offline | Keep a copy, leave it out of backups, and show how much space it takes. Reading offline is the promise in section 1 |
+| 6 | Moving a PDF that is already here into Zotero | Not by itself, ever. Add Save to Zotero to the menu of one PDF. Not drawn yet |
 
 ### Needs drawing first
 
@@ -285,7 +286,7 @@ Screens: [Choose one](./screens/two-versions-choose-one.html), [Tablet](./screen
 
 Screens: [Menu](./screens/menu-of-a-zotero-paper.html), [Removed](./screens/zotero-paper-removed-with-undo.html), [Recently removed](./screens/removed-papers-zotero-and-local.html), [Its highlights](./screens/highlights-of-a-paper-you-removed.html), [Phone, removed](./screens/phone-zotero-paper-removed.html), [Phone, recently removed](./screens/phone-removed-papers.html)
 
-- Remove from this library never asks. The message says "Removed from this library. The PDF is still in Zotero." with Undo.
+- Remove from this library never asks. The notice says "Removed from this library" and "The PDF is still in Zotero.", with Undo and Close.
 - Undo stays for ten seconds. The time stops while the message is pointed at or has keyboard focus.
 - The paper sits in Recently removed for 7, 30 or 90 days, as set in Library and backup. Link again brings it back with everything.
 - After that, the paper leaves the list. Its highlights and notes stay in Highlights, marked "Not in your library, still in Zotero", with Link again.

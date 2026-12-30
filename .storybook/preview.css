@@ -1,3 +1,2 @@
 @import 'tailwindcss' source('../src');
 @import '../src/ui/tokens.css';
-@import '../src/ui/controls.css';

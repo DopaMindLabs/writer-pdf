@@ -53,7 +53,7 @@ export const LibrarySettings = ({ value, onChange, facts, onDeleteAll }: Library
       </SettingGroup>
       <SettingGroup title="On this device">
         <SettingRow label={facts.contents}>
-          <span className="text-sm text-ink-2">{facts.size}</span>
+          <span className="text-field text-ink-2">{facts.size}</span>
         </SettingRow>
       </SettingGroup>
       <BackupSettings facts={facts} value={value} onChange={onChange} />

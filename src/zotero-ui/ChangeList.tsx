@@ -1,47 +1,31 @@
-import { type Operation, resolveConflict, restoreChild } from '@dopamindlabs/writer-pdf/zotero';
+import type { Operation } from '@dopamindlabs/writer-pdf/zotero';
+import { ClockIcon, Icon } from '@dopamindlabs/writer-ui';
 import type { Change } from './paperDetails.types.js';
+import { ConflictChoice } from './ConflictChoice.js';
+import { changeName } from './changeText.js';
 
-export const ChangeList = ({ ops, change }: { readonly ops: Operation[]; readonly change: Change }) => (
-  <>
+export const ChangeList = ({
+  ops,
+  change,
+}: {
+  readonly ops: Operation[];
+  readonly change: Change;
+}) => (
+  <ul>
     {ops.map((op) => (
-      <div key={op.key}>
+      <li key={op.key} className="border-b border-rule-s last:border-b-0">
         {op.conflict === undefined ? (
-          'Pending ' + op.action
+          <div className="flex items-center gap-3 py-2.5">
+            <Icon icon={ClockIcon} size={16} strokeWidth={1.5} className="shrink-0 text-ink-3" />
+            <div>
+              <p className="text-field text-ink">{changeName(op)}</p>
+              <p className="text-caption text-ink-3">Waiting for Zotero</p>
+            </div>
+          </div>
         ) : (
-          <>
-            <h4>Conflicting {op.base.itemType}</h4>
-            <pre>Mine {JSON.stringify(op.action === 'delete' ? 'Delete' : { ...op.base, ...op.patch }, null, 2)}</pre>
-            <pre>Zotero {JSON.stringify(op.conflict, null, 2)}</pre>
-            {op.conflict && op.action !== 'create' ? (
-              <button
-                type="button"
-                onClick={() => {
-                  change((s) => resolveConflict(s, op.key, 'mine'));
-                }}
-              >
-                Keep mine
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  change((s) => restoreChild(resolveConflict(s, op.key, 'remote'), { ...op.base, ...op.patch }));
-                }}
-              >
-                Save as new
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                change((s) => resolveConflict(s, op.key, 'remote'));
-              }}
-            >
-              {op.conflict ? 'Use Zotero' : 'Keep archived'}
-            </button>
-          </>
+          <ConflictChoice op={op} change={change} />
         )}
-      </div>
+      </li>
     ))}
-  </>
+  </ul>
 );

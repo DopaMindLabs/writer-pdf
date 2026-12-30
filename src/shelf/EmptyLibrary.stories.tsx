@@ -13,7 +13,7 @@ const meta = {
     picture: (
       <CoverStack
         left={<SampleCover kind="columns" title={['Any', 'paper']} />}
-        right={<SampleCover kind="plain" title={['Any', 'book']} colour="navy" />}
+        right={<SampleCover kind="plain" title={['Any', 'book']} colour="blue" />}
         front={<SampleCover kind="article" title={['Drop a', 'PDF here']} />}
       />
     ),

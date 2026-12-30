@@ -1,4 +1,5 @@
-import { clsx } from 'clsx';
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
+import { cn } from '@dopamindlabs/writer-ui/cn';
 import { FOCUS_RING } from '@/ui/focusRing';
 import type { ThemeName } from './settings.types';
 import { ThemePicture } from './ThemePicture';
@@ -20,9 +21,8 @@ export const ThemePicker = ({ value, onChange }: ThemePickerProps) => (
     {THEMES.map((theme) => {
       const chosen = theme.value === value;
       return (
-        <button
+        <ButtonBase
           key={theme.value}
-          type="button"
           aria-pressed={chosen}
           className={`cursor-pointer self-start text-left ${FOCUS_RING}`}
           onClick={() => {
@@ -30,7 +30,7 @@ export const ThemePicker = ({ value, onChange }: ThemePickerProps) => (
           }}
         >
           <span
-            className={clsx(
+            className={cn(
               'block',
               chosen ? 'outline-2 outline-offset-2 outline-ink' : 'outline outline-rule',
             )}
@@ -38,11 +38,14 @@ export const ThemePicker = ({ value, onChange }: ThemePickerProps) => (
             <ThemePicture theme={theme.value} />
           </span>
           <span
-            className={clsx('mt-2 block text-xs', chosen ? 'font-medium text-ink' : 'text-ink-3')}
+            className={cn(
+              'mt-2 block text-caption',
+              chosen ? 'font-medium text-ink' : 'text-ink-3',
+            )}
           >
             {theme.name}
           </span>
-        </button>
+        </ButtonBase>
       );
     })}
   </div>

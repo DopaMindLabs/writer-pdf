@@ -102,7 +102,7 @@
                       x="12"
                       y="30.0"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -113,7 +113,7 @@
                       x="12"
                       y="42.8"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -182,7 +182,7 @@
                       x="12"
                       y="22.0"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -193,7 +193,7 @@
                       x="12"
                       y="32.4"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -299,7 +299,7 @@
                       x="60"
                       y="138.0"
                       font-size="9.5"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="middle"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -428,7 +428,7 @@
                       x="12"
                       y="22.0"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -439,7 +439,7 @@
                       x="12"
                       y="32.4"
                       font-size="9"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -534,7 +534,7 @@
                       x="60"
                       y="138.0"
                       font-size="9.5"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="middle"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -566,7 +566,7 @@
                     position: relative;
                     width: 100%;
                     aspect-ratio: 120/164;
-                    background: #27405c;
+                    background: #14568f;
                     outline: 1px solid var(--rule);
                     overflow: hidden;
                   "
@@ -638,7 +638,7 @@
                       x="12"
                       y="28.0"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -649,7 +649,7 @@
                       x="12"
                       y="40.8"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -836,7 +836,7 @@
                       x="12"
                       y="30.0"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -847,7 +847,7 @@
                       x="12"
                       y="42.8"
                       font-size="11"
-                      fill="#1c1c1c"
+                      fill="#111"
                       text-anchor="start"
                       font-weight="500"
                       font-family="'Source Serif 4',serif"
@@ -891,7 +891,7 @@
                     position: relative;
                     width: 100%;
                     aspect-ratio: 120/164;
-                    background: #2f5d50;
+                    background: #17695a;
                     outline: 1px solid var(--rule);
                     overflow: hidden;
                   "
@@ -946,36 +946,86 @@
       </main>
       <div
         role="status"
-        class="r"
         style="
           position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 76px;
-          height: 52px;
+          z-index: 5;
+          left: 12px;
+          right: 12px;
+          bottom: 88px;
           box-sizing: border-box;
-          padding: 0 6px 0 18px;
-          gap: 14px;
-          background: var(--ink);
-          color: var(--paper);
-          font-size: 14px;
-          white-space: nowrap;
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 12px 16px;
+          background: #e7ecf4;
+          border-left: 3px solid #1f86d6;
+          color: #14568f;
+          white-space: normal;
+          text-align: left;
         "
       >
-        <span style="flex: 1">“Timing and touch” removed</span>
+        <span style="display: flex; margin-top: 1px; flex-shrink: 0; color: #1f86d6">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-info"></use></svg>
+        </span>
+        <div style="flex: 1; min-width: 0">
+          <p
+            style="
+              margin: 0;
+              font-size: 14px;
+              line-height: 20px;
+              font-weight: 500;
+              letter-spacing: -0.1px;
+            "
+          >
+            “Timing and touch” removed
+          </p>
+          <p
+            class="ttl"
+            style="
+              margin: 2px 0 0;
+              letter-spacing: 0;
+              font-weight: 400;
+              font-size: 14.5px;
+              line-height: 20px;
+              color: #14568f;
+            "
+          >
+            You can put it back for 30 days.
+          </p>
+          <a
+            href="phone-library.html"
+            class="r"
+            style="height: 44px; margin: -4px 0 -12px; width: max-content"
+          >
+            <span
+              style="
+                font-size: 14px;
+                line-height: 16px;
+                font-weight: 500;
+                color: #14568f;
+                padding-bottom: 1px;
+                border-bottom: 1px solid #1f86d6;
+              "
+            >
+              Undo
+            </span>
+          </a>
+        </div>
         <a
           href="phone-library.html"
+          aria-label="Close"
+          title="Close"
           class="r"
           style="
-            height: 52px;
-            padding: 0 12px;
-            font-weight: 500;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            color: var(--paper);
+            width: 44px;
+            height: 44px;
+            margin: -13px -17px -20px 0;
+            flex-shrink: 0;
+            justify-content: center;
+            color: #14568f;
           "
         >
-          Undo
+          <svg width="14" height="14" aria-hidden="true"><use href="#i-x"></use></svg>
         </a>
       </div>
       <div
@@ -1000,8 +1050,10 @@
       <defs>
         <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle> <circle cx="19" cy="12" r="1"></circle> <circle cx="5" cy="12" r="1"></circle></symbol>
         <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle> <path d="M12 16v-4"></path> <path d="M12 8h.01"></path></symbol>
         <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path> <path d="M12 5v14"></path></symbol>
         <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"></path> <circle cx="11" cy="11" r="8"></circle></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path> <path d="m6 6 12 12"></path></symbol>
       </defs>
     </svg>
   </body>

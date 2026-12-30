@@ -1,51 +1,36 @@
-import type { Item } from '@dopamindlabs/writer-pdf/library';
+import { Icon, PlusIcon } from '@dopamindlabs/writer-ui';
+import { ActionButton } from './ActionButton.js';
+import { PersonFields, type Creator } from './PersonFields.js';
 
-type Creator = NonNullable<Item['creators']>[number];
-
-export const Creators = ({
-  items,
-  change,
-}: {
+interface Props {
   readonly items: Creator[];
   readonly change: (items: Creator[]) => void;
-}) => (
+}
+
+export const Creators = ({ items, change }: Props) => (
   <fieldset>
-    <legend>Creators</legend>
-    {items.map((c, i) => (
-      <div key={i}>
-        {(
-          [
-            'creatorType',
-            ...(c.name === undefined ? (['firstName', 'lastName'] as const) : (['name'] as const)),
-          ] as const
-        ).map((field) => (
-          <label key={field}>
-            {field}
-            <input
-              value={c[field] ?? ''}
-              onChange={(e) => {
-                change(items.map((entry, j) => (i === j ? { ...entry, [field]: e.target.value } : entry)));
-              }}
-            />
-          </label>
-        ))}
-        <button
-          type="button"
-          onClick={() => {
-            change(items.filter((_, j) => i !== j));
-          }}
-        >
-          Remove creator
-        </button>
-      </div>
+    <legend className="pb-1 text-caption text-ink-3">People</legend>
+    {items.map((person, i) => (
+      <PersonFields
+        key={i}
+        person={person}
+        onChange={(next) => {
+          change(items.map((entry, j) => (i === j ? next : entry)));
+        }}
+        onRemove={() => {
+          change(items.filter((_, j) => i !== j));
+        }}
+      />
     ))}
-    <button
-      type="button"
+    <ActionButton
+      kind="bare"
+      className="px-0"
       onClick={() => {
         change([...items, { creatorType: 'author', firstName: '', lastName: '' }]);
       }}
     >
-      Add author
-    </button>
+      <Icon icon={PlusIcon} size={14} strokeWidth={1.5} />
+      Add a person
+    </ActionButton>
   </fieldset>
 );

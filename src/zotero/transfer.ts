@@ -6,7 +6,7 @@ import { newItemKey, readItem } from './api.js';
 import { ZoteroError } from './connection.js';
 import type { Client, Transport } from './api.types.js';
 import { createRemote } from './remoteWrite.js';
-import { syncPaper } from './sync.js';
+import { syncPaper } from './syncPaper.js';
 
 const MAX_BYTES = 100 * 1024 * 1024;
 const storageUrl = (value: string) => {

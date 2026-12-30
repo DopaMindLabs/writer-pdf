@@ -1,8 +1,9 @@
+import { ButtonBase } from '@dopamindlabs/writer-ui/ButtonBase';
 import type { Book } from '@/library';
 import type { CellProps } from './screen.types';
 import { Button } from '@/ui/Button';
-import { PdfTile } from '@/shelf/PdfTile';
-import { tile } from './bookTile';
+import { PdfTile } from './PdfTile';
+import { bookTile } from './bookTile';
 
 export const BookPreview = ({
   book: b,
@@ -17,19 +18,19 @@ export const BookPreview = ({
 }) =>
   simple ? (
     <div className="flex items-center justify-between border-b border-rule py-3">
-      <button
-        className="text-left font-serif"
+      <ButtonBase
+        className="title-pdf text-left"
         onClick={() => {
           open(b);
         }}
       >
         {b.paper.title}
-      </button>
+      </ButtonBase>
       <Button onClick={show}>More</Button>
     </div>
   ) : (
     <PdfTile
-      pdf={tile(b)}
+      pdf={bookTile(b)}
       onOpen={() => {
         open(b);
       }}

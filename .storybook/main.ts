@@ -17,7 +17,14 @@ const config: StorybookConfig = {
     {
       order: [
         'Guides',
-        ['Design guide', 'Functional spec', 'Zotero spec'],
+        [
+          'Start here',
+          'Functional spec',
+          'Design guide',
+          'Zotero functional spec',
+          'Zotero spec',
+          'Zotero setup',
+        ],
         'Screens',
         [
           'Library and search',

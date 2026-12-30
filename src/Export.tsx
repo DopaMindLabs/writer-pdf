@@ -1,3 +1,4 @@
+import { Button } from '@/ui/Button';
 import { bookReference } from './bookReference';
 import { cite, handOffSchema, toBibtex, toRis } from '@dopamindlabs/writer-pdf/citations';
 import { useTask } from '@dopamindlabs/writer-pdf/zotero-ui';
@@ -118,15 +119,15 @@ const useExports = ({ book, file, style }: Props) => {
 export const Export = (props: Props) => {
   const { actions, error, busy, cited } = useExports(props);
   return (
-    <section className="controls">
-      <h3>Export</h3>
-      <p>{cited.entry}</p>
-      {!!cited.missing.length && <p>Missing {cited.missing.join(', ')}</p>}
-      <fieldset disabled={busy}>
+    <section>
+      <h3 className="pt-4 pb-1.5 text-caption text-ink-3">Export</h3>
+      <p className="mb-2.5">{cited.entry}</p>
+      {!!cited.missing.length && <p className="mb-2.5">Missing {cited.missing.join(', ')}</p>}
+      <fieldset disabled={busy} className="flex flex-wrap gap-1.5">
         {actions.map(([label, execute]) => (
-          <button key={label} onClick={execute}>
+          <Button key={label} onClick={execute}>
             {label}
-          </button>
+          </Button>
         ))}
       </fieldset>
       {error && <p role="alert">{error}</p>}

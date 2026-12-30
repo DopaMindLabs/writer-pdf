@@ -15,7 +15,7 @@ export const AddReview = (props: Props) => {
       onCancel={review.close}
       className="m-auto max-h-[90dvh] bg-paper text-ink backdrop:bg-black/25"
     >
-      <fieldset disabled={review.busy}>
+      <fieldset disabled={review.busy} className="min-w-0">
         {drafts.length > 1 ? (
           <BatchReview review={review} state={props.state} />
         ) : (

@@ -1,13 +1,14 @@
-import { clsx } from 'clsx';
 import {
-  Highlighter,
-  MessageSquarePlus,
-  PenLine,
-  Search,
-  SquareDashed,
-  Undo2,
-  type LucideIcon,
-} from 'lucide-react';
+  HighlighterIcon,
+  Icon,
+  MessageSquarePlusIcon,
+  PenLineIcon,
+  SearchIcon,
+  SquareDashedIcon,
+  UndoIcon,
+  type IconSource,
+} from '@dopamindlabs/writer-ui';
+import { Chip } from '@dopamindlabs/writer-ui/Chip';
 import { FOCUS_RING } from '@/ui/focusRing';
 import type { FocusTool } from './settings.types';
 
@@ -16,36 +17,31 @@ export interface FocusToolPickerProps {
   onChange: (value: readonly FocusTool[]) => void;
 }
 
-const TOOLS: readonly { id: FocusTool; name: string; icon: LucideIcon }[] = [
-  { id: 'highlight', name: 'Highlight', icon: Highlighter },
-  { id: 'note', name: 'Add note', icon: MessageSquarePlus },
-  { id: 'undo', name: 'Undo', icon: Undo2 },
-  { id: 'find', name: 'Find', icon: Search },
-  { id: 'pen', name: 'Pen', icon: PenLine },
-  { id: 'box', name: 'Box a figure', icon: SquareDashed },
+const TOOLS: readonly { id: FocusTool; name: string; icon: IconSource }[] = [
+  { id: 'highlight', name: 'Highlight', icon: HighlighterIcon },
+  { id: 'note', name: 'Add note', icon: MessageSquarePlusIcon },
+  { id: 'undo', name: 'Undo', icon: UndoIcon },
+  { id: 'find', name: 'Find', icon: SearchIcon },
+  { id: 'pen', name: 'Pen', icon: PenLineIcon },
+  { id: 'box', name: 'Box a figure', icon: SquareDashedIcon },
 ];
 
 export const FocusToolPicker = ({ value, onChange }: FocusToolPickerProps) => (
   <div role="group" aria-label="Keep on screen" className="flex flex-wrap gap-1.5">
-    {TOOLS.map(({ id, name, icon: Icon }) => {
+    {TOOLS.map(({ id, name, icon }) => {
       const kept = value.includes(id);
       return (
-        <button
+        <Chip
           key={id}
-          type="button"
-          aria-pressed={kept}
-          className={clsx(
-            'flex h-8 cursor-pointer items-center gap-1.5 border px-3 text-xs',
-            kept ? 'border-ink bg-ink text-paper' : 'border-rule text-ink',
-            FOCUS_RING,
-          )}
+          active={kept}
+          className={`h-7 cursor-pointer gap-1.5 px-3 tracking-normal ${FOCUS_RING}`}
           onClick={() => {
             onChange(kept ? value.filter((tool) => tool !== id) : [...value, id]);
           }}
         >
-          <Icon aria-hidden="true" size={14} strokeWidth={1.5} />
+          <Icon icon={icon} size={14} strokeWidth={1.5} />
           {name}
-        </button>
+        </Chip>
       );
     })}
   </div>

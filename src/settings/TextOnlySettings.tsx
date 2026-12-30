@@ -25,7 +25,7 @@ export const TextOnlySettings = ({ value, onChange }: SectionProps<ReadingPrefer
       <SelectRow label="Font" choices={FONTS} value={value.font} onChange={set('font')} />
       <SettingRow label="Text size">
         <span className="flex items-center gap-3">
-          <span className="text-xs text-ink-3">{value.textSize}</span>
+          <span className="text-caption text-ink-3">{value.textSize}</span>
           <TaperSlider
             label="Text size"
             min={12}

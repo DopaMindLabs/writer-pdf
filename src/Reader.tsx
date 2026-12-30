@@ -2,6 +2,7 @@ import type { Props } from './reading/reader.types';
 import { useView } from './reading/useView';
 import { useMarking } from '@/reading/useMarking';
 import { useFocus } from '@/reading/useFocus';
+import { useFullScreen } from '@/reading/useFullScreen';
 import { useShortcuts } from './reading/useShortcuts';
 import { ReaderHeader } from './ReaderHeader';
 import { ReaderTools } from './reading/ReaderTools';
@@ -13,6 +14,7 @@ export const Reader = (props: Props) => {
   const view = useView(props);
   const tools = useMarking(props.book, props.prefs);
   const focus = useFocus();
+  const fullScreen = useFullScreen();
   const reading = { ...props, view, tools, focus };
   useShortcuts(reading);
   return (
@@ -24,6 +26,7 @@ export const Reader = (props: Props) => {
         focus={focus}
         onAction={view.action}
         open={view.panel}
+        fullScreen={fullScreen}
         onBack={props.close}
         bookmarked={props.book.bookmarks.includes(view.page)}
       />

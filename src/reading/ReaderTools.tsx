@@ -1,8 +1,8 @@
 import type { Reading } from './reader.types';
-import { MARKING_TOOLS } from '@/reading/markingToolList';
-import { SelectionTools } from '@/reading/SelectionTools';
-import { hex } from '@/reading/colours';
-import { MarkingTools } from '@/reading/MarkingTools';
+import { MARKING_TOOLS } from './markingToolList';
+import { SelectionTools } from './SelectionTools';
+import { hex } from './colours';
+import { MarkingTools } from './MarkingTools';
 
 export const ReaderTools = ({ prefs, tools: t, focus }: Reading) => {
   const shown = MARKING_TOOLS.filter((a) => prefs.buttons.tools.some((b) => b.id === a.id && b.shown))

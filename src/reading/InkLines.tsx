@@ -1,4 +1,4 @@
-import { points } from './inkPoints';
+import { inkPoints } from './inkPoints';
 import type { Mark } from '@dopamindlabs/writer-pdf/library';
 
 export const InkLines = ({
@@ -14,7 +14,7 @@ export const InkLines = ({
     m.paths?.map((path, i) => (
       <polyline
         key={m.id + String(i)}
-        points={points(path)}
+        points={inkPoints(path)}
         fill="none"
         stroke={m.color}
         strokeWidth={m.width ?? 2}

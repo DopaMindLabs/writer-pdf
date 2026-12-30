@@ -11,7 +11,7 @@ import {
   type ZoteroSource,
 } from '@dopamindlabs/writer-pdf/library';
 import { newItemKey } from './api.js';
-import { operationSchema, type Operation, type Research } from './sync.types.js';
+import { operationSchema, type Operation, type Research } from './syncPaper.types.js';
 
 const unchanged = (from: ZoteroSource, to: ZoteroSource, paper: Paper) =>
   from.attachmentKey === to.attachmentKey && from.itemKey === to.itemKey && paper.state !== 'missing';

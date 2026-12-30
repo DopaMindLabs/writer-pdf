@@ -3,82 +3,52 @@ import type { Props } from './browser.types.js';
 import { useTask } from './useTask.js';
 import { openAttachment, openReference, children } from '@dopamindlabs/writer-pdf/zotero';
 import { useState } from 'react';
-
-const isPdf = (item: Item) => item.itemType === 'attachment' && item.contentType === 'application/pdf';
-
-const linkAction = (props: Props, busy: boolean, run: ReturnType<typeof useTask>['run']) => {
-  const { client, scope, onLink, papers } = props;
-  const action = (item: Item) => {
-    const added = papers.some(
-      (p) =>
-        p.state === 'active' &&
-        p.scope === scope &&
-        p.source.kind === 'zotero' &&
-        p.source.account === client.account &&
-        p.source.attachmentKey === item.key,
-    );
-    const link = async () => onLink(await (isPdf(item) ? openAttachment : openReference)(client, item, scope));
-    return (
-      <button
-        key={item.key}
-        type="button"
-        disabled={added || busy}
-        onClick={() => {
-          run(link);
-        }}
-      >
-        {added ? 'Linked' : 'Link'} {isPdf(item) ? (item.filename ?? item.title) : 'reference only'}
-      </button>
-    );
-  };
-  return action;
-};
+import { EntryAction } from './EntryAction.js';
+import { FileChoice } from './FileChoice.js';
+import { InLibraryBadge } from './InLibraryBadge.js';
+import { ErrorMessage } from './ErrorMessage.js';
+import { shortNames } from './creatorNames.js';
+import { isInLibrary, isLinked, isPdf } from './linkedItems.js';
 
 export const BrowserEntry = ({ entry, props }: { readonly entry: Item; readonly props: Props }) => {
-  const { client, onParent } = props;
+  const { client, scope, onLink, onParent } = props;
   const [files, setFiles] = useState<Item[]>();
   const { run, busy, error } = useTask();
-  const load = async () => {
-    setFiles((await children(client, entry.key)).filter(isPdf));
+  const add = (item: Item) => {
+    run(async () =>
+      onLink(await (isPdf(item) ? openAttachment : openReference)(client, item, scope)),
+    );
   };
-  const action = linkAction(props, busy, run);
-  const authors = entry.creators?.map((c) => c.name ?? c.lastName).join(', ');
+  const load = () => {
+    run(async () => {
+      setFiles((await children(client, entry.key)).filter(isPdf));
+    });
+  };
+  const choices = files?.concat(entry).map((item) => ({
+    item,
+    name: isPdf(item) ? (item.filename ?? item.title ?? 'PDF') : 'Without a PDF',
+    added: isLinked(item, props),
+  }));
   return (
-    <li>
-      <strong>{entry.title ?? entry.filename}</strong> {authors} {entry.date}
-      {isPdf(entry) ? (
-        action(entry)
-      ) : (
-        <>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              run(load);
-            }}
-          >
-            Show attachments
-          </button>
-          {onParent && (
-            <button
-              type="button"
-              onClick={() => {
-                onParent(entry);
-              }}
-            >
-              Attach here
-            </button>
-          )}
-          {files && (
-            <div>
-              {!files.length && 'No PDF files'}
-              {files.map(action)}
-              {action(entry)}
-            </div>
-          )}
-        </>
+    <li className="border-b border-rule-s py-3">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="min-w-40 flex-1">
+          <p className="line-clamp-2 text-card-title text-ink">{entry.title ?? entry.filename}</p>
+          <p className="text-caption text-ink-3">{shortNames(entry.creators)}</p>
+        </div>
+        <span className="text-control text-ink-2">{entry.date}</span>
+        {!onParent && !isPdf(entry) && isInLibrary(entry, props) && <InLibraryBadge />}
+        <EntryAction {...{ entry, props, busy }} onAdd={add} onFiles={load} />
+      </div>
+      {files?.length === 0 && (
+        <p className="mt-2 text-control text-ink-2">No PDF in Zotero for this paper.</p>
       )}
-      {error && <p role="alert">{error}</p>}
+      {choices && (
+        <fieldset disabled={busy}>
+          <FileChoice choices={choices} onAdd={add} />
+        </fieldset>
+      )}
+      <ErrorMessage message={error} />
     </li>
   );
 };

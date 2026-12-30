@@ -1,4 +1,6 @@
-import { Minus } from 'lucide-react';
+import { TextField } from '@dopamindlabs/writer-ui/TextField';
+import { Kbd } from '@dopamindlabs/writer-ui/Kbd';
+import { MinusIcon } from '@dopamindlabs/writer-ui';
 import { DragHandle } from '@/ui/DragHandle';
 import type { NamedColour } from '@/ui/highlightColour';
 import { IconButton } from '@/ui/IconButton';
@@ -25,18 +27,20 @@ export const ColourRow = (props: ColourRowProps) => {
         colour={item.colour}
         onClick={onChangeColour}
       />
-      <input
+      <TextField
+        variant="bare"
         aria-label={`Name of colour ${String(shortcut)}`}
         value={item.name}
-        className="h-8 min-w-0 flex-1 bg-transparent text-sm text-ink outline-none focus-visible:shadow-[inset_0_-1px_var(--ink)]"
+        className="h-8 min-w-0 flex-1 focus-visible:shadow-[inset_0_-1px_var(--ink)]"
         onChange={(event) => {
           onRename(event.target.value);
         }}
       />
-      <kbd className="size-6 border border-rule text-center font-sans text-xs leading-[22px] text-ink-3">
-        {shortcut}
-      </kbd>
-      <IconButton label={`Take ${item.name} off`} icon={Minus} disabled={props.last} onClick={onRemove} />
+      <Kbd
+        className="size-6 border border-rule text-center leading-[22px]"
+        keys={String(shortcut)}
+      />
+      <IconButton label={`Take ${item.name} off`} icon={MinusIcon} disabled={props.last} onClick={onRemove} />
     </li>
   );
 };

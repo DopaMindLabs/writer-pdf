@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { PageFrame } from '@dopamindlabs/writer-pdf/zotero';
 import type { ReadingPreferences } from '@/settings/settings.types';
 
@@ -15,22 +15,4 @@ export const useLayout = (frame: PageFrame, look: ReadingPreferences) => {
   const fitted = mode === 'page' ? Math.min(ratio, (size.height - margin) / (rotated ? w : h)) : ratio;
   const auto = mode === 'actual' || !size.width ? 100 : Math.min(300, Math.max(10, Math.floor(fitted * 100)));
   return { zoom: typeof mode === 'number' ? mode : auto, scale: override, measure };
-};
-
-export const useMeasure = (
-  element: React.RefObject<HTMLElement | null>,
-  measure: (size: { width: number; height: number }) => void,
-) => {
-  useEffect(() => {
-    const root = element.current;
-    if (!root) return;
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      measure({ width, height });
-    });
-    observer.observe(root);
-    return () => {
-      observer.disconnect();
-    };
-  }, [element, measure]);
 };
