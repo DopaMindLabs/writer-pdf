@@ -173,7 +173,7 @@ Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them
 | Chosen text | Grey `#d2d2d2` behind the words, until a colour is picked |
 | Search match on a page | Yellow. The current match is black with white text |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
-| Notice | One line in the page, right under the top row and as wide as the content. It moves the page down and covers nothing. Pale tint, 3 px coloured left edge and icon, then the message. At the right end: one underlined action if there is one, then Close. Blue `info` for Undo and tips, green `success` for finished work that can be opened. Deleting for good never uses it: that asks first in a window, because it can’t be undone. 44 px high, 48 px on a phone |
+| Notice | The Toast from the Design System page: white card, 320 px wide, 1 px line in the status colour and 3 px on the left. Icon, title, words, then one underlined action under the words. Close at the top right. Always 16 px from the right and 60 px from the top. On a phone it goes above the bottom bar, 12 px from each side. Blue `info` for Undo and tips, green `success` for finished work that can be opened. Deleting for good never uses it: that asks first in a window, because it can’t be undone |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Adding… |
 | Failed | A short message beside the thing that failed, with a way on |

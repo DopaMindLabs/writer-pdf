@@ -121,70 +121,6 @@
           <svg aria-hidden="true"><use href="#i-ellipsis"></use></svg>
         </a>
       </header>
-      <div
-        role="status"
-        class="r"
-        style="
-          --info-base: #1f86d6;
-          --info-bg: #e7ecf4;
-          min-height: 48px;
-          box-sizing: border-box;
-          flex-shrink: 0;
-          gap: 12px;
-          padding: 4px 2px 4px 13px;
-          border-left: 3px solid var(--info-base);
-          background: var(--info-bg);
-          color: var(--ink);
-        "
-      >
-        <span style="display: flex; flex-shrink: 0; color: var(--info-base)">
-          <svg width="16" height="16" aria-hidden="true"><use href="#i-info"></use></svg>
-        </span>
-        <p
-          style="
-            margin: 0;
-            flex: 1;
-            min-width: 0;
-            font-size: 14px;
-            line-height: 20px;
-            font-weight: 500;
-          "
-        >
-          Removed from this library. The PDF is still in Zotero.
-        </p>
-        <span class="r" style="flex-shrink: 0">
-          <a
-            href="phone-library.html"
-            class="r"
-            style="
-              height: 44px;
-              padding: 0 8px;
-              font-size: 14px;
-              font-weight: 500;
-              color: var(--ink);
-              text-decoration: underline;
-              text-underline-offset: 3px;
-            "
-          >
-            Undo
-          </a>
-          <a
-            href="phone-library.html"
-            aria-label="Close"
-            title="Close"
-            class="r"
-            style="
-              width: 44px;
-              height: 44px;
-              flex-shrink: 0;
-              justify-content: center;
-              color: var(--ink);
-            "
-          >
-            <svg width="16" height="16" aria-hidden="true"><use href="#i-x"></use></svg>
-          </a>
-        </span>
-      </div>
       <main style="height: 792px; overflow: hidden; box-sizing: border-box; padding: 12px 16px">
         <div style="margin-top: -150px">
           <a
@@ -1092,6 +1028,89 @@
           </div>
         </div>
       </main>
+      <div
+        role="status"
+        style="
+          position: absolute;
+          z-index: 5;
+          left: 12px;
+          right: 12px;
+          bottom: 88px;
+          box-sizing: border-box;
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 12px 14px;
+          background: var(--paper);
+          border: 1px solid #1f86d6;
+          border-left-width: 3px;
+          box-shadow: 0 12px 28px -10px rgb(0 0 0/0.18);
+          color: var(--ink);
+        "
+      >
+        <span style="display: flex; margin-top: 1px; flex-shrink: 0; color: #1f86d6">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-info"></use></svg>
+        </span>
+        <div style="flex: 1; min-width: 0">
+          <p
+            style="
+              margin: 0;
+              font-size: 14px;
+              line-height: 18px;
+              font-weight: 600;
+              letter-spacing: -0.1px;
+            "
+          >
+            Removed from this library
+          </p>
+          <p
+            class="ttl"
+            style="
+              margin: 2px 0 0;
+              letter-spacing: 0;
+              font-size: 14px;
+              line-height: 20px;
+              color: var(--ink-2);
+            "
+          >
+            The PDF is still in Zotero.
+          </p>
+          <a
+            href="phone-library.html"
+            class="r"
+            style="height: 44px; margin: -4px 0 -12px; width: max-content"
+          >
+            <span
+              style="
+                font-size: 14px;
+                line-height: 16px;
+                font-weight: 500;
+                color: var(--ink);
+                padding-bottom: 1px;
+                border-bottom: 1px solid var(--ink);
+              "
+            >
+              Undo
+            </span>
+          </a>
+        </div>
+        <a
+          href="phone-library.html"
+          aria-label="Close"
+          title="Close"
+          class="r"
+          style="
+            width: 44px;
+            height: 44px;
+            margin: -13px -15px -20px 0;
+            flex-shrink: 0;
+            justify-content: center;
+            color: var(--ink-3);
+          "
+        >
+          <svg width="14" height="14" aria-hidden="true"><use href="#i-x"></use></svg>
+        </a>
+      </div>
       <div
         style="
           position: absolute;

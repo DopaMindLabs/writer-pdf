@@ -254,70 +254,6 @@
               <svg aria-hidden="true"><use href="#i-circle-check"></use></svg>
             </a>
           </div>
-          <div
-            role="status"
-            class="r"
-            style="
-              --success-bg: #e8efe6;
-              min-height: 44px;
-              box-sizing: border-box;
-              flex-shrink: 0;
-              gap: 12px;
-              padding: 6px 6px 6px 17px;
-              border-left: 3px solid var(--success);
-              background: var(--success-bg);
-              color: var(--ink);
-              margin-bottom: 16px;
-            "
-          >
-            <span style="display: flex; flex-shrink: 0; color: var(--success)">
-              <svg width="16" height="16" aria-hidden="true"><use href="#i-check"></use></svg>
-            </span>
-            <p
-              style="
-                margin: 0;
-                flex: 1;
-                min-width: 0;
-                font-size: 13px;
-                line-height: 20px;
-                font-weight: 500;
-              "
-            >
-              “Small samples, large claims” is in Zotero
-            </p>
-            <span class="r" style="flex-shrink: 0">
-              <a
-                href="reading-a-zotero-paper.html"
-                class="r"
-                style="
-                  height: 32px;
-                  padding: 0 10px;
-                  font-size: 13px;
-                  font-weight: 500;
-                  color: var(--ink);
-                  text-decoration: underline;
-                  text-underline-offset: 3px;
-                "
-              >
-                Open
-              </a>
-              <a
-                href="library.html"
-                aria-label="Close"
-                title="Close"
-                class="r"
-                style="
-                  width: 32px;
-                  height: 32px;
-                  flex-shrink: 0;
-                  justify-content: center;
-                  color: var(--ink);
-                "
-              >
-                <svg width="16" height="16" aria-hidden="true"><use href="#i-x"></use></svg>
-              </a>
-            </span>
-          </div>
           <a
             href="reading.html"
             class="r"
@@ -1306,6 +1242,89 @@
             </a>
           </div>
         </main>
+        <div
+          role="status"
+          style="
+            position: absolute;
+            z-index: 5;
+            right: 16px;
+            top: 60px;
+            width: 320px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--paper);
+            border: 1px solid #1b9a52;
+            border-left-width: 3px;
+            box-shadow: 0 12px 28px -10px rgb(0 0 0/0.18);
+            color: var(--ink);
+          "
+        >
+          <span style="display: flex; margin-top: 1px; flex-shrink: 0; color: #1b9a52">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-check"></use></svg>
+          </span>
+          <div style="flex: 1; min-width: 0">
+            <p
+              style="
+                margin: 0;
+                font-size: 13px;
+                line-height: 18px;
+                font-weight: 600;
+                letter-spacing: -0.1px;
+              "
+            >
+              Added to Zotero
+            </p>
+            <p
+              class="ttl"
+              style="
+                margin: 2px 0 0;
+                letter-spacing: 0;
+                font-size: 13px;
+                line-height: 19px;
+                color: var(--ink-2);
+              "
+            >
+              “Small samples, large claims” is in your Zotero library.
+            </p>
+            <a
+              href="reading-a-zotero-paper.html"
+              class="r"
+              style="height: 24px; margin-top: 4px; width: max-content"
+            >
+              <span
+                style="
+                  font-size: 12px;
+                  line-height: 16px;
+                  font-weight: 500;
+                  color: var(--ink);
+                  padding-bottom: 1px;
+                  border-bottom: 1px solid var(--ink);
+                "
+              >
+                Open
+              </span>
+            </a>
+          </div>
+          <a
+            href="library.html"
+            aria-label="Close"
+            title="Close"
+            class="r"
+            style="
+              width: 44px;
+              height: 44px;
+              margin: -13px -15px -20px 0;
+              flex-shrink: 0;
+              justify-content: center;
+              color: var(--ink-3);
+            "
+          >
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-x"></use></svg>
+          </a>
+        </div>
       </div>
     </div>
     <!-- Lucide icons used on this screen -->

@@ -286,7 +286,7 @@ Screens: [Choose one](./screens/two-versions-choose-one.html), [Tablet](./screen
 
 Screens: [Menu](./screens/menu-of-a-zotero-paper.html), [Removed](./screens/zotero-paper-removed-with-undo.html), [Recently removed](./screens/removed-papers-zotero-and-local.html), [Its highlights](./screens/highlights-of-a-paper-you-removed.html), [Phone, removed](./screens/phone-zotero-paper-removed.html), [Phone, recently removed](./screens/phone-removed-papers.html)
 
-- Remove from this library never asks. The message says "Removed from this library. The PDF is still in Zotero." with Undo and Close.
+- Remove from this library never asks. The notice says "Removed from this library" and "The PDF is still in Zotero.", with Undo and Close.
 - Undo stays for ten seconds. The time stops while the message is pointed at or has keyboard focus.
 - The paper sits in Recently removed for 7, 30 or 90 days, as set in Library and backup. Link again brings it back with everything.
 - After that, the paper leaves the list. Its highlights and notes stay in Highlights, marked "Not in your library, still in Zotero", with Link again.
