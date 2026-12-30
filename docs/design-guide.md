@@ -103,7 +103,8 @@ Highlights lie on the page colour and under the PDF's own words, so each keeps i
 - `text-` styles come from Writer UI, which also sets Geist for the whole page. `title-` styles and `quote` are in `src/ui/type.css`. Use the style, never a loose size or font in a part.
 - Parts in `src/zotero-ui` also run inside Writer, so they use Writer UI's own titles: `text-heading` and `text-card-title`.
 - Words from a PDF are set in Source Serif 4. Words from the app or the reader, notes included, are set in Geist. That is how people tell the author from themselves.
-- Titles have weight 400. Geist is 400, or 500 for the chosen or main item.
+- Two weights only, the same as every app. 400: all titles, text, captions, and any row, tab or tile that isn't chosen. 500: buttons, the chosen row, tab or tile, and names of fields and settings.
+- Don't use 300, 600 or 700 in the app itself. To make something stand out, make it larger, set it in the serif, or make the text around it greyer.
 - App text is never smaller than 12 px.
 - Text fields on a phone need at least 16 px, or an iPhone zooms in when one is tapped. The screens show 14 or 15, so change this when building.
 - Sentence case everywhere: "Recently removed", not "Recently Removed" or "RECENTLY REMOVED".
@@ -168,7 +169,8 @@ Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them
 | Chosen tool, or an icon button that is on | Black icon, no fill. In high contrast: black fill, white icon, as every icon is black there |
 | Chosen chip, tick box | Black fill, white text or tick |
 | Main button | Black fill, white words |
-| Other button with words | White fill, 1 px outline in `--ink` |
+| Button with an icon and words | White fill, 1 px outline in `--ink` |
+| Button with words only | Outlined in `--ink` or underlined, never both |
 | Switch, on | Black fill, white knob |
 | Switch, off | `--rule` fill, white knob, no outline |
 | Current row in the side list | White fill, main text at weight 500, a 1 px black line at the left |
