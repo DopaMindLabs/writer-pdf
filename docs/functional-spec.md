@@ -199,7 +199,7 @@ Code: none yet. A turned page also turns its marks, so test the two together.
 
 Screens: [Removed, with undo](./screens/removed-with-undo.html), [Recently removed](./screens/recently-removed.html), [Delete for good](./screens/delete-for-good.html), [Phone, removed](./screens/phone-removed-with-undo.html), [Phone, recently removed](./screens/phone-recently-removed.html)
 
-- Remove takes the PDF away at once, with no question. A notice at the top right, or above the bottom bar on a phone, says what went and offers Undo. **Proposed:** it stays for 10 seconds, and waits while it is pointed at or has keyboard focus.
+- Remove takes the PDF away at once, with no question. A notice under the top row says what went, with Undo and Close. **Proposed:** it stays for 10 seconds, and waits while it is pointed at or has keyboard focus.
 - A removed PDF sits in Recently removed with all its highlights for 30 days. Settings can make that 7 or 90. Each row shows the days left.
 - Put back returns it to its collection, tags and status. Put all back does the same for everything.
 - Delete, Delete all, and running out of days are for good. The first two ask, name what goes, and offer Export highlights.

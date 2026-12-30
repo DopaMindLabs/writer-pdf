@@ -173,7 +173,7 @@ Import icons such as `BookmarkIcon` from `@dopamindlabs/writer-ui` and pass them
 | Chosen text | Grey `#d2d2d2` behind the words, until a colour is picked |
 | Search match on a page | Yellow. The current match is black with white text |
 | Keyboard focus | 2 px outline in `--ink`, 2 px away from the edge |
-| Notice | The same in every Lorem ipsum app: pale tint, 3 px coloured left edge, icon, and at most one underlined action. Blue `info` for Undo and tips, green `success` for finished work that can be opened. In the library it sits at the top right, left of the heading buttons. While reading it sits 8 px under the top bar, 16 px from the right. On a phone it goes above the bottom bar, 12 px from each side |
+| Notice | One line in the page, right under the top row and as wide as the content. It moves the page down and covers nothing. Pale tint, 3 px coloured left edge and icon, then the message. At the right end: one underlined action if there is one, then Close. Blue `info` for Undo and tips, green `success` for finished work that can be opened. Deleting for good never uses it: that asks first in a window, because it can’t be undone. 44 px high, 48 px on a phone |
 | Can't be used | Lighter, and its name still reads out |
 | Busy | The button keeps its size. Its words change, such as Adding… |
 | Failed | A short message beside the thing that failed, with a way on |
